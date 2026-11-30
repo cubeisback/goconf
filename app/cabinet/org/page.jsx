@@ -18,15 +18,13 @@ const UserOrg = () => {
 	const { ready, token } = useAuthReady();
 	const [organizations, setOrganizations] = useState([]);
 	const [loading, setLoading] = useState(true);
-	
+
 	useEffect(() => {
 		if (!ready) return;
-	
+
 		handleGetOrganizations(token)
 	}, [ready, token]);
-	
-	// https://dev.goconf.ru/wp-json/account/v2/companies/
-	
+
 	const handleGetOrganizations = async() => {
 		try {
 			const response = await axios.get(
@@ -45,7 +43,7 @@ const UserOrg = () => {
 			console.error("organizations error", error);
 			setOrganizations(null)
 		} finally {
-			setLoading(false); // 🔹 всегда выключаем загрузку
+			setLoading(false);
 		}
 	};
 
@@ -60,9 +58,7 @@ const UserOrg = () => {
 				},
 			}
 			);
-			// if (response.status === 200) {
-			// 	console.log('removed')
-			// }
+
 		} catch (error) {
 			console.error("organizations delete error", error);
 		}
@@ -76,12 +72,12 @@ const UserOrg = () => {
 		onConfirm: async () => {
 			try {
 				await handleDeleteOrganization(id);
-				setOrganizations(prev => prev.filter(o => o.id !== id)); // мгновенно в UI
-				// подстрахуемся актуальным списком
+				setOrganizations(prev => prev.filter(o => o.id !== id));
+
 				await handleGetOrganizations();
 			} catch (e) {
 				console.error(e);
-				await handleGetOrganizations(); // откатимся к серверному состоянию при ошибке
+				await handleGetOrganizations();
 			}
 		},
 		confirmText: 'Удалить',
@@ -97,11 +93,10 @@ const UserOrg = () => {
                     gap: 64px;
                 `}>
                     <LkMenu />
-                
-       
+
         <UserMain
         initial={{ opacity: 0, x: 50 }}
-        animate={{ opacity: 1, x: 0 }} 
+        animate={{ opacity: 1, x: 0 }}
         transition={{ duration: .3 }}>
             <UserMainTitles>
                 <UserMainTitlesTitle>Организаторы</UserMainTitlesTitle>
@@ -133,7 +128,7 @@ const UserOrg = () => {
 									svg {
 										width: 24px;
 									}
-								`}><Loader /></div> // 🔹 прелоадер
+								`}><Loader /></div>
 							) : organizations?.length > 0 ? (
 								organizations.map((item, index) => (
 									<div
@@ -157,13 +152,13 @@ const UserOrg = () => {
                     `}>
 						{item.status === 'rejected' ?
 						<div className={css`padding: 3px 8px 5px; border-radius: 8px; color: #fff; background-color: #FF5B3B; font-size: 14px; line-height: 1.16;`}>Отклонено</div>
-						: item.status === 'publish' ? 
+						: item.status === 'publish' ?
 						<div className={css`padding: 3px 8px 5px; border-radius: 8px; color: #fff; background-color: #69B90F; font-size: 14px; line-height: 1.16;`}>Опубликовано</div>
-						: item.status === 'draft' ? 
+						: item.status === 'draft' ?
 						<div className={css`padding: 3px 8px 5px; border-radius: 8px; color: #fff; background-color: #B5B7B9; font-size: 14px; line-height: 1.16;`}>Черновик</div> :
 						<div className={css`padding: 3px 8px 5px; border-radius: 8px; color: #fff; background-color: #8553F9; font-size: 14px; line-height: 1.16;`}>На модерации</div>
 						}
-                        
+
                         <div className={css`
 							display: flex;
 							gap: 16px;
@@ -183,7 +178,7 @@ const UserOrg = () => {
 							<Link href={`/cabinet/org/edit/?id=${item.id}`}>
 								<EditIcon />
 							</Link>
-                            
+
                             <RemoveIcon style={{cursor: 'pointer'}} onClick={()=>handleSubmitDeleteModal(item.id)} />
                         </div>
                     </div>
@@ -191,8 +186,8 @@ const UserOrg = () => {
 									flex-direction: column;
 								}`}>
                         <div className={css`flex: 0 1 96px;`}>
-							{/* TODO картинка отображается не сразу, иногда не отображается с каким-то именем (был banner.png) или после сохранения и релоада общего списка */}
-							{item.logo ? 
+
+							{item.logo ?
 							<div className={css`
 									width: 96px;
 									height: 96px;
@@ -213,7 +208,7 @@ const UserOrg = () => {
 							:
 							<AvatarIcon/>
 							}
-							
+
                         </div>
                         <div className={css`flex:1;`}>
                             {item.status === 'publish' ? <Link href={`/organizer/${item?.slug}`} className={css`
@@ -235,11 +230,9 @@ const UserOrg = () => {
 							) : (
 								<div>Ничего не найдено</div>
 							)}
-				
-                
+
             </div>
         </UserMain>
-        
 
         </div>
             </Container>

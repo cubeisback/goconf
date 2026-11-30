@@ -16,7 +16,6 @@ const UserOrders = () => {
     const theme = useTheme();
 	const [loading, setLoading] = useState(true);
 
-
 	const [orders, setOrders] = useState()
 	const getHist = async() => {
 		const authTokenRaw = localStorage.getItem('authToken');
@@ -31,7 +30,7 @@ const UserOrders = () => {
 					},
 				}
 				);
-				// console.log('his', response.data)
+
 				if (response.status === 200) {
 					setOrders(response.data)
 				}
@@ -88,13 +87,13 @@ const UserOrders = () => {
             <Container>
                 <div style={{display: 'flex', gap: 64}}>
                     <LkMenu />
-                
+
         <UserMain>
             <motion.div
 				initial={{ opacity: 0, x: 50 }}
-				animate={{ opacity: 1, x: 0 }} 
+				animate={{ opacity: 1, x: 0 }}
 				transition={{ duration: .3 }}
-            >	
+            >
 				<UserMainTitles>
 					<UserMainTitlesTitle>Заказы</UserMainTitlesTitle>
 				</UserMainTitles>
@@ -112,10 +111,10 @@ const UserOrders = () => {
             </div>
             </motion.div>
 
-		
+
         <motion.div
         initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }} 
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: .3 }}
         className={css`
             display: flex;
@@ -134,9 +133,9 @@ const UserOrders = () => {
 														width: 24px;
 													}
 												`}><Loader /></div>
-											) : 
+											) :
 											orders && orders.map((item)=>(
-			
+
             <div key={item.id} className={css`
                 padding: 24px 32px;
                 border-radius: 28px;
@@ -156,7 +155,7 @@ const UserOrders = () => {
 					padding: 16px;
 				}
             `}>
-				
+
                 <div className={css`
                     margin-bottom: 8px;
                     display: flex;
@@ -188,10 +187,10 @@ const UserOrders = () => {
 						{item.payment === 'Оплата по счету для юр.лиц' && 'Скачать счет'}
 					</a>
                 </div>
-				{item.name && 
+				{item.name &&
 				<div style={{marginBottom: 8, fontSize: 20, fontWeight: 500, lineHeight: 1.4}}>{item.name}</div>
 				}
-                
+
                 <div><b>&#8470; заказа:</b> <span className={css`color: #6C6C71;`}> {item.id}</span></div>
                 <div><b>Сумма оплаты:</b> <span className={css`color: ${theme.colors.purple};font-weight: 500;`}>{item.total} руб.</span></div>
 				<div><b>Дата оплаты:</b> <span className={css`color: #6C6C71;`}>{item.date}</span></div>
@@ -200,7 +199,7 @@ const UserOrders = () => {
 				<div style={{width: '100%', height: 1, background: '#D7DADD', margin: '8px 0'}}></div>
 
 				<div>
-					<div style={{marginBottom: 16}}><b>Опции для продвижения:</b></div> 
+					<div style={{marginBottom: 16}}><b>Опции для продвижения:</b></div>
 					<ul className={css`
 						list-style-type: none;
 						display: flex;

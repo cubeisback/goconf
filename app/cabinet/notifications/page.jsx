@@ -6,20 +6,19 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from "react";
 import LkMenu from "@/components/ui/LkMenu";
 
-
 export const AnimatedSwitch = ({ label, initialChecked, incomeFunction }) => {
     const [isChecked, setIsChecked] = useState(false);
 
 	useEffect(()=>{
 		setIsChecked(initialChecked)
 	}, [initialChecked])
-  
+
     const toggleSwitch = () => {
       setIsChecked(!isChecked);
 
 	  incomeFunction && incomeFunction(!isChecked)
     };
-  
+
     return (
       <div className={css`display: flex; gap:8px;cursor:pointer;align-items: center;`} onClick={toggleSwitch}>
         <div
@@ -60,12 +59,12 @@ const UserNotifications = () => {
                     gap: 64px;
                 `}>
                     <LkMenu />
-                
-        <motion.div 
+
+        <motion.div
             initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }} 
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: .3 }}
-            
+
             className={css`min-height: calc(100vh - 300px);`}
         >
             <div className={css`
@@ -74,7 +73,7 @@ const UserNotifications = () => {
                 line-height: 1.12;
                 margin-bottom: 32px;
             `}>Настройки уведомлений</div>
-            
+
             <div className={css`display:flex;flex-direction:column;gap:24px;margin-bottom:32px;`}>
                 <div className={css`font-size:20px;font-weight:bold;line-height:1.4;`}>Письма на почту</div>
                 <AnimatedSwitch label="Измененние статуса мероприятия" initialChecked={true} />
@@ -90,7 +89,7 @@ const UserNotifications = () => {
 
             <Button>Сохранить изменения</Button>
         </motion.div>
-        
+
         </div>
             </Container>
         </div>

@@ -10,10 +10,9 @@ export const useImageUpload = ({
 }) => {
   const [previewUrl, setPreviewUrl] = useState(null);
   const [file, setFile] = useState(null);
-  const [previewSize, setPreviewSize] = useState(null); // 👉 размер локального файла
+  const [previewSize, setPreviewSize] = useState(null);
   const inputRef = useRef(null);
 
-  // формат размера
   const formatSize = (bytes) => {
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(2)} KB`;
@@ -27,7 +26,7 @@ export const useImageUpload = ({
     const imageUrl = URL.createObjectURL(selectedFile);
     setPreviewUrl(imageUrl);
     setFile(selectedFile);
-    setPreviewSize(formatSize(selectedFile.size)); // 👉 сохраняем размер
+    setPreviewSize(formatSize(selectedFile.size));
 
     e.target.value = null;
   };
@@ -47,10 +46,10 @@ export const useImageUpload = ({
         }
       );
 
-      const newImage = { 
-        id: response.data.id, 
-        url: response.data.url, 
-        size: formatSize(file.size) // 👉 записываем размер в объект
+      const newImage = {
+        id: response.data.id,
+        url: response.data.url,
+        size: formatSize(file.size)
       };
 
       setData((prev) => ({
@@ -86,7 +85,6 @@ export const useImageUpload = ({
     }
   };
 
-  // удалить только превью (без запроса)
   const handleRemovePreview = () => {
     setPreviewUrl(null);
     setFile(null);
@@ -99,7 +97,7 @@ export const useImageUpload = ({
 
   return {
     previewUrl,
-    previewSize, // 👉 экспортируем размер превью
+    previewSize,
     inputRef,
     handleFileChange,
     handleUploadImage,

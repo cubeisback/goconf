@@ -63,7 +63,6 @@ const ModalClose = styled.div`
 
 export const ResetPassword = () => {
 
-	// Восстановление паролья // https://dev.goconf.ru/?action=password-reset&token=DNXzLxWavVOSpacjV33RAb5es2ZwjkDk
 	const searchParams = useSearchParams();
 	const [resetToken, setResetToken] = useState(null)
 	useEffect(() => {
@@ -78,7 +77,6 @@ export const ResetPassword = () => {
 
 	const [showResetWindow, setShowResetWindow] = useState(false);
 	const [showResetWindowFailed, setShowResetWindowFailed] = useState(false);
-	
 
 	const handleResetVerify = async(token) => {
 		console.log('tut token', token)
@@ -97,7 +95,7 @@ export const ResetPassword = () => {
 		} catch (error) {
 			console.error(error);
 			setShowResetWindow(true)
-			setShowResetWindowFailed(true)			
+			setShowResetWindowFailed(true)
 		}
 	};
 
@@ -126,7 +124,7 @@ export const ResetPassword = () => {
 	return(
 		<>
 		<AnimatePresence>
-		{showResetWindow && 
+		{showResetWindow &&
             <ModalBackdrop
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -142,12 +140,12 @@ export const ResetPassword = () => {
 					<ModalClose onClick={()=>setShowResetWindow(false)} />
 					<ConfirmWindowTitle>{showResetWindowFailed ? 'Ссылка устарела' : 'Восстановление пароля'}</ConfirmWindowTitle>
 					<ConfirmWindowText>{showResetWindowFailed ? 'Сделайте новый запрос на восстановление пароля' : 'Введите новый пароль'}</ConfirmWindowText>
-					{!showResetWindowFailed && 
-					<form 
-						onSubmit={handleResetUpdate} 
+					{!showResetWindowFailed &&
+					<form
+						onSubmit={handleResetUpdate}
 					>
-                      	<input type="password" placeholder="Пароль" 
-						value={newPassword} 
+	<input type="password" placeholder="Пароль"
+						value={newPassword}
 						onChange={(e) => setNewPassword(e.target.value)}
 						className={css`
 							
@@ -164,7 +162,7 @@ export const ResetPassword = () => {
 								}
 							
 						`}
-						// style={errorsReset.emailReset && {borderColor: '#FC1234'}} 
+
 						/>
 						<Button $button type="submit">
 							<p>
@@ -175,7 +173,7 @@ export const ResetPassword = () => {
 					</form>
 					}
 				</ConfirmWindow>
-				
+
 			</ModalBackdrop>
 		}
 		</AnimatePresence>

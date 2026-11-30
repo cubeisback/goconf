@@ -14,9 +14,9 @@ import EventCover from '@/components/EventCover';
 export const MainEventsTest = ({ initialEvents = [], initialTotal = 0 }) => {
   const theme = useTheme();
 
-  const [nearEvents, setNearEvents] = useState(initialEvents);   // массив всех событий
-  const [currentPage, setCurrentPage] = useState(1);  // текущая страница
-  const [total, setTotal] = useState(initialTotal);              // всего событий
+  const [nearEvents, setNearEvents] = useState(initialEvents);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [total, setTotal] = useState(initialTotal);
   const [loading, setLoading] = useState(false);
 
   const loadEvents = async (page) => {
@@ -31,25 +31,22 @@ export const MainEventsTest = ({ initialEvents = [], initialTotal = 0 }) => {
     console.log('Loading page:', page, 'Events:', res.data.events.length);
 
     setNearEvents(prev => {
-      // Создаем Map для быстрого поиска дубликатов по ID
+
       const eventsMap = new Map();
-      
-      // Добавляем существующие события
+
       prev.forEach(event => eventsMap.set(event.id, event));
-      
-      // Добавляем новые события (дубликаты перезапишутся)
+
       res.data.events.forEach(event => eventsMap.set(event.id, event));
-      
-      // Преобразуем обратно в массив
+
       const uniqueEvents = Array.from(eventsMap.values());
-      
+
       console.log('After merge - prev:', prev.length, 'new:', res.data.events.length, 'unique:', uniqueEvents.length);
 
 	  console.log('h', uniqueEvents)
-      
+
       return uniqueEvents;
     });
-    
+
     setTotal(res.data.total);
   } catch (e) {
     console.error("Ошибка загрузки событий:", e);
@@ -58,7 +55,6 @@ export const MainEventsTest = ({ initialEvents = [], initialTotal = 0 }) => {
   }
 };
 
-  // загружаем первую страницу, только если не пришли initialEvents
   useEffect(() => {
     if (!initialEvents || initialEvents.length === 0) {
       loadEvents(1);
@@ -92,15 +88,15 @@ export const MainEventsTest = ({ initialEvents = [], initialTotal = 0 }) => {
             font-size: 32px;
             margin-bottom: 48px;
           }
-        `}>Ближайшие события</div> 
+        `}>Ближайшие события</div>
 
         <div className={css`margin-bottom: 32px;`}>
           {nearEvents && nearEvents.map((item) => (
-						<motion.div 
+						<motion.div
 							initial={{ y: 50, opacity: 0 }}
 							animate={{ y: 0, opacity: 1 }}
 							transition={{ duration: 0.3 }}
-							key={item.id} 
+							key={item.id}
 							className={css`
 								padding-bottom: 32px;
 								margin-bottom: 32px;
@@ -158,10 +154,10 @@ export const MainEventsTest = ({ initialEvents = [], initialTotal = 0 }) => {
 										if (item.date_start === item.date_end) {
 										return formatDate(item.date_start);
 										} else if (m1 === m2 && y1 === y2) {
-										// Берём отформатированную дату и убираем оттуда число, оставляя "июня 2025"
+
 										const formatted = formatDate(item.date_start);
-										const [, monthAndYear] = formatted.split(' ', 2); // может вернуть только месяц
-										const rest = formatted.slice(formatted.indexOf(' ') + 1); // "июня 2025"
+										const [, monthAndYear] = formatted.split(' ', 2);
+										const rest = formatted.slice(formatted.indexOf(' ') + 1);
 										return `${d1}–${d2} ${rest}`;
 										} else {
 										return (
@@ -174,8 +170,6 @@ export const MainEventsTest = ({ initialEvents = [], initialTotal = 0 }) => {
 									})()
 									}
 
-									{/* <br/>было<br/> */}
-									{/* {formatDate(item.date_start)} -<br/> {formatDate(item.date_end)} */}
 								</div>
 								<div className={css`
 									font-size: 14px;
@@ -274,7 +268,7 @@ export const MainEventsTest = ({ initialEvents = [], initialTotal = 0 }) => {
 									font-weight: 500;
 									line-height: 1.36;    
 								`} dangerouslySetInnerHTML={{ __html: item.title }} />
-								
+
 								<div className={css`
 									font-size: 14px;
 									line-height: 1.16;
@@ -301,7 +295,6 @@ export const MainEventsTest = ({ initialEvents = [], initialTotal = 0 }) => {
 					))}
         </div>
 
-        {/* Кнопка "Показать еще" */}
         {!allLoaded && (
           <div
             className={css`

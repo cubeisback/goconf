@@ -63,8 +63,7 @@ const ModalClose = styled.div`
 
 export const ConfirmRegistration = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
-	
-	// Подтверждение регистрации http://localhost:3000/?confirm=registration&token=3eea29110d7871dd108a8bfd86e25a10&user=34
+
 	const searchParams = useSearchParams();
 	useEffect(() => {
 		const confirm = searchParams.get('confirm');
@@ -78,8 +77,6 @@ export const ConfirmRegistration = () => {
 
 	const [showSuccessReg, setShowSuccessReg] = useState(false)
 	const confirmUser = async(token, user) => {
-		// console.log('Token:', token);
-		// console.log('User ID:', user);
 
 		try {
 			const response = await axios.get(
@@ -87,7 +84,7 @@ export const ConfirmRegistration = () => {
 			);
 
 			if (response.status === 200) {
-				// console.log('regconf', response)
+
 				setShowSuccessReg(true)
 			}
 		} catch (error) {
@@ -98,30 +95,14 @@ export const ConfirmRegistration = () => {
 	return(
 		<>
 		<AnimatePresence>
-		{showSuccessReg && 
+		{showSuccessReg &&
             <ModalBackdrop
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
             >
-				{/* <ConfirmWindow
-					initial={{ scale: 0.8 }}
-					animate={{ scale: 1 }}
-					exit={{ scale: 0.8 }}
-					transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-				>
-					<ModalClose onClick={()=>setShowSuccessReg(false)} />
-					<SuccessReg />
-					<ConfirmWindowTitle>Вы успешно зарегистрировались</ConfirmWindowTitle>
-					<ConfirmWindowText>На&nbsp;указанный e-mail отправлена ссылка для подтверждения регистрации</ConfirmWindowText>
-					<Button onClick={()=>setShowSuccessReg(false)} full="true">
-						<p>
-							<span>Вернуться на&nbsp;сайт</span>
-							<span>Вернуться на&nbsp;сайт</span>
-						</p>
-					</Button>
-				</ConfirmWindow> */}
+
 					<ConfirmWindow
 					initial={{ scale: 0.8 }}
 					animate={{ scale: 1 }}
@@ -139,7 +120,7 @@ export const ConfirmRegistration = () => {
 						</p>
 					</Button>
 				</ConfirmWindow>
-				
+
 			</ModalBackdrop>
 		}
 		</AnimatePresence>

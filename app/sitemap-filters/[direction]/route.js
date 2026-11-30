@@ -6,8 +6,8 @@ export const getApiUrl = (url) => {
 };
 
 function getBaseUrl() {
-  return process.env.NODE_ENV === 'development' 
-    ? 'http://localhost:3000' 
+  return process.env.NODE_ENV === 'development'
+    ? 'http://localhost:3000'
     : 'https://goconf.ru';
 }
 
@@ -27,46 +27,46 @@ function generateSitemapXml(urls) {
 export async function GET(request, { params }) {
   const { direction } = params;
   const currentBaseUrl = getBaseUrl();
-  
+
   console.log(`Generating filters sitemap for direction: ${direction} (as XML)`);
-  
+
   try {
     const apiUrl = getApiUrl(`/backend/wp-json/sitemap/v2/filters?direction=${direction}`);
     const res = await fetch(apiUrl, {
       cache: 'no-store',
     });
-    
+
     if (!res.ok) throw new Error(`API error: ${res.status}`);
-    
+
     const data = await res.json();
-    
+
     if (!data.success || !data.data?.urls) {
       throw new Error('Invalid response');
     }
-    
+
     const urls = data.data.urls.map(item => ({
-      url: item.loc 
+      url: item.loc
         ? item.loc.replace('https://goconf.ru', currentBaseUrl)
         : `${currentBaseUrl}/events?direction=${direction}${item.slug ? `&${item.slug}` : ''}`,
       lastModified: new Date(item.lastmod || Date.now()),
       changeFrequency: item.changefreq || 'monthly',
       priority: item.priority || 0.4,
     }));
-    
+
     const sitemapXml = generateSitemapXml(urls);
-    
+
     return new NextResponse(sitemapXml, {
       headers: {
         'Content-Type': 'application/xml',
         'Cache-Control': 'no-store, max-age=0',
       },
     });
-    
+
   } catch (error) {
     console.error('Error:', error);
-    
+
     const emptySitemap = generateSitemapXml([]);
-    
+
     return new NextResponse(emptySitemap, {
       headers: { 'Content-Type': 'application/xml' },
     });

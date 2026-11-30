@@ -8,7 +8,7 @@ function decodeWpToken(token) {
     const decoded = JSON.parse(atob(token));
     if (decoded?.data) {
       const inner = JSON.parse(decoded.data);
-      return inner; // { user_id, exp }
+      return inner;
     }
     return null;
   } catch (e) {
@@ -16,7 +16,6 @@ function decodeWpToken(token) {
     return null;
   }
 }
-
 
 export const useAuthStore = create(
   persist(

@@ -13,14 +13,14 @@ export default function TimepadWidget({ eventId, handleClickConversion }) {
     oldScripts.forEach(script => script.remove());
 
     const script = document.createElement('script');
-    
+
     script.async = true;
     script.defer = true;
     script.charset = 'UTF-8';
     script.setAttribute('data-timepad-customized', '');
     script.setAttribute('data-timepad-widget-v2', 'event_register');
     script.src = 'https://timepad.ru/js/tpwf/loader/min/loader.js';
-    
+
     script.textContent = `
       (function(){
         return {
@@ -35,9 +35,9 @@ export default function TimepadWidget({ eventId, handleClickConversion }) {
         }
       })();
     `;
-    
+
     script.id = `timepad-script-${eventId}`;
-    
+
     document.body.appendChild(script);
 
     return () => {
@@ -50,7 +50,7 @@ export default function TimepadWidget({ eventId, handleClickConversion }) {
   }, [eventId]);
 
   return (
-	<Button green="true" style={{width: '100%'}} 
+	<Button green="true" style={{width: '100%'}}
         rel="nofollow noopener noreferrer"
         id={`timepad_twf_register_${eventId}`}
         className="timepad-register-button"
@@ -59,10 +59,10 @@ export default function TimepadWidget({ eventId, handleClickConversion }) {
 
           if (!scriptLoaded.current) {
 			handleClickConversion()
-            
+
             const oldScript = document.getElementById(`timepad-script-${eventId}`);
             if (oldScript) oldScript.remove();
-            
+
             const script = document.createElement('script');
             script.async = true;
             script.defer = true;

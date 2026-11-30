@@ -15,8 +15,6 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { useEffect } from "react";
 import { useWindowSize } from "@/hooks/useWindowSize";
 
-//TODO переделать эту часть с меню в ЛК, чтобы он не был на каждой странице отдельно
-
 export default function LkMenu () {
 	const logout = useAuthStore((state) => state.logout);
 	const { width } = useWindowSize();
@@ -111,10 +109,7 @@ export default function LkMenu () {
                         box-shadow: 0px 196px 55px 0px rgba(0, 0, 0, 0.00), 0px 125px 50px 0px rgba(0, 0, 0, 0.01), 0px 71px 42px 0px rgba(0, 0, 0, 0.02), 0px 31px 31px 0px rgba(0, 0, 0, 0.03), 0px 8px 17px 0px rgba(0, 0, 0, 0.04);
                         min-height: 368px;
                     `}
-                    // initial={{ opacity: 0, x: 100 }}
-                    // animate={{ opacity: 1, x: 0 }} 
-					// exit={{ opacity: 1, x: 100}}
-                    // transition={{ duration: .3 }}
+
 					>
                         <div className={css`
                             display: flex;
@@ -141,27 +136,7 @@ export default function LkMenu () {
                                 <p>Заказы</p>
                             </Link>
                         </div>
-                        {/* <div className={cx(menuItem, css`
-                            flex-direction: column;align-items:flex-start;
-                            cursor: default;
 
-                            &:hover {
-                                background-color: transparent;
-                            }
-                        `)}>
-                            <div className={css`
-                                color: #47474D;
-                                font-size: 14px;
-                                line-height:1.16;
-                            `}>Статус профиля:</div>
-                            <Link  href="/cabinet/status" className={css`
-                                color: ${theme.colors.purple};
-                                display: flex;
-                                justify-content: space-between;
-                                align-items: center;
-                                width: 100%;
-                            `}>Базовый <EditIcon /></Link>
-                        </div> */}
                         <div className={cx(menuItem, css`
                             margin-top: auto;
                         `)} onClick={logout}>
@@ -200,10 +175,8 @@ export default function LkMenu () {
 						</div>
 				</div>
                     :
-                    <motion.div 
-                    // initial={{ opacity: 0, y: 100 }} //TODO чекнуть почему анимации после обновления не работают
-                    // animate={{ opacity: 1, y: 0 }} 
-                    // transition={{ duration: .3 }}
+                    <motion.div
+
                     className={css`
                         position: fixed;
                         bottom: 24px;

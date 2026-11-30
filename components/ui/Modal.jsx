@@ -5,8 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { css, cx } from '@emotion/css';
 import { Button, checkBox } from '@/styles/ui';
 import { useTheme } from '@emotion/react';
-// Google auth временно скрыт — раскомментировать для возврата
-// import Google from "@/public/images/svg/google.svg";
+
+
 import Yandex from "@/public/images/svg/yandex.svg";
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import Link from 'next/link';
@@ -212,13 +212,8 @@ export const Modal = ({ isOpen, onClose }) => {
 
 	const { reachGoal } = useYandexMetrika();
 
-	// Redirect всегда на текущий домен (local / dev / prod), чтобы не уезжать на чужой env
+
 	const origin = typeof window !== 'undefined' ? window.location.origin : '';
-	// Google auth временно скрыт — раскомментировать для возврата
-	// const googleRedirectUri = origin
-	// 	? `${origin}/social-login/google`
-	// 	: process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI;
-	// const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=879586637662-g3v612m81nt3lktccs13nvfg63v8qoqg.apps.googleusercontent.com&redirect_uri=${encodeURIComponent(googleRedirectUri)}&response_type=code&scope=openid%20email%20profile&access_type=online&prompt=consent`;
 
 	const yandexRedirectUri = origin
 		? `${origin}/social-login/yandex`
@@ -229,32 +224,21 @@ export const Modal = ({ isOpen, onClose }) => {
 	const [lastName, setLastName] = useState("");
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
-	// const [confirmPassword, setConfirmPassword] = useState("");
+
 
 	const [errors, setErrors] = useState({});
 	const [errorsLogin, setErrorsLogin] = useState({});
-	
 
-	// const [regResponse, setRegResponse] = useState(null)
-	
 	const [showSuccesWindow, setShowSuccesWindow] = useState(false);
 	const [errorMessageRegistration, setErrorMessageRegistration] = useState(null);
 	const handleSubmit = async(e) => {
 		e.preventDefault();
 
-		
-		// if (!firstName.trim()) newErrors.firstName = "Введите имя";
-		// if (!lastName.trim()) newErrors.lastName = "Введите фамилию";
-		// if (!email.trim()) newErrors.email = "Введите email";
-		// if (!password.trim()) newErrors.password = "Введите пароль";
-
-		// setErrors(newErrors);
-
 		const newErrors = {};
 		if (!email.trim()) {
 			newErrors.email = "Введите email";
 		} else {
-			// Проверка формата email
+
 			const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 			if (!emailRegex.test(email.trim())) {
 				newErrors.email = "Некорректный формат email";
@@ -276,12 +260,12 @@ export const Modal = ({ isOpen, onClose }) => {
 			}
 		}
 
-		// Если есть ошибки — обновляем стейт и не отправляем запрос
+
 		if (Object.keys(newErrors).length > 0) {
 			setErrors(newErrors);
 			return;
 		}
-		
+
 
 		try {
 			const response = await axios.post(
@@ -289,7 +273,7 @@ export const Modal = ({ isOpen, onClose }) => {
 				firstname: firstName,
 				lastname: lastName,
 				password: password,
-				// confirm_password: confirmPassword,
+
 				email: email,
 			});
 
@@ -301,35 +285,12 @@ export const Modal = ({ isOpen, onClose }) => {
 
 				reachGoal('registration');
 
-				//пробный логин после авторизации
-				// try {
-				// 	const response = await axios.post(
-				// 	getApiUrl("/backend/wp-json/users/v2/login/"),
-				// 		{
-				// 			password: password,
-				// 			email: email,
-				// 		}
-				// 	);
-
-				// 	if (response.status === 200) {
-				// 		console.log('дата на входе после регистрации',response)
-				// 		login(response.data.token);
-				// 		onClose();
-				// 		setFirstName('')
-				// 		setLastName('')
-				// 		setEmail('')
-				// 		setPassword('')
-				// 	}
-				// } catch (error) {
-				// 	console.log('ошибка входа после регистрации',error.response?.data?.message)
-				// }
-				//пробный логин после авторизации
 			}
 		} catch(error) {
 			console.error("Ошибка регистрации:", error);
 			console.log(error.response?.data?.message)
 			error.response?.data?.message === 'Извините, этот адрес email уже используется!' && setErrorMessageRegistration(error.response?.data?.message)
-			// setErrorMessageRegistration(error.response?.data?.message)
+
 		}
 	};
 
@@ -341,16 +302,11 @@ export const Modal = ({ isOpen, onClose }) => {
 		e.preventDefault();
 
 		const newErrors = {};
-		// if (!emailLogin.trim()) newErrors.emailLogin = "Введите email";
-		// if (!passwordLogin.trim()) newErrors.passwordLogin = "Введите пароль";
 
-		// setErrorsLogin(newErrors);
-
-		// Проверка, что email не пустой
 		if (!emailLogin.trim()) {
 			newErrors.emailLogin = "Введите email";
 		} else {
-			// Проверка формата email
+
 			const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 			if (!emailRegex.test(emailLogin.trim())) {
 				newErrors.emailLogin = "Некорректный формат email";
@@ -361,7 +317,7 @@ export const Modal = ({ isOpen, onClose }) => {
 			newErrors.passwordLogin = "Введите пароль";
 		}
 
-		// Если есть ошибки — обновляем стейт и не отправляем запрос
+
 		if (Object.keys(newErrors).length > 0) {
 			setErrorsLogin(newErrors);
 			return;
@@ -386,34 +342,32 @@ export const Modal = ({ isOpen, onClose }) => {
 		} catch (error) {
 			console.error("Ошибка входа или запроса:", error);
 			console.log(error.response?.data?.message)
-			// setErrorMessage(error.response?.data?.message)
+
 			error.response?.data?.message === 'Неверный email или пароль.' && setErrorMessage(error.response?.data?.message)
 		}
 	};
 
-
-
 	const [emailReset, setEmailReset] = useState("");
 	const [errorsReset, setErrorsReset] = useState({});
 	const [showResetWindow, setShowResetWindow] = useState(false);
-	
+
 	const handleSubmitReset = async(e) => {
 		e.preventDefault();
 
 		const newErrors = {};
 
-		// Проверка, что email не пустой
+
 		if (!emailReset.trim()) {
 			newErrors.emailReset = "Введите email";
 		} else {
-			// Проверка формата email
+
 			const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 			if (!emailRegex.test(emailReset.trim())) {
 				newErrors.emailReset = "Некорректный формат email";
 			}
 		}
 
-		// Если есть ошибки — обновляем стейт и не отправляем запрос
+
 		if (Object.keys(newErrors).length > 0) {
 			setErrorsReset(newErrors);
 			return;
@@ -438,9 +392,6 @@ export const Modal = ({ isOpen, onClose }) => {
 		}
 	};
 
-
-	
-
   const modalClose = css`
     position: absolute;
     top: 16px;
@@ -459,7 +410,7 @@ export const Modal = ({ isOpen, onClose }) => {
 const ErrorWrapper = (message) => {
 	return (
 		<AnimatePresence>
-			<motion.div 
+			<motion.div
 				initial={{ opacity: 0, x: -20, }}
 				animate={{ opacity: 1, x: 0 }}
 				exit={{ opacity: 0, x: 0 }}
@@ -482,7 +433,7 @@ const ErrorWrapper = (message) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-            //   onClick={onClose} // Закрытие при клике на фон
+
             >
               <motion.div
                 className={modalContent}
@@ -490,21 +441,17 @@ const ErrorWrapper = (message) => {
                 animate={{ scale: 1 }}
                 exit={{ scale: 0.8 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                onClick={(e) => e.stopPropagation()} // Не закрывать при клике на модальное окно
+                onClick={(e) => e.stopPropagation()}
               >
                 <div className={modalClose} onClick={onClose}></div>
-                
-                {view === 1 ? 
+
+                {view === 1 ?
                 <>
-                
+
                 <div className={modalContentTop}>
                   <div className={modalTitle}>Войти</div>
                   <div className={modalSocials}>
-                    {/* Google auth временно скрыт
-                    <a href={googleAuthUrl}>
-						<Google />
-					</a>
-                    */}
+
                     <a href={yandexAuthUrl}>
                       <Yandex />
                     </a>
@@ -515,12 +462,12 @@ const ErrorWrapper = (message) => {
 
                   <form onSubmit={handleSubmitLogin} className={modalForm}>
                     <input type="email" placeholder="Электронная почта" value={emailLogin} onChange={(e) => setEmailLogin(e.target.value)} style={errorsLogin.emailLogin && {borderColor: '#FC1234'}} />
-					{errorsLogin.emailLogin && 
+					{errorsLogin.emailLogin &&
 						ErrorWrapper(errorsLogin.emailLogin)
 					}
                     <PasswordInput text='Пароль' value={passwordLogin} onChange={setPasswordLogin} style={errorsLogin.passwordLogin && {borderColor: '#FC1234'}} />
-					{/* <input type="password" placeholder="Пароль" value={passwordLogin} onChange={(e) => setPasswordLogin(e.target.value)} style={errorsLogin.passwordLogin && {borderColor: '#FC1234'}} /> */}
-					{errorsLogin.passwordLogin && 
+
+					{errorsLogin.passwordLogin &&
 						ErrorWrapper(errorsLogin.passwordLogin)
 					}
                     <div className={cx(checkBox, css`
@@ -542,7 +489,7 @@ const ErrorWrapper = (message) => {
                       <label htmlFor="logex1">Запомнить меня</label>
                     </div>
 
-                    <Button 
+                    <Button
 						$button
 						type="submit"
 						style={{width: '100%'}}
@@ -555,7 +502,7 @@ const ErrorWrapper = (message) => {
 					</Button>
 					{errorMessage && <p style={{color: '#FC1234', fontSize: 14, textAlign: 'center'}}>{errorMessage}</p>}
                   </form>
-				  
+
 
                   <div className={css`
                     color: ${theme.colors.purple};
@@ -565,7 +512,7 @@ const ErrorWrapper = (message) => {
                     cursor: pointer;
                   `} onClick={()=>setView(3)}>Забыли пароль?</div>
                 </div>
-                
+
                 <div className={modalContentBottom}>
                   <div className={css`font-size: 14px;line-height: 1.16;`}>Еще нет аккаунта?&nbsp;<div className={css`color: ${theme.colors.purple};display: inline;cursor:pointer;`} onClick={()=>setView(2)}>Зарегистрироваться</div></div>
                   <div className={css`font-size: 14px;line-height: 1.16;`}>При регистрации и&nbsp;входе вы&nbsp;соглашаетесь <Link href="/approval" className={css`color: ${theme.colors.purple};display:inline;`}>с&nbsp;условиями использования</Link> и&nbsp;<Link href="/privacy" className={css`color: ${theme.colors.purple};display:inline;`}>политикой конфиденциальности</Link></div>
@@ -577,41 +524,37 @@ const ErrorWrapper = (message) => {
                     <div className={modalTitle}>Зарегистрироваться</div>
                     <form onSubmit={handleSubmit} className={modalForm}>
 						<input type="text" placeholder="Имя" value={firstName} onChange={(e) => setFirstName(e.target.value)} style={errors.firstName && {borderColor: '#FC1234'}} />
-						{errors.firstName && 
+						{errors.firstName &&
 							ErrorWrapper(errors.firstName)
 						}
 						<input type="text" placeholder="Фамилия" value={lastName} onChange={(e) => setLastName(e.target.value)} style={errors.lastName && {borderColor: '#FC1234'}} />
-						{errors.lastName && 
+						{errors.lastName &&
 							ErrorWrapper(errors.lastName)
 						}
 						<input type="email" placeholder="Электронная почта" value={email} onChange={(e) => setEmail(e.target.value)} style={errors.email && {borderColor: '#FC1234'}} />
-						{errors.email && 
+						{errors.email &&
 							ErrorWrapper(errors.email)
 						}
 						<PasswordInput text='Пароль' value={password} onChange={setPassword} style={errors.password && {borderColor: '#FC1234'}} />
-						{/* <input type="password" placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)} style={errors.password && {borderColor: '#FC1234'}} /> */}
-						{errors.password && 
+
+						{errors.password &&
 							ErrorWrapper(errors.password)
 						}
-						{/* <PasswordInput text='Подтверждение пароля' value={confirmPassword} onChange={setConfirmPassword} /> */}
+
 						<Button $button type="submit" style={{width: '100%'}} onClick={handleSubmit}>
 							<p>
 								<span>Зарегистрироваться</span>
 								<span>Зарегистрироваться</span>
 							</p>
 						</Button>
-					
+
 						{errorMessageRegistration && <p style={{color: '#FC1234', fontSize: 14, textAlign: 'center'}}>{errorMessageRegistration}</p>}
                     </form>
                     <div className={modalTextWithLine}>
                       <p>Зарегистрироваться через</p>
                     </div>
                     <div className={cx(modalSocials, css`margin-bottom: 0;`)}>
-						{/* Google auth временно скрыт
-						<a href={googleAuthUrl}>
-							<Google />
-						</a>
-						*/}
+
 						<a href={yandexAuthUrl}>
 							<Yandex />
 						</a>
@@ -622,14 +565,14 @@ const ErrorWrapper = (message) => {
                     <div className={css`font-size: 14px;line-height: 1.16;`}>При регистрации и&nbsp;входе вы&nbsp;соглашаетесь <Link href="/approval" className={css`color: ${theme.colors.purple};display:inline;`}>с&nbsp;условиями использования</Link> и&nbsp;<Link href="/privacy" className={css`color: ${theme.colors.purple};display:inline;`}>политикой конфиденциальности</Link></div>
                   </div>
                 </>
-                : 
+                :
                 <>
                   <div className={cx(modalContentTop, css`padding: 40px 40px 8px;`)}>
                     <div className={modalTitle}>Забыли пароль?</div>
                     <div className={css`font-size: 14px;line-height: 1.16;margin-bottom: 16px;`}>Введите адрес электронной почты, и&nbsp;мы&nbsp;вышлем вам ссылку для сброса пароля.</div>
                     <form onSubmit={handleSubmitReset} className={modalForm}>
                       	<input type="email" placeholder="Электронная почта" value={emailReset} onChange={(e) => setEmailReset(e.target.value)} style={errorsReset.emailReset && {borderColor: '#FC1234'}} />
-						{errorsReset.emailReset && 
+						{errorsReset.emailReset &&
 							ErrorWrapper(errorsReset.emailReset)
 						}
                       <div className={css`
@@ -659,11 +602,7 @@ const ErrorWrapper = (message) => {
                       <p>Зарегистрироваться через</p>
                     </div>
                     <div className={cx(modalSocials, css`margin-bottom: 0;`)}>
-						{/* Google auth временно скрыт
-						<a href={googleAuthUrl}>
-							<Google />
-						</a>
-						*/}
+
 						<a href={yandexAuthUrl}>
 							<Yandex />
 						</a>
@@ -675,7 +614,7 @@ const ErrorWrapper = (message) => {
                   </div>
                 </>
                 }
-                
+
 
               </motion.div>
             </motion.div>
@@ -683,7 +622,7 @@ const ErrorWrapper = (message) => {
         </AnimatePresence>
 
 		{showSuccesWindow &&
-		
+
 		<ModalBackdrop
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -707,12 +646,12 @@ const ErrorWrapper = (message) => {
 						</p>
 					</Button>
 				</ConfirmWindow>
-				
+
 			</ModalBackdrop>
 		}
 
 		{showResetWindow &&
-		
+
 		<ModalBackdrop
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -735,10 +674,9 @@ const ErrorWrapper = (message) => {
 						</p>
 					</Button>
 				</ConfirmWindow>
-				
+
 			</ModalBackdrop>
 		}
       </>
     );
 };
-  

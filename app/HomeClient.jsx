@@ -6,7 +6,7 @@ import { css } from '@emotion/css';
 import { useTheme } from '@emotion/react';
 import { Formats } from '@/components/Formats/Formats';
 import { MainEventsSlider } from '@/components/MainEventsSlider';
-// import { Form } from '@/components/Form';
+
 import { FilterOnMain } from '@/components/Filter/FilterOnMain';
 import styled from "@emotion/styled";
 import { ConfirmRegistration } from '@/components/ConfirmRegistration';
@@ -16,7 +16,7 @@ import { MainEventsTest } from '@/components/MainEventsTest';
 
 export default function Main({ initialData }) {
 	const theme = useTheme();
-	
+
 	useEffect(()=>{
 		console.log('check')
 	}, [])
@@ -47,11 +47,9 @@ export default function Main({ initialData }) {
 						margin-bottom: 16px;
 
 						@media(max-width: 1439px) {
-							// font-size: 60px;
 						}
 						@media(max-width: 575px) {
 							font-size: 40px;
-							// margin-bottom: 24px;
 						}
 
 						span {
@@ -66,7 +64,6 @@ export default function Main({ initialData }) {
 									width: 76px;
 									height: 77px;
 									background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="76" height="77" viewBox="0 0 76 77" fill="none"><path d="M4.42376 5.83338L0.194579 70.1934C-0.038503 73.7404 2.91208 76.6778 6.45806 76.4288L70.5474 71.9281C73.6197 71.7124 76.0018 69.1572 76.0018 66.0773V9.95374C76.0018 6.85632 73.5933 4.29284 70.5019 4.09991L10.6417 0.364128C7.41623 0.162832 4.63567 2.6086 4.42376 5.83338Z" fill="%23B3ED73"/></svg>');
-									// z-index: -1;
 									background-size: cover;
 
 									@media(max-width: 1439px) {
@@ -94,14 +91,12 @@ export default function Main({ initialData }) {
 	position: relative;
 
 						&::before {
-							// content: '';
 							position: absolute;
 							left: -15px;
 							top: 0;
 							width: 76px;
 							height: 77px;
 							background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="76" height="77" viewBox="0 0 76 77" fill="none"><path d="M4.42376 5.83338L0.194579 70.1934C-0.038503 73.7404 2.91208 76.6778 6.45806 76.4288L70.5474 71.9281C73.6197 71.7124 76.0018 69.1572 76.0018 66.0773V9.95374C76.0018 6.85632 73.5933 4.29284 70.5019 4.09991L10.6417 0.364128C7.41623 0.162832 4.63567 2.6086 4.42376 5.83338Z" fill="%23B3ED73"/></svg>');
-							// z-index: -1;
 							background-size: cover;
 
 							@media(max-width: 1439px) {
@@ -143,14 +138,12 @@ export default function Main({ initialData }) {
 					width: 200vw;
 					height: 600px;
 					background-color: ${({ theme }) => theme.colors.purple};
-					// z-index: -1;
 
 					@media(max-width: 1339px) {
 						content: none;
 					}
 				}
 	`
-	
 
 	useEffect(()=>{
 		console.log('PUBLIC VERSION', process.env.NEXT_PUBLIC_VERSION)
@@ -161,7 +154,7 @@ export default function Main({ initialData }) {
 			<div style={{backgroundColor: '#F5F7FA', paddingBottom: 64}}>
 			<Container>
 				<PromoMain>
-					
+
 					<AnimatedTitle
 					initial={{ x: 50, opacity: 0 }}
 					animate={{ x: 0, opacity: 1 }}
@@ -182,7 +175,7 @@ export default function Main({ initialData }) {
 				</PromoMain>
 
 			</Container>
-			
+
 			<Container $fullWidth>
 				<FilterOnMain />
 			</Container>
@@ -192,12 +185,10 @@ export default function Main({ initialData }) {
 					<MainEventsSlider initialData={initialData?.interestingEvents || null} />
 				</Container>
 			</PurpleBg>
-			
-			<Formats initialItems={initialData?.popularFormats || null} />
-			
-			<MainEventsTest initialEvents={initialData?.nearEvents || []} initialTotal={initialData?.nearEventsTotal || 0} />
 
-			{/* <Form /> */}
+			<Formats initialItems={initialData?.popularFormats || null} />
+
+			<MainEventsTest initialEvents={initialData?.nearEvents || []} initialTotal={initialData?.nearEventsTotal || 0} />
 
 			<Suspense fallback={null}>
 				<ConfirmRegistration />
@@ -205,7 +196,7 @@ export default function Main({ initialData }) {
 			<Suspense fallback={null}>
 				<ResetPassword />
 			</Suspense>
-			
+
 		</>
 	);
 }

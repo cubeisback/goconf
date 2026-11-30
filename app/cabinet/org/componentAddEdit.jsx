@@ -34,7 +34,7 @@ const AddEdit = () => {
 
 		handleGetOrganizationsMeta()
 	}, [ready, token]);
-	
+
 	const [organizationStatus, setOrganizationStatus] = useState();
 
 	useEffect(()=>{
@@ -82,9 +82,7 @@ const AddEdit = () => {
 			console.error(error);
 		}
 	}
-	
 
-	// https://dev.goconf.ru/wp-json/account/v2/company/meta/
 	const [metaParameters, setMetaParameters] = useState(null)
 	const handleGetOrganizationsMeta = async() => {
 		try {
@@ -96,17 +94,16 @@ const AddEdit = () => {
 				},
 			}
 			);
-			// console.log('organizations meta', response.data)
+
 			if (response.status === 200) {
 				setMetaParameters(response.data)
-				// console.log("events", response.data);
+
 			}
 		} catch (error) {
 			console.error("organizations meta error", error);
 		}
 	};
 
-	// https://dev.goconf.ru/wp-json/account/v2/company/editor/
 	const [dataOrganization, setDataOrganization] = useState({
 		name: '',
 		logo: {},
@@ -126,7 +123,6 @@ const AddEdit = () => {
 	})
 
 	const [contentLength, setContentLength] = useState(0);
-	
 
 	const handleDataOrganizaionChange = (e) => {
 		const { name, value, type, checked } = e.target;
@@ -202,7 +198,7 @@ const AddEdit = () => {
 
 	const handleSubmitTest = async (status) => {
 		if (id) {
-			// The list includes the actual publication status, even if the edit response omits it.
+
 			const response = await axios.get(
 				getApiUrl("/backend/wp-json/account/v2/companies/"),
 				{ headers: { Authorization: `Bearer ${token}` } }
@@ -217,21 +213,19 @@ const AddEdit = () => {
 		let testImage = dataOrganization.logo;
 
 		if (file) {
-			const uploaded = await handleUploadImage(); // сначала загружаем изображение
-			if (!uploaded) return; // если ошибка, не отправляем дальше
+			const uploaded = await handleUploadImage();
+			if (!uploaded) return;
 			testImage = uploaded;
 		}
 
 		const payload = {
 			...dataOrganization,
 			logo: testImage,
-			// другие поля
+
 		};
-		return await handleAddOrganizationSubmit(payload, status); // основной запрос
+		return await handleAddOrganizationSubmit(payload, status);
 	};
 
-
-	//TODO объеденить валидации
 	const Error = styled.div`
 		font-size: 12px;
 		color: #FC1234;
@@ -241,7 +235,7 @@ const AddEdit = () => {
 	const ErrorWrapper = (message) => {
 		return (
 			<AnimatePresence>
-				<motion.div 
+				<motion.div
 					initial={{ opacity: 0, x: -20, }}
 					animate={{ opacity: 1, x: 0 }}
 					exit={{ opacity: 0, x: 0 }}
@@ -260,32 +254,18 @@ const AddEdit = () => {
 		title: 'Сохранение',
 		description: `Вы действительно хотите сохранить?`,
 		onConfirm: async () => {
-			// if(dataOrganization.name != '') {
-			// 	handleSubmitTest(), 
-			// 	router.replace('/cabinet/org')
-			// } else {
-			// 	set
-			// 	closeModal()
-			// }
+
 			const errors = {};
 
 			if (!dataOrganization.name.trim()) {
 				errors.name = "Название обязательно";
 			}
 
-			// if (!dataOrganization.city.trim()) {
-			// errors.city = "Город обязателен";
-			// }
-
-			// сюда добавляешь правила под остальные поля
-			
-			
-		
 			if (Object.keys(errors).length > 0) {
 				closeModal()
 				setOrganizatorErrors(errors);
 				window.scrollTo({ top: 0, behavior: 'smooth' });
-				// return;
+
 			} else {
 				try {
 					const saved = await handleSubmitTest(organizationStatus === 'publish' ? 'publish' : 'moderation');
@@ -304,7 +284,6 @@ const AddEdit = () => {
 		});
 	};
 
-
 		const handleRemoveImageModal = (id) => {
 			openModal({
 			title: 'Подтвердить действие',
@@ -319,8 +298,7 @@ const AddEdit = () => {
 			confirmText: 'Удалить',
 			});
 		};
-	
-	
+
 	return (
 		<LkWrapper>
 			<Container>
@@ -328,7 +306,7 @@ const AddEdit = () => {
 					<LkMenu />
 					<UserMain
 					initial={{ opacity: 0, y: 50 }}
-					animate={{ opacity: 1, y: 0 }} 
+					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: .3 }}>
 						<div className={css`
 							display: flex;
@@ -359,12 +337,11 @@ const AddEdit = () => {
 								<p className={css`color: #6C6C71;`}>Юридическое наименование вашей организации или ИП</p>
 							</div>
 							<input className={input} type="text" placeholder="Название" name="name" value={dataOrganization.name} onChange={handleDataOrganizaionChange} style={organizatorErrors.name && {border: '1px solid #FC1234'}} />
-							{organizatorErrors.name && 
+							{organizatorErrors.name &&
 								<div style={{marginTop: 8}}>{ErrorWrapper(organizatorErrors.name)}</div>
 							}
 						</div>
-						
-						
+
 						<input
 							type="file"
 							ref={inputRef}
@@ -375,15 +352,15 @@ const AddEdit = () => {
 						<div className={css`display: flex;flex-direction:column;gap:8px;margin-bottom:24px;`}>
 							<div className={css`color: #47474D;font-size: 14px;line-height:1.16;`}>Логотип</div>
 							<div style={{ width: 96, height: 96, borderRadius: '100%', backgroundColor: '#fff', padding: 10, cursor: 'pointer', overflow: 'hidden', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-										
-										{dataOrganization?.logo?.id && !previewUrl ? 
+
+										{dataOrganization?.logo?.id && !previewUrl ?
 											<img src={dataOrganization.logo.url} alt="preview" style={{objectFit: 'contain', objectPosition: '50% 50%', width: '100%', height: '100%'}} onClick={handleButtonClick} />
 										:
-																	
+
 											previewUrl ? <img src={previewUrl} alt="preview" style={{objectFit: 'contain', objectPosition: '50% 50%', width: '100%', height: '100%'}} onClick={handleButtonClick} /> : <AvatarIcon style={{position: 'absolute'}} onClick={handleButtonClick} />
 										}
 							</div>
-							
+
 							<div style={{display: 'flex', gap: 8, alignItems: 'center'}}>
 								<div className={css`color: #8553F9;font-size: 14px;line-height:1.16;cursor: pointer;`} onClick={handleButtonClick}>Выберите файл</div>
 								<div style={{display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center'}}>
@@ -408,39 +385,13 @@ const AddEdit = () => {
 																</div>
 															</div>
 							</div>
-							
-							{/* {previewUrl ? (
-								<div>
-									<div style={{ width: 96, height: 96, borderRadius: '100%', backgroundColor: '#fff', padding: 10, cursor: 'pointer', overflow: 'hidden' }}>
-										<img src={previewUrl} alt="preview" style={{objectFit: 'contain', objectPosition: '50% 50%', width: '100%', height: '100%'}} onClick={handleButtonClick} />
-									</div>
-								
-								{dataOrganization.logo?.id && (
-									<button onClick={() => handleRemoveImage(dataOrganization.logo.id)}>Удалить</button>
-								)}
-								</div>
-							) : (
-								dataOrganization?.logo?.url ?
-								<div>
-									<div style={{ width: 96, height: 96, borderRadius: '100%', backgroundColor: '#fff', padding: 10, cursor: 'pointer', overflow: 'hidden' }}>
-										<img src={dataOrganization.logo.url} alt="preview" style={{objectFit: 'contain', objectPosition: '50% 50%', width: '100%', height: '100%'}} onClick={handleButtonClick} />
-									</div>
-								{dataOrganization.logo?.id && (
-									<button onClick={() => handleRemoveImage(dataOrganization.logo.id)}>Удалить</button>
-								)}
-								</div>
-								:
-								<AvatarIcon onClick={handleButtonClick} style={{cursor: 'pointer'}} />
-								
-							)}
-							
-							<div className={css`color: #8553F9;font-size: 14px;line-height:1.16;cursor: pointer;`} onClick={handleButtonClick}>Выберите файл</div> */}
+
 							<div>
 								<div className={css`font-size: 12px;line-height:1.2;`}>Маскимальный размер <span className={css`color: #6C6C71;`}>- 1мб</span></div>
 								<div className={css`font-size: 12px;line-height:1.2;`}>Формат <span className={css`color: #6C6C71;`}>- PNG или SVG</span></div>
 							</div>
 						</div>
-						
+
 						<div className={css`margin-bottom: 24px;`}>
 							<div className={css`display: flex;gap:16px;justify-content:space-between;font-size: 14px;line-height:1.16;margin-bottom:8px; 
 								@media(max-width: 575px) {
@@ -453,7 +404,7 @@ const AddEdit = () => {
 							<textarea className={textarea} placeholder="Краткое описание" name="text_short" value={dataOrganization.text_short.replace(/<[^>]*>?/gm, '')} onChange={handleDataOrganizaionChange} maxLength={200}></textarea>
 							<div className={css`color: #6C6C71;font-size: 14px;line-height:1.16;text-align: right;margin-top: 8px;`}>{dataOrganization.text_short.length} / 200</div>
 						</div>
-					
+
 						<div className={css`margin-bottom: 24px;`}>
 							<div className={css`display: flex;gap:16px;justify-content:space-between;font-size: 14px;line-height:1.16;margin-bottom:8px;
 								@media(max-width: 575px) {
@@ -473,15 +424,7 @@ const AddEdit = () => {
 									setContentLength(length);
 								}}
 							/>
-							{/* <TextEditor
-								content={dataOrganization?.text || ""}
-								onChange={(html, length) =>
-								setDataOrganization((prev) => ({
-									...prev,
-									text: html,
-								}))
-								}
-							/> */}
+
 							<div className={css`color: #6C6C71;font-size: 14px;line-height:1.16;text-align: right;margin-top: 8px;`}>{contentLength} / 5000</div>
 						</div>
 
@@ -501,11 +444,11 @@ const AddEdit = () => {
 									flex: 0 1 100%;
 								}`}>
 								<p className={css`font-size: 14px;line-height:1.16;margin-bottom: 8px;`}>Город</p>
-								<CityDropdown 
-									options={metaParameters?.cities} 
-									handleDataOrganizaionCityChange={handleDataOrganizaionCityChange} 
+								<CityDropdown
+									options={metaParameters?.cities}
+									handleDataOrganizaionCityChange={handleDataOrganizaionCityChange}
 									value={dataOrganization.city}
-									placeholder={'Выбрать город'} 
+									placeholder={'Выбрать город'}
 								/>
 							</div>
 							<div className={css`flex: 0 1 calc(50% - 12px); @media(max-width: 575px) {
@@ -524,9 +467,7 @@ const AddEdit = () => {
 									flex: 0 1 100%;
 								}`}>
 								<p className={css`font-size: 14px;line-height:1.16;margin-bottom: 8px;`}>Номер телефона</p>
-								{/* {dataOrganization.phones.map((i)=>(
-									<div key={i.value}>{i.value}</div>
-								))} */}
+
 								<IMaskInput
 									className={input}
 									name="phones"
@@ -579,12 +520,12 @@ const AddEdit = () => {
 
 						{organizatorErrors.save && <div role="alert" style={{ marginBottom: 16 }}>{ErrorWrapper(organizatorErrors.save)}</div>}
 						<div className={css`display: flex;gap:16px;`}>
-							{/* <Button className={cx(css`color:#8553F9!important;background-color:#fff!important;`)}>Предпросмотр</Button> */}
-							<Button 
-							// onClick={()=>{console.log(dataOrganization)}}
+
+							<Button
+
 							onClick={handleSubmitTestModal}
 							>
-								{/* handleSubmitTest */}
+
 								<p>
 									<span>Сохранить</span>
 									<span>Сохранить</span>

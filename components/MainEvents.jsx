@@ -11,14 +11,13 @@ import { formatDate, getApiUrl } from "@/functions/functions";
 import Link from "next/link";
 import EventCover from '@/components/EventCover';
 
-
 export const MainEvents = ({onPage, similar, id, events, archive, showMore = false}) => {
     const theme = useTheme();
 
     const [limit, setLimit] = useState(5);
 
     const [nearEvents, setNearEvents] = useState(events ?? null)
-   
+
     useEffect(() => {
         if (events === undefined || events === null) {
             if(similar && id) {
@@ -59,7 +58,7 @@ export const MainEvents = ({onPage, similar, id, events, archive, showMore = fal
             }
         `}>
             <Container>
-                {!onPage ? 
+                {!onPage ?
                 <div className={css`
                     text-align: center;
                     font-family: Impact;
@@ -71,7 +70,7 @@ export const MainEvents = ({onPage, similar, id, events, archive, showMore = fal
                         font-size: 32px;
                         margin-bottom: 48px;
                     }
-                `}>{similar ? 'Похожие мероприятия' : 'Ближайшие события'}</div> 
+                `}>{similar ? 'Похожие мероприятия' : 'Ближайшие события'}</div>
                 :
 				<div className={css`
                     font-family: Impact;
@@ -88,11 +87,11 @@ export const MainEvents = ({onPage, similar, id, events, archive, showMore = fal
                     margin-bottom: 32px;
                 `}>
                     {nearEvents && nearEvents.slice(0, limit).map((item, index) => (
-                        <motion.div 
+                        <motion.div
                             initial={{ y: 50, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ duration: 0.3 }}
-                            key={index} 
+                            key={index}
                             className={css`
                                 padding-bottom: 32px;
                                 margin-bottom: 32px;
@@ -150,10 +149,10 @@ export const MainEvents = ({onPage, similar, id, events, archive, showMore = fal
 										if (item.date_start === item.date_end) {
 										return formatDate(item.date_start);
 										} else if (m1 === m2 && y1 === y2) {
-										// Берём отформатированную дату и убираем оттуда число, оставляя "июня 2025"
+
 										const formatted = formatDate(item.date_start);
-										const [, monthAndYear] = formatted.split(' ', 2); // может вернуть только месяц
-										const rest = formatted.slice(formatted.indexOf(' ') + 1); // "июня 2025"
+										const [, monthAndYear] = formatted.split(' ', 2);
+										const rest = formatted.slice(formatted.indexOf(' ') + 1);
 										return `${d1}–${d2} ${rest}`;
 										} else {
 										return (
@@ -166,8 +165,6 @@ export const MainEvents = ({onPage, similar, id, events, archive, showMore = fal
 									})()
 									}
 
-									{/* <br/>было<br/> */}
-									{/* {formatDate(item.date_start)} -<br/> {formatDate(item.date_end)} */}
 								</div>
                                 <div className={css`
                                     font-size: 14px;
@@ -266,7 +263,7 @@ export const MainEvents = ({onPage, similar, id, events, archive, showMore = fal
                                     font-weight: 500;
                                     line-height: 1.36;    
                                 `} dangerouslySetInnerHTML={{ __html: item.title }} />
-                                
+
                                 <div className={css`
                                     font-size: 14px;
                                     line-height: 1.16;

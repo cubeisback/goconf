@@ -34,12 +34,12 @@ const Input = styled.input`
   }
 `;
 
-const CityDropdown = ({ 
-  options, 
-  placeholder, 
-  handleDataOrganizaionCityChange, 
-  value, 
-  fullCityData = false 
+const CityDropdown = ({
+  options,
+  placeholder,
+  handleDataOrganizaionCityChange,
+  value,
+  fullCityData = false
 }) => {
   const theme = useTheme();
 
@@ -58,18 +58,12 @@ const [selectedValue, setSelectedValue] = useState(getNormalizedValue(value, ful
 
   const [cities, setCities] = useState([]);
 
-//   useEffect(() => {
-//     if (value !== undefined && value !== selectedValue) {
-//       setQuery(fullCityData ? value.name : value);
-//       setSelectedValue(fullCityData ? value.name : value);
-//     }
-//   }, [value]);
 useEffect(() => {
   setQuery(getNormalizedValue(value, fullCityData));
   setSelectedValue(getNormalizedValue(value, fullCityData));
 }, [value, fullCityData]);
-  
-  useEffect(() => {    
+
+  useEffect(() => {
     if (options) {
       setCities(options);
     }
@@ -80,7 +74,7 @@ useEffect(() => {
       inputRef.current.focus();
     }
   }, [isOpen]);
-  
+
   const filteredOptions = cities.filter(city =>
     city.name.toLowerCase().includes(query.toLowerCase())
   );
@@ -90,12 +84,12 @@ useEffect(() => {
   };
 
   const handleSelect = (city) => {
-    const selected = city === 'Все города' 
-      ? (fullCityData ? null : '') 
+    const selected = city === 'Все города'
+      ? (fullCityData ? null : '')
       : (fullCityData ? city : city.name);
 
 	  console.log(selected)
-	// selected.name ? handleDataOrganizaionCityChange(selected.name) : handleDataOrganizaionCityChange(selected);
+
 	handleDataOrganizaionCityChange(selected)
     setQuery(city === 'Все города' ? '' : city.name);
     setSelectedValue(city === 'Все города' ? '' : city.name);
@@ -129,7 +123,7 @@ useEffect(() => {
   }, []);
 
   return (
-    <div 
+    <div
       style={{position: 'relative'}}
       ref={dropdownRef}
     >
@@ -143,13 +137,13 @@ useEffect(() => {
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
         />
-        <ArrowDown 
+        <ArrowDown
           className={css`
             cursor:pointer;
             transition: ${theme.transition};
             transform: rotate(${isOpen ? '-180deg' : '0deg'});
-          `} 
-          onClick={() => setIsOpen(prev => !prev)} 
+          `}
+          onClick={() => setIsOpen(prev => !prev)}
         />
       </Dropdown>
 

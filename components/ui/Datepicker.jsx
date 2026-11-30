@@ -9,7 +9,7 @@ const CalendarIcon = () => (
 import { filterSelector, SelectorDate } from "@/styles/ui";
 import DatePicker from "react-datepicker";
 import {ru} from 'date-fns/locale/ru';
-// import "react-datepicker/dist/react-datepicker.css"; //TODO remove
+
 import "./my-datepicker.css";
 
 const Datepicker = ({full, title, fixmob, handleFilterChange, filterValues, type, setStoreDate}) => {
@@ -30,13 +30,13 @@ const Datepicker = ({full, title, fixmob, handleFilterChange, filterValues, type
   if (filterValues && filterValues[type]) {
     setStartDate(filterValues[type]);
   } else {
-    // Попытка получить дату из sessionStorage
+
 	if (typeof window !== 'undefined') {
 		const sessionDate = window.sessionStorage.getItem('date-store');
 		if (sessionDate) {
 			const parsed = JSON.parse(sessionDate);
-			// onesadasd = parsed?.state?.mainDates?.dateStart || null;
-      		// dateEnd = parsed?.state?.mainDates?.dateEnd || null;
+
+
 			console.log(parsed?.state?.mainDates?.dateStart, 'ASDGAJSDJASHDASHD')
 			if(type == 'start') {
 				setStartDate(parsed?.state?.mainDates?.dateStart);
@@ -44,17 +44,13 @@ const Datepicker = ({full, title, fixmob, handleFilterChange, filterValues, type
 				setStartDate(parsed?.state?.mainDates?.dateEnd);
 			}
 
-		// setStartDate(sessionDate);
-		// handleFilterChange(sessionDate, type); // Запустить обработчик фильтрации
-		// setStoreDate && setStoreDate(sessionDate); // Синхронизировать со store
 		} else {
 		setStartDate(null);
 		}
 	}
-    
+
   }
 }, [filterValues]);
-
 
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -62,9 +58,9 @@ const Datepicker = ({full, title, fixmob, handleFilterChange, filterValues, type
             setShowDate(false);
           }
         };
-    
+
         document.addEventListener("mousedown", handleClickOutside);
-    
+
         return () => {
           document.removeEventListener("mousedown", handleClickOutside);
         };
@@ -93,8 +89,8 @@ const Datepicker = ({full, title, fixmob, handleFilterChange, filterValues, type
                             font-family: inherit;
                         }
                     `}>
-                  <DatePicker 
-                    selected={startDate ? parseDateString(startDate) : null} 
+                  <DatePicker
+                    selected={startDate ? parseDateString(startDate) : null}
                     locale={customRu}
                     onChange={(date) => {
                         const day = String(date.getDate()).padStart(2, '0');

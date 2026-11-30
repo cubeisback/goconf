@@ -1,6 +1,5 @@
 "use client"
 
-
 import { motion } from 'framer-motion';
 import { useTheme } from "@emotion/react";
 import { useState } from "react";
@@ -16,16 +15,16 @@ export const FilterOnMain = ({full, setEvents}) => {
     const theme = useTheme();
 
     const filtersData = useFiltersStore((state) => state.filtersData)
-	
+
 	const setDateStart = useDateStore((state) => state.setDateStart);
   	const setDateEnd = useDateStore((state) => state.setDateEnd);
 	const handleStartDateChange = (date) => {
-	    setDateStart(date); // сохраняем дату начала
+	    setDateStart(date);
 		console.log('votdata', date)
 	};
 
 	const handleEndDateChange = (date) => {
-		setDateEnd(date); // сохраняем дату конца
+		setDateEnd(date);
 		console.log('votdata', date)
 	};
 
@@ -33,7 +32,7 @@ export const FilterOnMain = ({full, setEvents}) => {
 
 	const [filterUrl, setFilterUrl] = useState('')
 	const handleSubmit = () => {
-		// filterUrl &&
+
 		router.push(`/events/${filterUrl}`);
 	};
 
@@ -65,7 +64,7 @@ export const FilterOnMain = ({full, setEvents}) => {
 
                     @media(max-width: 1339px) {
                       margin-bottom: ${full ? '24px' : '-24px'};
-                    //   padding-bottom: ${full ? '16px' : '80px'};
+${full ? '16px' : '80px'};
 					padding-bottom: 16px;
                     }
 	`
@@ -85,9 +84,7 @@ export const FilterOnMain = ({full, setEvents}) => {
 
     return (
         <AnimatedFilterBlock
-                // initial={{ opacity: 0 }}
-                // animate={{ opacity: 1 }}
-                // transition={{ duration: 0.3 }} //TODO Удалить появление?
+
                 >
                     <FilterItem>
                       <DropdownInput options={filtersData && filtersData.subjects} handleFilterChange={handleFilterChange} filterValues={filterValues} type={'direction'} placeholder={'Тематика'} />
@@ -98,9 +95,9 @@ export const FilterOnMain = ({full, setEvents}) => {
                     <FilterItem>
                       <DropdownInput options={filtersData && filtersData.formats} handleFilterChange={handleFilterChange} filterValues={filterValues} type={'format'} placeholder={'Формат'} />
                     </FilterItem>
-                    
+
                     <Datepicker full={full} title={'Начало'} handleFilterChange={handleFilterChange} setStoreDate={handleStartDateChange} filterValues={filterValues} type={'start'} />
-                    <Datepicker full={full} title={'Окончание'} handleFilterChange={handleFilterChange} setStoreDate={handleEndDateChange} filterValues={filterValues} type={'end'} fixmob={true} /> {/*TODO Передалать на экран*/}
+                    <Datepicker full={full} title={'Окончание'} handleFilterChange={handleFilterChange} setStoreDate={handleEndDateChange} filterValues={filterValues} type={'end'} fixmob={true} />
 
                     {!full && <Button black="true" onClick={()=>handleSubmit()}>
 						<p>
@@ -108,7 +105,7 @@ export const FilterOnMain = ({full, setEvents}) => {
 							<span>Найти</span>
 						</p>
 					</Button>}
-                    
+
         </AnimatedFilterBlock>
     )
 };

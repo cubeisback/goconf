@@ -6,7 +6,7 @@ import { css } from '@emotion/css';
 import { useTheme } from '@emotion/react';
 import { useEffect, useRef, useState } from 'react';
 import { MainEventsSlider } from '@/components/MainEventsSlider';
-// import { Form } from '@/components/Form';
+
 import { MainEvents } from '@/components/MainEvents';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
@@ -42,8 +42,7 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 			console.log('Event page response:', pageInfo);
 		}
 	}, [pageInfo]);
-	
-	// Дозагружаем данные если initialData не было
+
   useEffect(() => {
     if (!initialData && slug) {
       setIsLoading(true);
@@ -63,7 +62,6 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
     }
   }, [initialData, slug]);
 
-  // Если загрузка
   if (isLoading) {
     return (
       <Container>
@@ -74,9 +72,8 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
     );
   }
 
-  // Если не найдено
   if (showNotFound || !pageInfo) {
-    // Используем notFound из next/navigation
+
     const { notFound } = require('next/navigation');
     notFound();
     return null;
@@ -96,31 +93,26 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 				},
 				}
 			);
-		
+
 			if(!isLink && pageInfo.fields.events_link) {
 				window.open(pageInfo.fields.events_link, '_blank');
 			}
-			
-		
+
 		} catch (error) {
 			console.error('Error tracking click:', error);
 			if(!isLink && pageInfo.fields.events_link) {
 				window.open(pageInfo.fields.events_link, '_blank');
 			}
 		} finally {
-		// setIsLoading(false);
+
 		}
 	};
-
-
 
 	const [isFullscreen, setIsFullscreen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isModalOpen2, setIsModalOpen2] = useState(false);
-
 
   const [videoPreview, setVideoPreview] = useState(null);
 	useEffect(() => {
@@ -158,7 +150,7 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 						<EventPageBlockMain>
 							<EventPageBlockMainImage>
 								{pageInfo.fields.anons?.url ? (
-								<Image 
+								<Image
 									src={pageInfo.fields.anons.url}
 									alt={pageInfo.data.post_title || ''}
 									width={928}
@@ -174,7 +166,7 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 							<EventPageArticle dangerouslySetInnerHTML={{ __html: pageInfo.data.post_content }} />
 
 							{pageInfo?.tariff.value === 'advanced' && (
-							
+
 							<>
 							{pageInfo?.fields?.group_gallery?.gallery &&
 							<div style={{paddingTop: 32}}>
@@ -215,8 +207,8 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 										</div>
 									</div>
 								</div>
-								<Swiper 
-									modules={[Navigation]} 
+								<Swiper
+									modules={[Navigation]}
 									navigation={{
 										prevEl: navigationPrevRef.current,
 										nextEl: navigationNextRef.current,
@@ -227,7 +219,7 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 											if (swiper.params) {
 											swiper.params.navigation.prevEl = navigationPrevRef.current;
 											swiper.params.navigation.nextEl = navigationNextRef.current;
-								
+
 											swiper.navigation.destroy();
 											swiper.navigation.init();
 											swiper.navigation.update();
@@ -249,7 +241,7 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 									}}
 								>
 									{pageInfo.fields.group_gallery.gallery.map((item, index) => (
-						
+
 									<SwiperSlide className={css`
 										border-radius: 24px;
 										background-color: #fff;
@@ -274,12 +266,10 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 									))}
 								</Swiper>
 
-
-								{/* --- Фуллскрин модалка --- */}
       {isFullscreen && (
         <div
           className="fullscreen-overlay"
-        //   onClick={() => setIsFullscreen(false)}
+
           style={{
             position: "fixed",
             inset: 0,
@@ -296,7 +286,7 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
             pagination={{ clickable: true }}
             initialSlide={activeIndex}
             style={{ width: "90%", height: "90%" }}
-            // onClick={(e) => e.stopPropagation()} // чтобы не закрывалось при клике по изображению
+
           >
             {pageInfo.fields.group_gallery.gallery.map((item, index) => (
               <SwiperSlide key={index}>
@@ -324,7 +314,6 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
             ))}
           </Swiper>
 
-          {/* Кнопка закрытия */}
           <button
             onClick={() => setIsFullscreen(false)}
             style={{
@@ -390,7 +379,7 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 									{pageInfo.fields.events_time_start && `, ${pageInfo.fields.events_time_start}` }
 								</p>
 							</EventPageBlockInfoItem>
-							{pageInfo.cities[0] && 
+							{pageInfo.cities[0] &&
 							<EventPageBlockInfoItem>
 								<span>Место проведения</span>
 								<p>{pageInfo.cities[0] && pageInfo.cities[0].name}</p>
@@ -403,7 +392,7 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 							</EventPageBlockInfoItem>
 							: null
 							}
-							
+
 							<EventPageBlockInfoItem>
 								<span>Стоимость</span>
 								<EventPageBlockInfoItemPurple>
@@ -412,7 +401,7 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 										: `${pageInfo.fields.cost_from ? 'от ' : ''}${formatPrice(pageInfo.fields.events_cost)} руб.`}
 								</EventPageBlockInfoItemPurple>
 							</EventPageBlockInfoItem>
-							{pageInfo.formats && 
+							{pageInfo.formats &&
 							<EventPageBlockInfoItem>
 								<span>Формат</span>
 
@@ -421,18 +410,18 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 								))}
 							</EventPageBlockInfoItem>
 							}
-							{pageInfo.company[0] && 
+							{pageInfo.company[0] &&
 							<EventPageBlockInfoItem>
 								<span>Организатор</span>
 								<Link href={`/organizer/${pageInfo.company[0] && pageInfo.company[0].slug}`}>{pageInfo.company[0] && pageInfo.company[0].name}</Link>
 							</EventPageBlockInfoItem>
 							}
 							</EventPageBlockInfoBlock>
-							
+
 							{!pageInfo.fields.events_owner &&
-								<EventPageBlockInfoIsYour onClick={()=>{setIsModalOpen(true)}}>Это ваше мероприятие?</EventPageBlockInfoIsYour> 
+								<EventPageBlockInfoIsYour onClick={()=>{setIsModalOpen(true)}}>Это ваше мероприятие?</EventPageBlockInfoIsYour>
 							}
-							{pageInfo.fields.events_link && !pageInfo.fields.events_timepad && 
+							{pageInfo.fields.events_link && !pageInfo.fields.events_timepad &&
 								<MobileEventLink marginTop={!pageInfo.fields.events_owner ? 14 : 0}>
 								<Button green="true" style={{width: '100%'}} href={pageInfo.fields.events_link} target="_blank" rel="noopener noreferrer" onClick={handleClickConversion}>
 									<p>
@@ -443,21 +432,20 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 								</MobileEventLink>
 							}
 							{pageInfo.fields.events_timepad &&
-								<TimepadWidget 
-									eventId={pageInfo.fields.events_timepad} 
+								<TimepadWidget
+									eventId={pageInfo.fields.events_timepad}
 									handleClickConversion={handleClickConversion}
 								/>
 							}
-							
+
 						</EventPageBlockInfo>
 					</EventPageBlock>
 					}
 				</Container>
 			</EventPage>
-			
+
 			<div className={css`
 				position: relative;
-				// overflow-x: hidden;
 
 				&::before {
 					content: '';
@@ -480,7 +468,6 @@ export default function EventClient({ initialData, initialInterestingEvents, ini
 			</div>
 
 			<MainEvents id={pageInfo && pageInfo.data.ID} similar={true} events={initialSimilarEvents || undefined} />
-			{/* <Form /> */}
 
 			<ModalEvent isOpen={isModalOpen} onClose={()=>setIsModalOpen(false)} onReg={()=>setIsModalOpen2(true)} eventName={pageInfo && pageInfo.data.post_title} eventId={pageInfo && pageInfo.data.ID} />
 			<Modal isOpen={isModalOpen2} onClose={()=>setIsModalOpen2(false)} />

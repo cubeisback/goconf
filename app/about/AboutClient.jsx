@@ -1,7 +1,7 @@
 'use client'
 
 import { Breadcrumbs, Button, Container, OrgPageInfo, OrgPageInfoImg, OrgPageInfoPrice, OrgPageInfoText, OrgPageInfoTitle, OrgPageSubtitle, OrgPageTitle, OrgSubtitle, PagePromo, PageTitle } from "@/styles/ui";
-// import { Form } from '@/components/Form';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
@@ -93,7 +93,6 @@ const AboutClient = ({ initialData, orgsData: initialOrgsData, promotionPreview 
 	const [orgsData, setOrgsData] = useState(initialOrgsData || null);
 	const [isLoading, setIsLoading] = useState(!initialData);
 
-	// Дозагружаем данные на клиенте только если их не передали с сервера
 	useEffect(() => {
 		if (!initialData) {
 			axios
@@ -142,7 +141,7 @@ const AboutClient = ({ initialData, orgsData: initialOrgsData, promotionPreview 
 									<SkeletonItem key={i}></SkeletonItem>
 								))}
 							</>
-						) : 
+						) :
 						aboutItems && aboutItems.map((item, index) => (
 							<AboutItem key={index}>
 								<div
@@ -165,7 +164,7 @@ const AboutClient = ({ initialData, orgsData: initialOrgsData, promotionPreview 
 									<OrgPageInfoTitle dangerouslySetInnerHTML={{ __html: interestingEvents.text_1 }}></OrgPageInfoTitle>
 									<OrgPageInfoText dangerouslySetInnerHTML={{ __html: interestingEvents.text_2 || '' }} />
 									<OrgPageInfoPrice dangerouslySetInnerHTML={{ __html: interestingEvents.text_3 || '' }} />
-									<Button 
+									<Button
 									onClick={()=>{
 											token ?
 												router.push('/cabinet/events')
@@ -193,8 +192,6 @@ const AboutClient = ({ initialData, orgsData: initialOrgsData, promotionPreview 
                     {promotionPreview}
                 </Container>
             </AboutWrapper>
-
-            {/* <Form /> */}
 
 			<Modal isOpen={isModalOpen} onClose={()=>setIsModalOpen(false)} />
         </>

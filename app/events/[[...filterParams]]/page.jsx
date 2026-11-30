@@ -2,7 +2,6 @@ import { getBaseUrl, isProductionRequest } from '@/lib/getBaseUrl';
 import EventsClient from './EventsClient';
 import { getApiUrl } from '@/functions/functions';
 
-// Функция для получения данных страницы (SEO + текст + h1)
 async function getPageData(filterParams = []) {
   const defaultForm = {
     city: null,
@@ -14,7 +13,6 @@ async function getPageData(filterParams = []) {
     isFree: false,
   };
 
-  // Преобразуем filterParams в объект фильтров
   const filters = filterParams.reduce((acc, param) => {
     const [key, value] = param.split('_');
     if (key && value) {
@@ -43,28 +41,28 @@ async function getPageData(filterParams = []) {
         next: { revalidate: 3600 }
       }
     );
-    
+
     if (!response.ok) {
       throw new Error('Failed to fetch page data');
     }
-    
+
     const data = await response.json();
     console.log('Events filter response (SSR):', data);
-    
+
     return {
-      h1: data.h1 || 'Все мероприятия', // Используем h1 из ответа API
+      h1: data.h1 || 'Все мероприятия',
       pageText: data.text || '',
       events: data.events || [],
       pastEvents: data.past_events || [],
       hasMorePastEvents: !!data.has_more_past_events,
       total: data.total || 0,
       seo: data.seo || {},
-      // Добавляем fallback на случай если h1 нет в ответе
+
       pageH1: data.h1 || (data.seo?.title ? data.seo.title : 'Все мероприятия')
     };
   } catch (error) {
     console.error('Error fetching page data:', error);
-    
+
     return {
       h1: 'Все мероприятия',
       pageText: '<p>Каталог мероприятий. Найдите подходящее событие для себя!</p>',
@@ -78,21 +76,20 @@ async function getPageData(filterParams = []) {
   }
 }
 
-// Функция для получения популярных форматов
 async function getFormatItems() {
   try {
     const response = await fetch(
       getApiUrl('/backend/wp-json/events/v2/popular-formats/'),
-      { 
+      {
         cache: 'force-cache',
         next: { revalidate: 3600 }
       }
     );
-    
+
     if (!response.ok) {
       return [];
     }
-    
+
     const data = await response.json();
     return data.items || [];
   } catch (error) {
@@ -113,8 +110,6 @@ export async function generateMetadata({ params }) {
     canonicalPath += '/' + filterParams.join('/');
   }
 
-  // Страницы с применённым фильтром: пустые — noindex, с событиями — index.
-  // На non-prod никогда не разрешаем index (иначе перебивает layout).
   const isProd = await isProductionRequest();
   const hasFilter = filterParams.length > 0;
   const hasEvents =
@@ -149,29 +144,25 @@ export async function generateMetadata({ params }) {
 export default async function EventsPage({ params }) {
   const resolvedParams = await params;
   const filterParams = resolvedParams?.filterParams || [];
-  
-  // Получаем данные на сервере
+
   const pageData = await getPageData(filterParams);
   const formatItems = await getFormatItems();
-  
-  // Формируем initialData для клиента
+
   const initialData = {
-    // Данные для блоков (будут в клиентском компоненте)
-    h1: pageData.h1, // Используем h1 из API
-    pageH1: pageData.h1, // Для обратной совместимости
+
+    h1: pageData.h1,
+    pageH1: pageData.h1,
     pageText: pageData.pageText,
-    
-    // Данные для работы компонента
+
     initialEvents: pageData.events,
     initialPastEvents: pageData.pastEvents,
     initialHasMorePastEvents: pageData.hasMorePastEvents,
     initialTotal: pageData.total,
     initialSeo: pageData.seo,
-    
-    // Дополнительные данные
+
     filterParams,
     formatItems,
   };
-  
+
   return <EventsClient params={resolvedParams} initialData={initialData} />;
 }

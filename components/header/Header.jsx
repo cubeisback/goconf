@@ -17,7 +17,7 @@ import { Modal } from "@/components/ui/Modal";
 import { useTheme } from "@emotion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-// import useWindowSizeStore from "@/store/useWindowSizeStore";
+
 import { useAuthStore } from "@/store/useAuthStore";
 import { useAuthReady } from "@/hooks/useAuthReady";
 import { useWindowSize } from "@/hooks/useWindowSize";
@@ -168,17 +168,15 @@ const Burger = styled.div`
           
 `
 
-
 export const Header = () => {
-	// const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
 	const { ready } = useAuthReady();
 	const user = useAuthStore((state) => state.user);
 	useEffect(() => {
 		if (!ready) return;
-	
+
 	}, [ready]);
-	
-	// const width = useWindowSizeStore((state) => state.width);
+
 	const { width } = useWindowSize();
 	const theme = useTheme();
 
@@ -216,14 +214,14 @@ export const Header = () => {
 				setSearchOpened(false);
 			}
 		};
-		
+
 		document.addEventListener("mousedown", handleClickOutside);
-		
+
 		return () => {
 			document.removeEventListener("mousedown", handleClickOutside);
 		};
 	}, []);
-		
+
 	const router = useRouter();
 
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -247,20 +245,17 @@ export const Header = () => {
 		setNotifications(prev => !prev);
 	};
 
-	//burger menu
 	const [burger, setBurger] = useState(false);
 
-
 	const makeEventsBtn = () => {
-		
-		ready ? 
+
+		ready ?
 		router.push('/cabinet/events/add')
-		: 
+		:
 		setIsModalOpen(true)
 
 		setBurger(false)
 	}
-  
 
   return (
     <>
@@ -270,18 +265,14 @@ export const Header = () => {
 				<LogoImg />
 			</Link>
 		</Logo>
-        {/* {width > 1199 && */}
+
         <NavWrapper $searchOpened={searchOpened}>
             <Link href="/events" >
 				<DoubleLink>
               		<span>Мероприятия</span><span>Мероприятия</span>
 			  	</DoubleLink>
             </Link>
-            {/* <Link href="/org">
-			<DoubleLink>
-              <span>Организаторам</span><span>Организаторам</span>
-			  </DoubleLink>
-            </Link> */}
+
             <Link href="/about">
 			<DoubleLink>
               <span>О&nbsp;проекте</span><span>О&nbsp;проекте</span>
@@ -293,32 +284,18 @@ export const Header = () => {
 			  </DoubleLink>
             </Link>
         </NavWrapper>
-        {/* } */}
+
         <RightSection>
-          {/* {width > 575 && 
-          <SearchWrapper
-          onClick={()=>{setSearchOpened(true)}}
-          ref={searchRef}
-          >
-            <SearchBlock $searchOpened={searchOpened}>
-              {searchOpened && <input type="text" placeholder="Поиск по мероприятиям" /> }
-            </SearchBlock>
-            
-            <SearchIconWrapper onClick={()=>{searchOpened && router.push('/events')}}>
-              <SearchIcon />
-            </SearchIconWrapper>
-            
-          </SearchWrapper>
-          } */}
-          {width > 768 && 
-            // <Link href="/cabinet/events/add">
+
+          {width > 768 &&
+
               <Button onClick={()=>makeEventsBtn()}>
                 <p>
                   <span>Разместить событие</span>
                   <span>Разместить событие</span>
                 </p>
               </Button>
-            // </Link>
+
           }
           {ready ?
           <>
@@ -350,7 +327,7 @@ export const Header = () => {
             overflow: hidden;
             text-overflow: ellipsis;
             max-width: 136px;
-          `} href="/cabinet" onClick={()=>setBurger(false)}> 
+          `} href="/cabinet" onClick={()=>setBurger(false)}>
 		  	{width > 575 && user?.user?.data?.display_name
 			? user.user.data.display_name
 			: <UserIcon32 />}
@@ -411,7 +388,7 @@ export const Header = () => {
           :
           <div onClick={()=>setIsModalOpen(true)} className={css`display: flex;gap:5px;align-items:center;line-height:1.28;cursor:pointer;`}>
             {width > 575 ? <UserIcon /> : <UserIcon32 /> }
-            {width > 575 && 
+            {width > 575 &&
 			<DoubleLink>
 				<span>Войти</span>
 				<span>Войти</span>
@@ -419,7 +396,7 @@ export const Header = () => {
 			}
           </div>
           }
-          {width < 1200 && 
+          {width < 1200 &&
           <Burger
 			$burger={burger}
           	onClick={()=>setBurger(prev => !prev)}
@@ -431,12 +408,12 @@ export const Header = () => {
           </Burger>
           }
         </RightSection>
-      
+
       <AnimatePresence>
-        {notifications && 
+        {notifications &&
           <motion.div
           initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }} 
+          animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 50 }}
           transition={{ duration: .3 }}
           className={css`
@@ -469,14 +446,13 @@ export const Header = () => {
 
       <Modal isOpen={isModalOpen} onClose={()=>setIsModalOpen(false)} />
 
-      
     </HeaderBlock>
 
     <AnimatePresence>
-    {burger && 
-      <motion.div 
+    {burger &&
+      <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }} 
+        animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: .3 }}
         className={css`
@@ -501,35 +477,13 @@ export const Header = () => {
           gap: 32px;
           padding: 24px 16px;
         `}>
-          {/* <div className={css`
-                                  background-color: #fff;
-                                  border-radius: 28px;
-                                  padding: 14px 16px;
-                                  width: 608px;
-                                  font-size: 14px;
-                                  line-height: 1.16;
-                                  display: flex;
-                                  gap: 8px;
-                                  align-items: center;
-                                  border: 1px solid #EDEDEE;
-          
-                                  @media(max-width: 640px) {
-                                      width: 100%;
-                                  }
-                              `}>
-                                  <input className={cx(input, css`padding: 0 4px;`)} type="text" placeholder='Поиск по мероприятиям' />
-                                  <SearchIcon className={css`cursor: pointer;`} />
-                              </div> */}
+
             <Link href="/events" onClick={()=>setBurger(false)}>
 			<DoubleLink>
               <span>Мероприятия</span><span>Мероприятия</span>
 			  </DoubleLink>
             </Link>
-            {/* <Link href="/org" onClick={()=>setBurger(false)}>
-			<DoubleLink>
-              <span>Организаторам</span><span>Организаторам</span>
-			  </DoubleLink>
-            </Link> */}
+
             <Link href="/about" onClick={()=>setBurger(false)}>
 			<DoubleLink>
               <span>О&nbsp;проекте</span><span>О&nbsp;проекте</span>
@@ -548,21 +502,21 @@ export const Header = () => {
           align-items: center;
 		  text-align: center;
         `}>
-          {/* <Link href="/cabinet/events/add"> */}
+
               <Button onClick={()=>makeEventsBtn()}>
                 <p>
                   <span>Разместить событие</span>
                   <span>Разместить событие</span>
                 </p>
               </Button>
-            {/* </Link> */}
+
           <Link href="">Пользовательское соглашение</Link>
           <div>© GoCONF 2025</div>
         </div>
       </motion.div>
     }
     </AnimatePresence>
-    
+
     </>
   );
 }

@@ -31,16 +31,15 @@ const EventDate = ({title, fixmob, initialDate, changeDate, whatDate, error}) =>
       },
     };
 
-
     useEffect(() => {
         const handleClickOutside = (event) => {
           if (datePickerRef.current && !datePickerRef.current.contains(event.target)) {
             setShowDate(false);
           }
         };
-    
+
         document.addEventListener("mousedown", handleClickOutside);
-    
+
         return () => {
           document.removeEventListener("mousedown", handleClickOutside);
         };
@@ -93,13 +92,13 @@ const EventDate = ({title, fixmob, initialDate, changeDate, whatDate, error}) =>
                             font-family: inherit;
                         }
                     `}>
-                  <DatePicker 
-                    selected={startDate ? parseDateString(startDate) : null} 
+                  <DatePicker
+                    selected={startDate ? parseDateString(startDate) : null}
                     locale={customRu}
 					minDate={new Date()}
                     onChange={(date) => {
                         const day = String(date.getDate()).padStart(2, '0');
-                        const month = String(date.getMonth() + 1).padStart(2, '0'); // Месяцы начинаются с 0
+                        const month = String(date.getMonth() + 1).padStart(2, '0');
                         const year = date.getFullYear();
 
                         const formattedDate = `${day}.${month}.${year}`;

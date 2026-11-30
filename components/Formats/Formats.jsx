@@ -12,7 +12,7 @@ import { Navigation } from 'swiper/modules';
 import axios from 'axios';
 import Link from 'next/link';
 import { getApiUrl } from '@/functions/functions';
-// import useWindowSizeStore from '@/store/useWindowSizeStore';
+
 import SliderArrow from "@/public/images/svg/arrow.svg";
 
 import image1 from '/public/images/formats_1.jpg'
@@ -147,8 +147,6 @@ export const Formats = ({ initialItems = null }) => {
       const navigationNextRef = useRef(null);
     const theme = useTheme();
 
-	// const width = useWindowSizeStore((state) => state.width);
-
     const [formatItems, setFormatItems] = useState(initialItems);
 	const [isLoading, setIsLoading] = useState(!initialItems);
     useEffect(() => {
@@ -168,7 +166,6 @@ export const Formats = ({ initialItems = null }) => {
     const duplicatedItems = formatItems
   ? Array(Math.ceil(20 / formatItems.length)).fill(formatItems).flat()
   : [];
-    
 
     return (
         <FormatsBlock>
@@ -190,7 +187,6 @@ export const Formats = ({ initialItems = null }) => {
                   }
                   `}>
 
-                
                 <FormatsTitle>Популярные форматы</FormatsTitle>
 
                 <SliderBlockTopNav>
@@ -208,114 +204,19 @@ export const Formats = ({ initialItems = null }) => {
                     </Next>
                 </SliderBlockTopNav>
                 </div>
-            
-            {
-            // width > 767 ?
-			isLoading ? (
-  // Скелетоны (например, 3 заглушки)
-  <>
-  {/* <div className={css`display: flex;
-	gap: 32px;`}>
-    {[...Array(3)].map((_, i) => (
-      <div key={i} className={css`
-	  	background: #f90;
-		padding: 1rem;
-		margin-bottom: 1rem;
-		border-radius: 8px;
-		animation: pulse 1.5s infinite;
-		height: 473px;
-		width: 33%;
 
-		@keyframes pulse {
-			0% { opacity: 1 }
-			50% { opacity: 0.5 }
-			100% { opacity: 1 }
-			}
-	  `}>
-      </div>
-    ))}
-	</div> */}
+            {
+
+			isLoading ? (
+
+  <>
+
   </>
 ) :
-//             <div style={{minHeight: 235}}>
-            
-//                 {formatItems && (
-//   <div className={css`
-//     display: flex;
-//     flex-wrap: nowrap;
-//     animation: scroll-left 20s linear infinite;
 
-//     @keyframes scroll-left {
-//       0% {
-//         transform: translateX(0);
-//       }
-//       100% {
-//         transform: translateX(-50%);
-//       }
-//     }
-//   `}>
-//     {duplicatedItems.map((item, index) =>  {
-//         const isLastInFirstHalf = index === Math.floor(duplicatedItems.length / 2) - 1;
-//     return (
-//       <Link
-//         href={`/events/${item.subject ? `direction_${item.subject}/` : ''}${item.city ? `city_${item.city}/` : ''}${item.format ? `format_${item.format}/` : ''}`}
-//         key={index}
-//         className={css`
-//           min-width: 224px;
-//           max-width: 224px;
-//           flex-shrink: 0;
-//           border-radius: 24px;
-//           overflow: hidden;
-//           position: relative;
-//           transition: ${theme.transition};
-//            ${!isLastInFirstHalf ? 'margin-right: 24px;' : ''}
-
-//           &:hover {
-//             transform: scale(1.05);
-//           }
-//         `}
-//       >
-//         <img src={item.img} alt="" />
-//         <div className={css`
-//           position: absolute;
-//           left: 0;
-//           top: 0;
-//           width: 100%;
-//           height: 100%;
-//           display: flex;
-//           flex-direction: column;
-//           justify-content: space-between;
-//           padding: 16px;
-//         `}>
-//           <div className={css`
-//             font-size: 18px;
-//             color: #fff;
-//             font-weight: 500;
-//             line-height: 1.36;
-//           `} dangerouslySetInnerHTML={{
-//             __html: item.name.replace(/\r\n/g, ''),
-//           }}></div>
-//           <div className={css`
-//             padding: 2px 4px;
-//             border-radius: 4px;
-//             background: rgba(255, 255, 255, 0.08);
-//             backdrop-filter: blur(8px);
-//             line-height: 1.28;
-//             color: #fff;
-//             width: max-content;
-//           `}>{item.count}</div>
-//         </div>
-//       </Link>
-      
-//     )})}
-//   </div>
-// )}
-
-//             </div>
-//             : 
 <div style={{padding: '0 32px 40px'}}>
-            <Swiper 
-              modules={[Navigation]} 
+            <Swiper
+              modules={[Navigation]}
                 slidesPerView='auto'
                 navigation={{
                             prevEl: navigationPrevRef.current,
@@ -327,7 +228,7 @@ export const Formats = ({ initialItems = null }) => {
                                 if (swiper.params) {
                                   swiper.params.navigation.prevEl = navigationPrevRef.current;
                                   swiper.params.navigation.nextEl = navigationNextRef.current;
-                    
+
                                   swiper.navigation.destroy();
                                   swiper.navigation.init();
                                   swiper.navigation.update();
@@ -336,64 +237,24 @@ export const Formats = ({ initialItems = null }) => {
                         }}
                         spaceBetween={26}
 
-                        // breakpoints={{
-                        //     640: {
-                        //         slidesPerView: 2,
-                        //     },
-                        //     1024: {
-                        //       slidesPerView: 3,
-                        //     },
-                        // }}
                 className={css`
-                //   padding: 0 32px 40px;
                   `}
             >
                         {formatItems && formatItems.map((item, index) => (
-                        // {customItems && customItems.map((item, index) => (
+
                             <SwiperSlide key={index} className={css`
                                 max-width: 222px;
-                                // padding: 0 10px; 
                             `}>
-                            <Link 
-                            // href=''
-                            href={`/events/${item.subject ? `direction_${item.subject}/` : ''}${item.city ? `city_${item.city}/` : ''}${item.format ? `format_${item.format}/` : ''}`} 
+                            <Link
+
+                            href={`/events/${item.subject ? `direction_${item.subject}/` : ''}${item.city ? `city_${item.city}/` : ''}${item.format ? `format_${item.format}/` : ''}`}
                             className={css`
                                 max-width: 222px;
-                                // min-width: 224px;
                                 overflow: hidden;
                                 position: relative;
                             `}>
 								<img src={item.img} alt="" />
-                                {/* <Image src={item.img} width={224} height={100} alt="" style={{borderRadius: 24}} /> */}
-                                {/* <div className={css`
-                                    position: absolute;
-                                    left: 0;
-                                    top: 0;
-                                    width: 100%;
-                                    height: 100%;
-                                    display: flex;
-                                    flex-direction: column;
-                                    justify-content: space-between;
-                                    padding: 16px;
-                                `}>
-                                    <div className={css`
-                                        font-size: 18px;
-                                        color: #fff;
-                                        font-weight: 500;
-                                        line-height: 1.36;
-                                    `} dangerouslySetInnerHTML={{
-                                        __html: item.name.replace(/\r\n/g, ''),
-                                      }}></div>
-                                    <div className={css`
-                                        padding: 2px 4px;
-                                        border-radius: 4px;
-                                        background: rgba(255, 255, 255, 0.08);
-                                        backdrop-filter: blur(8px);
-                                        line-height: 1.28;
-                                        color: #fff;
-                                        width: max-content;
-                                    `}>{item.count}</div>
-                                </div> */}
+
                                 <div style={{fontSize: 18, fontWeight: 500, lineHeight: 1.36, marginTop: 16}} dangerouslySetInnerHTML={{
                                         __html: item.name.replace(/\r\n/g, ''),
                                       }}></div>

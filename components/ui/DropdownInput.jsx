@@ -7,8 +7,6 @@ import ArrowDown from "@/public/images/svg/arrowDown.svg";
 import { useTheme } from '@emotion/react';
 import styled from "@emotion/styled";
 
-
-// const InputArrow = styled
   const Dropdown = styled.div`
 	display: flex;
     justify-content: space-between;
@@ -38,8 +36,6 @@ const Input = styled.input`
 const DropdownInput = ({ full, options, placeholder, isSimple, handleFilterChange, type, filterValues, incomeFunction }) => {
   const theme = useTheme();
 
-
-
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [selectedValue, setSelectedValue] = useState('');
@@ -47,15 +43,15 @@ const DropdownInput = ({ full, options, placeholder, isSimple, handleFilterChang
   const dropdownRef = useRef(null);
   const inputRef = useRef(null);
 
-  const [keys, setKeys] = useState([]);    // Стейт для ключей
-  const [values, setValues] = useState([]); // Стейт для значений
+  const [keys, setKeys] = useState([]);
+  const [values, setValues] = useState([]);
 
-  useEffect(() => {    
+  useEffect(() => {
     if (options) {
       const keysArray = Object.keys(options);
       const valuesArray = Object.values(options);
-      setKeys(keysArray);  // Заполняем стейт ключей
-      setValues(valuesArray); // Заполняем стейт значений
+      setKeys(keysArray);
+      setValues(valuesArray);
 
       if(filterValues) {
         const checkedValue = filterValues[type];
@@ -63,58 +59,54 @@ const DropdownInput = ({ full, options, placeholder, isSimple, handleFilterChang
           setSelectedValue(options[checkedValue] ?? '');
           setQuery(options[checkedValue] ?? '');
         } else {
-          // если значение отсутствует, сбрасываем выбор
+
           setSelectedValue(null);
           setQuery('');
         }
       }
     }
-    
-  }, [options, filterValues]);  // Эффект сработает, когда данные изменятся
-  
-  // Фильтрация опций на основе введенного текста
+
+  }, [options, filterValues]);
+
+
   const filteredOptions = values.filter(option =>
-		// option.includes(query) && option.toLowerCase().includes(query.toLowerCase())
+
 		option.toLowerCase().includes(query?.toLowerCase())
   );
 
   const handleChange = (event) => {
     setQuery(event.target.value);
-    setIsOpen(true); // Открыть список при вводе
-    setShowFullList(false); // Показывать фильтрованный список при вводе
+    setIsOpen(true);
+    setShowFullList(false);
   };
 
   const handleSelect = (value, type, index, e) => {
-    // if(!isSimple) {
+
       setSelectedValue(value);
-      setQuery(value); // Подставляем выбранное значение в инпут
-      setIsOpen(false); // Закрыть список после выбора
-      setShowFullList(true); // Показывать полный список после выбора
-    // } else {
-    //   setSelectedValue(value);
-    //   setQuery(value);
-    //   setShowFullList(true);
-    // }
+      setQuery(value);
+      setIsOpen(false);
+      setShowFullList(true);
+
     if(handleFilterChange) {
       handleFilterChange(keys[index], type);
     }
     if (typeof incomeFunction === 'function') {
       incomeFunction(keys[index]);
     }
-	
+
   };
 
   const handleFocus = () => {
-    setIsOpen(true); // Открыть список при фокусе
-    setShowFullList(true); // Показывать полный список при фокусе
+    setIsOpen(true);
+    setShowFullList(true);
   };
 
-  // Обработчик нажатия клавиш
+
   const handleKeyDown = (event) => {
     if (event.key === 'Backspace' && query.length > 0) {
-      setQuery(''); // Очищаем инпут
-      setSelectedValue(''); // Сбрасываем выбранное значение
-      event.preventDefault(); // Предотвращаем удаление по одной букве
+      setQuery('');
+      setSelectedValue('');
+      event.preventDefault();
     }
   };
 
@@ -133,14 +125,11 @@ const DropdownInput = ({ full, options, placeholder, isSimple, handleFilterChang
   }, []);
 
   return (
-    <div 
-    //   className={css`
-    //     position: relative;
-    //     // ${isSimple && 'cursor: pointer;'}
-    //   `}
+    <div
+
 	  style={{position: 'relative'}}
       ref={dropdownRef}
-    //   onClick={()=>{isSimple && setIsOpen(prev => !prev)}}
+
     >
       <Dropdown>
         <Input
@@ -149,17 +138,17 @@ const DropdownInput = ({ full, options, placeholder, isSimple, handleFilterChang
           value={query}
           onChange={handleChange}
           onFocus={handleFocus}
-          onKeyDown={handleKeyDown} // Добавляем обработчик нажатия клавиш
+          onKeyDown={handleKeyDown}
           placeholder={placeholder}
         />
-        <ArrowDown 
+        <ArrowDown
           className={css`
             cursor:pointer;
             transition: ${theme.transition};
             transform: rotate(${isOpen ? '-180deg' : '0deg'});
-            // ${isSimple && 'pointer-events: none;'}
-          `} 
-          onClick={() => setIsOpen(prev => !prev)} 
+${isSimple && 'pointer-events: none;'}
+          `}
+          onClick={() => setIsOpen(prev => !prev)}
         />
       </Dropdown>
 

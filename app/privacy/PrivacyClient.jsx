@@ -11,7 +11,6 @@ const PrivacyClient = ({ initialData }) => {
 	const [title, setTitle] = useState(initialData?.title || null);
 	const [isLoading, setIsLoading] = useState(!initialData);
 
-	// Дозагружаем данные на клиенте только если их не передали с сервера
 	useEffect(() => {
 		if (!initialData) {
 			axios
@@ -20,7 +19,7 @@ const PrivacyClient = ({ initialData }) => {
 					setPageInfo(response.data.content);
 					setTitle(response.data.title);
 					setIsLoading(false);
-					// console.log('privacy ', response.data);
+
 				})
 				.catch((error) => {
 					console.log(error);
@@ -36,14 +35,14 @@ const PrivacyClient = ({ initialData }) => {
 						<Link href="/">Главная</Link>
 						<p>{title && title}</p>
 					</Breadcrumbs>
-					{isLoading ? 
-						<SkeletonText $height="64" /> : 
+					{isLoading ?
+						<SkeletonText $height="64" /> :
 						title && <PageTitle>{title}</PageTitle>
 					}
 				</Container>
 			</PagePromo>
 			<Container>
-				{isLoading ? 
+				{isLoading ?
 					<Article>
 						<SkeletonText />
 						<SkeletonText />
@@ -65,7 +64,7 @@ const PrivacyClient = ({ initialData }) => {
 						<SkeletonText />
 					</Article>
 				:
-				pageInfo && <Article dangerouslySetInnerHTML={{ __html:  pageInfo }}></Article> 
+				pageInfo && <Article dangerouslySetInnerHTML={{ __html:  pageInfo }}></Article>
 				}
 			</Container>
         </>

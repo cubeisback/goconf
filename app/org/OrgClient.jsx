@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from 'react';
-// import { Form } from '@/components/Form';
+
 import { Breadcrumbs, Button, Container, OrgPageBlock, OrgPageBlockItem, OrgPageBlockItemList, OrgPageBlockItemPrice, OrgPageBlockItemTitle, OrgPageInfo, OrgPageInfoImg, OrgPageInfoPrice, OrgPageInfoText, OrgPageInfoTitle, OrgPagePadding, OrgPageSubtitle, OrgPageTitle, OrgSubtitle, PagePromo, PageTitle } from "@/styles/ui";
 import Link from 'next/link';
 import Image from 'next/image';
@@ -16,19 +16,8 @@ const OrgClient = ({ initialData }) => {
 	const router = useRouter();
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
-	// const [orgsData, setOrgsData] = useState(null)
-	// useEffect(() => {
-	// 	axios
-	// 		.get(getApiUrl('/backend/wp-json/pages/v2/org/'))
-	// 		.then((response) => {
-	// 			setOrgsData(response.data);
-	// 			// console.log('orgs - ', response.data)
-	// 		})
-	// 		.catch(console.error);
-	// }, []);
 	const [orgsData, setOrgsData] = useState(initialData);
-  
-  // Дозагружаем свежие данные на клиенте при необходимости
+
   useEffect(() => {
     if (!initialData) {
       axios
@@ -83,7 +72,7 @@ const OrgClient = ({ initialData }) => {
 						</OrgPageBlockItem>
 						))}
 					</OrgPageBlock>
-					
+
 					<OrgPageTitle>Интересные события</OrgPageTitle>
 					<OrgPageSubtitle>Также, мы&nbsp;предлагаем дополнительные опции продвижения,<br/> которые помогут вывести ваше событие в&nbsp;топ и&nbsp;привлечь именно ту&nbsp;аудиторию, которая вам нужна.</OrgPageSubtitle>
 					<OrgPageInfo>
@@ -91,7 +80,7 @@ const OrgClient = ({ initialData }) => {
 							<OrgPageInfoTitle dangerouslySetInnerHTML={{ __html: orgsData?.fields?.['interesting-events'].text_1 }}></OrgPageInfoTitle>
 							<OrgPageInfoText>{orgsData?.fields?.['interesting-events'].text_2}</OrgPageInfoText>
 							<OrgPageInfoPrice>{orgsData?.fields?.['interesting-events'].text_3}</OrgPageInfoPrice>
-							<Button 
+							<Button
 							onClick={()=>{
 									token ?
 										router.push('/cabinet/events')
@@ -106,9 +95,9 @@ const OrgClient = ({ initialData }) => {
 							</Button>
 						</div>
 						<OrgPageInfoImg>
-							{orgsData?.fields?.['interesting-events']?.image && 
-							<Image 
-								src={orgsData?.fields?.['interesting-events']?.image} 
+							{orgsData?.fields?.['interesting-events']?.image &&
+							<Image
+								src={orgsData?.fields?.['interesting-events']?.image}
 								alt="GoConf Организаторам"
 								width={661}
 								height={491}
@@ -118,8 +107,6 @@ const OrgClient = ({ initialData }) => {
 					</OrgPageInfo>
 				</Container>
 			</OrgPagePadding>
-
-			{/* <Form /> */}
 
 			<Modal isOpen={isModalOpen} onClose={()=>setIsModalOpen(false)} />
 		</>

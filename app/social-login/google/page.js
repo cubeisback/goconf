@@ -30,14 +30,13 @@ export function GoogleSocialLogin() {
 			});
 		}
 	}, [code, redirectUri]);
-	
+
 	return (
 		<div style={{position: 'fixed', width: '100vw', height: '100vh', background: '#fff', zIndex: 99}}>
-		
+
 		</div>
 	);
 }
-
 
 export default function GoogleSocialLoginPage() {
 	return (

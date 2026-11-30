@@ -64,21 +64,9 @@ export const ConfirmModal = () => {
               {title}
             </h1>
             <p style={{ fontSize: '14px', marginBottom: '32px', textAlign: 'center' }}>{description}</p>
-            
+
             <div style={{ display: 'flex', justifyContent: 'center', gap: '12px' }}>
-              {/* <button
-                onClick={handleConfirm}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  border: 'none',
-                  background: '#8553F9',
-                  color: 'white',
-                  cursor: 'pointer',
-                }}
-              >
-                {confirmText}
-              </button> */}
+
 			  <Button onClick={handleConfirm}>
 				<p>
 					<span>{confirmText}</span>
@@ -86,18 +74,6 @@ export const ConfirmModal = () => {
 				</p>
 			  </Button>
 
-			  {/* <button
-                onClick={handleCancel}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  border: 'none',
-                  background: '#f0f0f0',
-                  cursor: 'pointer',
-                }}
-              >
-                {cancelText}
-              </button> */}
 			  <Button className={cx(css`color:#8553F9!important;background-color:#fff!important; span {color:#8553F9!important;}`)} onClick={handleCancel}>
 				<p>
 					<span>{cancelText}</span>

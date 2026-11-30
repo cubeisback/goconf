@@ -8,20 +8,19 @@ import { useAuthStore } from "@/store/useAuthStore";
 export default function LkLayout({ children }) {
 	const router = useRouter();
 	const { token } = useAuthReady();
-	const hasHydrated = useAuthStore((state) => state.hasHydrated); // отдельно для наглядности
+	const hasHydrated = useAuthStore((state) => state.hasHydrated);
 
 	useEffect(() => {
-		// Пока Zustand ещё не подгрузил состояние — ничего не делаем
+
 		if (!hasHydrated) return;
 
-		// После загрузки: если токена нет — редиректим
 		if (!token) {
 		router.replace('/');
 		}
 	}, [hasHydrated, token]);
 
-  	if (!hasHydrated) return null; // можно спиннер
-	// Пока не гидратировано — можно показать спиннер или пусто
+	if (!hasHydrated) return null;
+
 	if (!token) return null;
 
   return <>

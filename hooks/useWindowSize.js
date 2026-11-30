@@ -1,4 +1,4 @@
-// hooks/useWindowSize.js
+
 import { useEffect } from 'react';
 import { create } from 'zustand';
 
@@ -19,7 +19,7 @@ export const useWindowSize = () => {
       });
     };
 
-    handleResize(); // Установим размеры сразу при монтировании
+    handleResize();
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
