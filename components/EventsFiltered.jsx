@@ -9,11 +9,10 @@ import { formatDate } from "../functions/functions";
 import Link from "next/link";
 import EventCover from '@/components/EventCover';
 
-
 export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadMore, currentPage, title, hideLoadMore, withTopPadding, hasMore }) => {
     const theme = useTheme();
 
-	// Проверяем, все ли события загружены
+
   const allLoaded = typeof hasMore === 'boolean'
     ? !hasMore
     : (events && total && events.length >= total);
@@ -39,7 +38,7 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
                         font-size: 32px;
                     }
 				`}>{title}</div>
-                ) : !onPage && 
+                ) : !onPage &&
                 <div className={css`
                     text-align: center;
                     font-family: Impact;
@@ -51,17 +50,17 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
                         font-size: 32px;
                         margin-bottom: 48px;
                     }
-                `}>{similar ? 'Похожие мероприятия' : 'Ближайшие события'}</div> 
+                `}>{similar ? 'Похожие мероприятия' : 'Ближайшие события'}</div>
                 }
                 <div className={css`
                     margin-bottom: 32px;
                 `}>
                     {events && events.map((item) => (
-                        <motion.div 
+                        <motion.div
                             initial={{ y: 50, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ duration: 0.3 }}
-                            key={item.id} 
+                            key={item.id}
                             className={css`
                                 padding-bottom: 32px;
                                 margin-bottom: 32px;
@@ -119,10 +118,10 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
 										if (item.date_start === item.date_end) {
 										return formatDate(item.date_start);
 										} else if (m1 === m2 && y1 === y2) {
-										// Берём отформатированную дату и убираем оттуда число, оставляя "июня 2025"
+
 										const formatted = formatDate(item.date_start);
-										const [, monthAndYear] = formatted.split(' ', 2); // может вернуть только месяц
-										const rest = formatted.slice(formatted.indexOf(' ') + 1); // "июня 2025"
+										const [, monthAndYear] = formatted.split(' ', 2);
+										const rest = formatted.slice(formatted.indexOf(' ') + 1);
 										return `${d1}–${d2} ${rest}`;
 										} else {
 										return (
@@ -134,7 +133,7 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
 										}
 									})()
 									}
-									{/* {formatDate(item.date_start)} -<br/> {formatDate(item.date_end)} */}
+
 								</div>
                                 <div className={css`
                                     font-size: 14px;
@@ -233,7 +232,7 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
                                     font-weight: 500;
                                     line-height: 1.36;    
                                 `} dangerouslySetInnerHTML={{ __html: item.title }} />
-                                    {/* {item.title}</Link> */}
+
                                 <div className={css`
                                     font-size: 14px;
                                     line-height: 1.16;
@@ -262,7 +261,7 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
 
                 {!hideLoadMore && !similar &&
 				!allLoaded && events && events.length > 0 && (
-        
+
 		<ShowMoreBtn
             onClick={onLoadMore}
           >
@@ -270,7 +269,7 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
           </ShowMoreBtn>
       )
                 }
-				
+
             </Container>
         </div>
     )

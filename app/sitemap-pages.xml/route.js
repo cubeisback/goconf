@@ -6,8 +6,8 @@ export const getApiUrl = (url) => {
 };
 
 function getBaseUrl() {
-  return process.env.NODE_ENV === 'development' 
-    ? 'http://localhost:3000' 
+  return process.env.NODE_ENV === 'development'
+    ? 'http://localhost:3000'
     : 'https://goconf.ru';
 }
 
@@ -26,28 +26,27 @@ function generateSitemapXml(urls) {
 
 export async function GET() {
   const currentBaseUrl = getBaseUrl();
-  
+
   console.log('Generating pages sitemap');
-  
+
   try {
     const apiUrl = getApiUrl('/backend/wp-json/sitemap/v2/pages');
     const res = await fetch(apiUrl, {
       cache: 'no-store',
     });
-    
+
     if (!res.ok) throw new Error(`API error: ${res.status}`);
-    
+
     const data = await res.json();
-    
+
     if (!data.success || !data.data?.urls) {
       throw new Error('Invalid response');
     }
-    
-    // Фильтруем главную страницу (glavnaya) и преобразуем
+
     const urls = data.data.urls
       .filter(item => item.slug !== 'glavnaya')
       .map(item => ({
-        url: item.loc 
+        url: item.loc
           ? item.loc.replace('https://goconf.ru', currentBaseUrl)
           : item.slug === ''
             ? currentBaseUrl
@@ -56,28 +55,28 @@ export async function GET() {
         changeFrequency: item.changefreq || 'monthly',
         priority: item.priority || 0.6,
       }));
-    
+
     console.log(`Generated ${urls.length} page URLs`);
-    
+
     const sitemapXml = generateSitemapXml(urls);
-    
+
     return new NextResponse(sitemapXml, {
       headers: {
         'Content-Type': 'application/xml',
         'Cache-Control': 'no-store, max-age=0',
       },
     });
-    
+
   } catch (error) {
     console.error('Error generating pages sitemap:', error);
-    
+
     const fallbackSitemap = generateSitemapXml([{
       url: currentBaseUrl,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
     }]);
-    
+
     return new NextResponse(fallbackSitemap, {
       headers: { 'Content-Type': 'application/xml' },
     });

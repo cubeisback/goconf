@@ -17,7 +17,7 @@ import styled from "@emotion/styled";
 	background-color: #fff;
 	border-radius: 28px;
   `;
-  
+
   const Input = styled.input`
 	font-size: 14px;
 	padding: 14px 0 14px 16px;
@@ -60,11 +60,10 @@ const EventMultiDropdown = ({ options, placeholder, incomeFunction, items }) => 
 	};
   }, []);
 
-  // Надежная проверка и преобразование items в массив
   const getSafeItems = () => {
 	if (!items) return [];
 	if (Array.isArray(items)) return items;
-	if (items.name) return [items]; // если передан одиночный объект
+	if (items.name) return [items];
 	return [];
   };
 
@@ -81,7 +80,6 @@ const EventMultiDropdown = ({ options, placeholder, incomeFunction, items }) => 
       option.name.toLowerCase().includes(query.toLowerCase())
     )
   : [];
-  
 
   	const handleSelect = (option) => {
 		incomeFunction(option);
@@ -96,7 +94,7 @@ const EventMultiDropdown = ({ options, placeholder, incomeFunction, items }) => 
 	}, [isOpen]);
 
   return (
-	<div 
+	<div
 	  style={{position: 'relative'}}
 	  ref={dropdownRef}
 	>
@@ -154,7 +152,7 @@ const EventMultiDropdown = ({ options, placeholder, incomeFunction, items }) => 
 			<div>
 				{safeItems.map(item => (
 					<p key={item.name}>
-					{item.name} 
+					{item.name}
 					<Remove onClick={() => incomeFunction(item)} />
 					</p>
 				))}
@@ -169,13 +167,13 @@ const EventMultiDropdown = ({ options, placeholder, incomeFunction, items }) => 
 			onChange={handleChange}
 			placeholder={placeholder}
 		/>
-		<ArrowDown 
+		<ArrowDown
 		  className={css`
 			cursor:pointer;
 			transition: ${theme.transition};
 			transform: rotate(${isOpen ? '-180deg' : '0deg'});
-		  `} 
-		  onClick={() => setIsOpen(prev => !prev)} 
+		  `}
+		  onClick={() => setIsOpen(prev => !prev)}
 		/>
 	  </Dropdown>
 
@@ -230,7 +228,6 @@ const EventMultiDropdown = ({ options, placeholder, incomeFunction, items }) => 
 				}
 			  `}
 			>
-			
 
 			  {filteredOptions.length > 0 ? (
   filteredOptions.map((option) => (

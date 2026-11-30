@@ -4,34 +4,34 @@ import React, { useState, useEffect, useRef } from 'react';
 
 export const Selector = ({ label, options }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const selectorRef = useRef(null); // Реф для отслеживания компонента
+  const selectorRef = useRef(null);
 
-  // Функция для переключения состояния выпадающего списка
+
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
   };
 
-  // Функция для закрытия списка при клике вне компонента
+
   const handleClickOutside = (event) => {
     if (selectorRef.current && !selectorRef.current.contains(event.target)) {
       setIsOpen(false);
     }
   };
 
-  // Используем useEffect для добавления обработчика кликов по документу
+
   useEffect(() => {
     document.addEventListener('mousedown', handleClickOutside);
 
-    // Очистка обработчика при размонтировании компонента
+
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
 
-  // Функция для обработки выбора опции
+
   const handleOptionSelect = (option) => {
-    // alert(`Вы выбрали: ${option}`);
-    setIsOpen(false); // Закрыть список после выбора опции
+
+    setIsOpen(false);
   };
 
   return (
@@ -45,7 +45,7 @@ export const Selector = ({ label, options }) => {
             <li
               key={index}
               style={{ padding: '8px 12px', cursor: 'pointer' }}
-              onClick={() => handleOptionSelect(option)} // Выбор опции
+              onClick={() => handleOptionSelect(option)}
             >
               {option}
             </li>

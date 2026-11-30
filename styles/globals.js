@@ -23,7 +23,6 @@ export const globalStyles = (props) => css`
 
   #reset,
   #html_reset {
-    // overflow-x: hidden;
   }
 
   html, body {

@@ -101,7 +101,7 @@ export default function PromotionFlow({ event, sliderTariffs, onBack }) {
         <small>Стоимость услуги — <b>от {money(sliderRates[7]?.price || 2500)} рублей</b></small>
       </div></Option>
       <Option><input type="checkbox" checked={pinning} onChange={e => enablePinning(e.target.checked)} /><div>
-        <p>Закрепление в тематике <b>«Первая строка»</b></p>
+        <p>Закрепление события в списке <b>«Топ тематики»</b></p>
         <small>Срок размещения — <b>от 1 недели до даты события</b></small>
         <small>Стоимость услуги — <b>от 1 000 рублей в неделю</b> за каждую тематику</small>
       </div></Option>
@@ -135,7 +135,7 @@ export default function PromotionFlow({ event, sliderTariffs, onBack }) {
         </ReceiptRow>}
         {pinning && <>
           <div style={{ borderTop: slider ? '1px solid #f5f7fa' : undefined, paddingTop: 24 }}>
-            Закрепление в тематике «Первая строка»
+			Закрепление события в списке «Топ тематики»
             <small style={{ marginTop: 6 }}>Событие начнётся {formatDay(data.eventDay)} — закрепление действует не дольше этой даты.</small>
           </div>
           {topicRows.map(({ topic, available, choices, days, quote }) => <ReceiptRow key={topic.id}>

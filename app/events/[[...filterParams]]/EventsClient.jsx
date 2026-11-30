@@ -9,15 +9,14 @@ import Link from 'next/link';
 import { Breadcrumbs, Container, EventsFilterBefore, EventsFilterTags, EventsPageText, EventsSearchInput, input, PagePromo, PageTitle } from "@/styles/ui";
 import { Filter } from '@/components/Filter/Filter';
 import { EventsFiltered } from '@/components/EventsFiltered';
-// import { Form } from '@/components/Form';
+
 import SearchIcon from "@/public/images/svg/search.svg";
 import { getApiUrl } from '@/functions/functions';
 import { getEventsPageParams } from '@/lib/eventsPagination';
 
 export default function EventsClient({ params, initialData }) {
   const theme = useTheme();
-  
-  // Инициализируем состояния из initialData
+
   const [events, setEvents] = useState(initialData.initialEvents || []);
   const [pastEvents, setPastEvents] = useState(initialData.initialPastEvents || []);
   const [hasMorePastEvents, setHasMorePastEvents] = useState(!!initialData.initialHasMorePastEvents);
@@ -45,7 +44,6 @@ export default function EventsClient({ params, initialData }) {
     currentFilters?.isFree
   );
 
-  // Загружаем форматы только если их нет в initialData
   useEffect(() => {
     if (!initialData.formatItems || initialData.formatItems.length === 0) {
       axios
@@ -57,11 +55,10 @@ export default function EventsClient({ params, initialData }) {
     }
   }, [initialData.formatItems]);
 
-  // НОВАЯ функция для загрузки дополнительных событий с фильтрами
   const handleLoadMoreWithFilters = useCallback(async () => {
     const nextPage = currentPage + 1;
     setLoading(true);
-    
+
     try {
       const response = await axios.post(
         getApiUrl("/backend/wp-json/events/v2/filter/"),
@@ -72,24 +69,22 @@ export default function EventsClient({ params, initialData }) {
       );
 
       console.log('Events filter response (load more):', response.data);
-      
-      // Защита от дубликатов
+
       setEvents(prev => {
         const eventsMap = new Map();
         prev.forEach(event => eventsMap.set(event.id, event));
         response.data.events.forEach(event => eventsMap.set(event.id, event));
         return Array.from(eventsMap.values());
       });
-      
+
       setTotal(response.data.total);
       setCurrentPage(nextPage);
-      
-      // Обновляем SEO данные если пришли
+
       if (response.data.seo) {
         setSeoTitle(response.data.seo.title || '');
         setSeoDescription(response.data.seo.description || '');
       }
-      
+
     } catch (error) {
       console.error('Ошибка при загрузке:', error);
     } finally {
@@ -99,23 +94,23 @@ export default function EventsClient({ params, initialData }) {
 
   const handleSearchSubmit = useCallback(async (e, page = 1, loadMore = false) => {
     if (e) e.preventDefault();
-    
+
     setLoading(true);
     try {
-      // Если поиск не пустой - используем поиск
+
       if (query.trim()) {
         const response = await axios.post(
           getApiUrl("/backend/wp-json/events/v2/search/"),
-          { 
+          {
             search: query,
             ...getEventsPageParams(page),
           }
         );
 
         console.log('Events search response:', response.data);
-        
+
         if (loadMore) {
-          // Защита от дубликатов при догрузке
+
           setEvents(prev => {
             const eventsMap = new Map();
             prev.forEach(event => eventsMap.set(event.id, event));
@@ -129,13 +124,13 @@ export default function EventsClient({ params, initialData }) {
           setPastCurrentPage(1);
           setCurrentPage(1);
         }
-        
+
         setTotal(response.data.total);
         setSeoTitle(response.data.seo?.title || '');
         setSeoDescription(response.data.seo?.description || '');
-        
-      } 
-      // Если поиск пустой И есть активные фильтры - используем фильтры
+
+      }
+
       else if (Object.keys(currentFilters).length > 0) {
         const response = await axios.post(
           getApiUrl("/backend/wp-json/events/v2/filter/"),
@@ -146,9 +141,9 @@ export default function EventsClient({ params, initialData }) {
         );
 
         console.log('Events filter response:', response.data);
-        
+
         if (loadMore) {
-          // Защита от дубликатов при догрузке
+
           setEvents(prev => {
             const eventsMap = new Map();
             prev.forEach(event => eventsMap.set(event.id, event));
@@ -162,21 +157,19 @@ export default function EventsClient({ params, initialData }) {
           setPastCurrentPage(1);
           setCurrentPage(1);
         }
-        
+
         setTotal(response.data.total);
-        
-        // Обновляем текст страницы если пришел
+
         if (!loadMore && response.data.text) {
           setPageText(response.data.text);
         }
-        
-        // Обновляем SEO данные если пришли
+
         if (response.data.seo) {
           setSeoTitle(response.data.seo.title || '');
           setSeoDescription(response.data.seo.description || '');
         }
       }
-      // Если поиск пустой И нет фильтров - загружаем все события
+
       else {
         const response = await axios.post(
           getApiUrl("/backend/wp-json/events/v2/filter/"),
@@ -186,9 +179,9 @@ export default function EventsClient({ params, initialData }) {
         );
 
         console.log('Events filter response (all):', response.data);
-        
+
         if (loadMore) {
-          // Защита от дубликатов при догрузке
+
           setEvents(prev => {
             const eventsMap = new Map();
             prev.forEach(event => eventsMap.set(event.id, event));
@@ -202,10 +195,10 @@ export default function EventsClient({ params, initialData }) {
           setPastCurrentPage(1);
           setCurrentPage(1);
         }
-        
+
         setTotal(response.data.total);
       }
-      
+
     } catch (error) {
       console.error('Ошибка при загрузке:', error);
     } finally {
@@ -213,18 +206,17 @@ export default function EventsClient({ params, initialData }) {
     }
   }, [query, currentFilters]);
 
-  // Функция для загрузки дополнительных событий
   const handleLoadMore = useCallback(() => {
     const nextPage = currentPage + 1;
-    
+
     if (query.trim()) {
-      // Если есть поисковый запрос - используем поиск
+
       handleSearchSubmit(null, nextPage, true);
     } else if (Object.keys(currentFilters).length > 0) {
-      // Если есть фильтры - используем фильтры
+
       handleLoadMoreWithFilters();
     } else {
-      // Иначе загружаем все события
+
       handleSearchSubmit(null, nextPage, true);
     }
   }, [currentPage, query, currentFilters, handleSearchSubmit, handleLoadMoreWithFilters]);
@@ -267,18 +259,16 @@ export default function EventsClient({ params, initialData }) {
 
   return (
     <>
-      {/* Блок 1: Хедер с хлебными крошками и H1 */}
+
       <PagePromo>
         <Container>
           <Breadcrumbs>
             <Link href="/">Главная</Link>
             <p>{pageH1}</p>
           </Breadcrumbs>
-          
-          {/* H1 заголовок (данные пришли с сервера через initialData) */}
+
           <PageTitle>{pageH1}</PageTitle>
 
-          {/* Форма поиска */}
           <EventsSearchInput onSubmit={handleSearchSubmit} >
             <input
               className={cx(input, css`padding: 0 4px;`)}
@@ -303,8 +293,8 @@ export default function EventsClient({ params, initialData }) {
             setHasMorePastEvents={setHasMorePastEvents}
             setPastCurrentPage={setPastCurrentPage}
             setTotal={setTotal}
-            setPageH1={setPageH1} // Обновляет H1 при фильтрации
-            setPageText={setPageText} // Обновляет текст при фильтрации
+            setPageH1={setPageH1}
+            setPageText={setPageText}
             setQuery={setQuery}
             setSeoDescription={setSeoDescription}
             setSeoTitle={setSeoTitle}
@@ -312,7 +302,7 @@ export default function EventsClient({ params, initialData }) {
             setCurrentPage={setCurrentPage}
             setLoading={setLoading}
           />
-            
+
           <p style={{paddingBottom: 24}}>
             {total ? `Найдено событий: ${total}` : 'По заданным параметрам событий не найдено'}
           </p>
@@ -329,10 +319,10 @@ export default function EventsClient({ params, initialData }) {
         </Container>
 
         {events?.length > 0 && (
-          <EventsFiltered 
-            onPage 
-            events={events} 
-            total={total} 
+          <EventsFiltered
+            onPage
+            events={events}
+            total={total}
             loading={loading}
             onLoadMore={handleLoadMore}
             currentPage={currentPage}
@@ -352,18 +342,16 @@ export default function EventsClient({ params, initialData }) {
           />
         )}
 
-        {/* Блок 2: Текстовый блок (данные пришли с сервера через initialData) */}
         {pageText && (
           <div style={{padding: '64px 0', backgroundColor: '#F5F7FA'}}>
             <Container>
               <EventsPageText
-                dangerouslySetInnerHTML={{ __html: pageText }} 
+                dangerouslySetInnerHTML={{ __html: pageText }}
               />
             </Container>
           </div>
         )}
 
-        {/* <Form /> */}
       </EventsFilterBefore>
     </>
   );

@@ -46,7 +46,6 @@ const EventsAddEdit = () => {
 		}
 	}, [ready, token, id]);
 
-
     const [view, setView] = useState(1);
 
     const theme = useTheme();
@@ -80,15 +79,13 @@ const EventsAddEdit = () => {
 					console.log('events meta', response.data)
 					if (response.status === 200) {
 						setMetaParameters(response.data)
-						// console.log("events", response.data);
+
 					}
 				} catch (error) {
 					console.error("Update password error", error);
 				}
 	};
 
-	// https://dev.goconf.ru/wp-json/account/v2/events/editor/
-	// https://dev.goconf.ru/wp-json/account/v2/events/get_edit/
 	const [dataEvent, setDataEvent] = useState({
 		name: '',
 		date_start: '',
@@ -156,24 +153,12 @@ const EventsAddEdit = () => {
 			return {
 				...prev,
 				subject: exists
-					? prev.subject.filter(item => item.id !== subjectItem.id) // удалить
-					: [...prev.subject, subjectItem] // добавить
+					? prev.subject.filter(item => item.id !== subjectItem.id)
+					: [...prev.subject, subjectItem]
 			};
 		});
 	};
 
-	// const handleDataEventChangeFormat = (formatItem) => {
-	// 	setDataEvent((prev) => {
-	// 		const exists = prev.format.some(item => item.id === formatItem.id);
-
-	// 		return {
-	// 			...prev,
-	// 			format: exists
-	// 				? prev.format.filter(item => item.id !== formatItem.id) // удалить
-	// 				: [...prev.format, formatItem] // добавить
-	// 		};
-	// 	});
-	// };
 	const handleDataEventChangeFormat = (formatItem) => {
 		setDataEvent((prev) => {
 			return {
@@ -222,7 +207,6 @@ const EventsAddEdit = () => {
 		;
 	}
 
-
 const { reachGoal } = useYandexMetrika();
 	const handleAddEventSubmit = async(items, status) => {
 		try {
@@ -247,11 +231,9 @@ const { reachGoal } = useYandexMetrika();
 			console.error(error);
 		}
 	}
-	
-
 
 	const dfsdfsdfsd2 = async(id) => {
-		// console.log("dsfsjdhfds ID ID ", id)
+
 		try {
 			const response = await axios.get(
 			getApiUrl(`/backend/wp-json/account/v2/events/get_edit/?id=${id}`),
@@ -281,18 +263,13 @@ const { reachGoal } = useYandexMetrika();
 		});
 	};
 
-
-
-
 	const [time, setTime] = useState('00:00');
 
 	const handleInputChange = (e) => {
-		let value = e.target.value.replace(/[^\d]/g, ''); // Удаляем всё, кроме цифр
+		let value = e.target.value.replace(/[^\d]/g, '');
 
-		// Ограничим до 4 цифр (ччмм)
 		if (value.length > 4) value = value.slice(0, 4);
 
-		// Добавим двоеточие
 		let formatted = '';
 		if (value.length <= 2) {
 		formatted = value;
@@ -316,7 +293,6 @@ const { reachGoal } = useYandexMetrika();
     if (isNaN(hours)) hours = 0;
     if (isNaN(minutes)) minutes = 0;
 
-    // Ограничения
     if (hours > 23) hours = 23;
     if (minutes > 59) minutes = 59;
 
@@ -330,8 +306,6 @@ const { reachGoal } = useYandexMetrika();
 			time_start: formatted,
 		}));
   };
-
-
 
 const {
 	previewUrl: anonsPreview,
@@ -349,7 +323,7 @@ const {
 	setData: setDataEvent,
 	targetKey: "anons",
 });
-// TODO доделать логику. Если изображение было с сервера, и его заменяют на новое, то старое нужно удалить с сервера
+
 const {
 	previewUrl: coverPreview,
 	previewSize: coverSize,
@@ -366,7 +340,7 @@ const {
 	setData: setDataEvent,
 	targetKey: "cover",
 });
-  
+
 const {
   inputRef: galleryInputRef,
   replaceInputRef: replaceGalleryInputRef,
@@ -387,35 +361,26 @@ const {
   targetKey: "gallery",
 });
 
-
-
 	const handleSubmitTest = async (status) => {
 		const anons = await uploadAnons();
 		const cover = await uploadCover();
-		// const gallery = await uploadGallery();
-		// ⚡️ теперь грузим галерею здесь
+
 		const gallery = [
-			...(await uploadGallery()),          // новые
-			...(await uploadGalleryReplacements()) // замены
+			...(await uploadGallery()),
+			...(await uploadGalleryReplacements())
 		];
 
-		// if (!anons || !cover) {
-		// 	alert("Ошибка загрузки изображений");
-		// 	return;
-		// }
-
-		// потом отправляй event
 		const payload = {
 			...dataEvent,
 			anons,
 			cover,
 			gallery,
-			// gallery: dataEvent.gallery, // актуальная версия после замен
+
 		};
 
 		console.log("Отправка события:", payload);
 
-		await handleAddEventSubmit(payload, status); // основной запрос
+		await handleAddEventSubmit(payload, status);
 	};
 
 	const [isLoading, setIsLoading] = useState(false)
@@ -476,8 +441,7 @@ const {
 			confirmText: 'Удалить',
 			});
 		};
-	
-	
+
 	const Error = styled.div`
 		font-size: 12px;
 		color: #FC1234;
@@ -487,7 +451,7 @@ const {
 	const ErrorWrapper = (message) => {
 		return (
 			<AnimatePresence>
-				<motion.div 
+				<motion.div
 					initial={{ opacity: 0, x: -20, }}
 					animate={{ opacity: 1, x: 0 }}
 					exit={{ opacity: 0, x: 0 }}
@@ -503,7 +467,6 @@ const {
 		date_start: '',
 		date_end: ''
 	});
-
 
 	const validateFirstScreen = () => {
   const newErrors = {};
@@ -537,42 +500,38 @@ const {
   }
 };
 
-    return( 
+    return(
 		<LkWrapper>
 			<Container>
 				<div style={{display: 'flex', gap: 64}}>
 					<LkMenu />
 					<UserMain
 						initial={{ opacity: 0, x: 50 }}
-						animate={{ opacity: 1, x: 0 }} 
+						animate={{ opacity: 1, x: 0 }}
 						transition={{ duration: .3 }}
 					>
 						<UserMainTitles>
 							<UserMainTitlesTitle>{id ? 'Редактирование': 'Добавить событие'}</UserMainTitlesTitle>
 						</UserMainTitles>
-						{/* <div onClick={()=>console.log('текущий статус для отправки', dataEvent)}>123</div> */}
+
 						<UserEventNav>
 							<UserEventNavItem $isActive={view >= 1 && true} $isFilled={view >= 2 && true} onClick={()=>{
 								setView(1);
 								window.scrollTo({ top: 0, behavior: 'smooth' })
 								}}>Основные данные</UserEventNavItem>
 							<UserEventNavSeparator></UserEventNavSeparator>
-							{/* <UserEventNavItem $isActive={view >= 2 && true} $isFilled={view >= 3 && true} onClick={()=>{
-								firstScreenCheck();
-								window.scrollTo({ top: 0, behavior: 'smooth' })
-								}}>Место и время</UserEventNavItem> */}
-							{/* <UserEventNavSeparator></UserEventNavSeparator> */}
+
 							<UserEventNavItem $isActive={view >= 2 && true} onClick={()=>{
 								firstScreenCheck()
-								// setView(2);
+
 								window.scrollTo({ top: 0, behavior: 'smooth' })
 								}}>Дополнительная информация</UserEventNavItem>
 						</UserEventNav>
 
-						{view === 1 && 
+						{view === 1 &&
 					<UserMain
 					initial={{ opacity: 0, x: 50 }}
-					animate={{ opacity: 1, x: 0 }} 
+					animate={{ opacity: 1, x: 0 }}
 					transition={{ duration: .3 }}>
 
 						<div className={css`margin-bottom: 24px;`}>
@@ -587,7 +546,7 @@ const {
 							<input className={input} type="text" placeholder="Название" name="name" value={dataEvent.name} onChange={handleDataEventChange} style={eventErrors.name ? {borderColor: '#FC1234'} : {}} />
 							{eventErrors.name && <div style={{marginTop: 8}}>{ErrorWrapper(eventErrors.name)}</div>}
 						</div>
-									
+
 						<div className={css`margin-bottom: 24px;`}>
 							<div className={css`display: flex;gap:16px;justify-content:space-between;font-size: 14px;line-height:1.16;margin-bottom:8px;
 								@media(max-width: 575px) {
@@ -596,7 +555,7 @@ const {
 								}    
 							`}>
 								<p className={css`color: #47474D;`}>Краткое описание для анонса</p>
-								{/* <p className={css`color: #6C6C71;`}>Максимальное количество символов - 200</p> */}
+
 							</div>
 							<textarea className={textarea} name="short_text" id="" placeholder="Краткое описание" value={dataEvent.short_text} onChange={handleDataEventChange} maxLength={200}></textarea>
 							<div className={css`color: #6C6C71;font-size: 14px;line-height:1.16;text-align: right;margin-top: 8px;`}><span>{dataEvent.short_text.length}</span> / 200</div>
@@ -695,8 +654,8 @@ const {
 											max-width: 100%!important;
 										`}>
 											<p>Ссылка на сайт мероприятия</p>
-											<input className={input} type="text" placeholder="Ссылка на сайт мероприятия" name="link" value={dataEvent.link} onChange={handleDataEventChange} /> 
-											{/* <p className={css`color: #6C6C71;`}>Укажите ссылку на сайт мероприятия или форму регистрации. Она будет отображаться на странице события после активации тарифа <span className={css`color: #191921;`}>«Расширенный»</span>. Оплатить тариф можно в любой момент.</p> */}
+											<input className={input} type="text" placeholder="Ссылка на сайт мероприятия" name="link" value={dataEvent.link} onChange={handleDataEventChange} />
+
 										</div>
 									</div>
 								</div>
@@ -735,7 +694,7 @@ const {
 									</div>
 								</div>
 							)}
-						
+
 						<div className={css`
 							display: flex;
 							gap: 16px;
@@ -835,27 +794,7 @@ const {
 												name="time_start"
 											/>
 										</div>
-										{/* <div>
-											<p>Дата начала</p>
-											<EventDate title='Выберите дату' initialDate={dataEvent.date_start} changeDate={testCalendar} whatDate='date_start' />
-										</div>
-										<div>
-											<p>Дата окончания</p>
-											<EventDate title='Выберите дату' initialDate={dataEvent.date_end} changeDate={testCalendar} whatDate='date_end' />
-										</div>
-										<div>
-											<p>Время начала</p>
-											<input
-												type="text"
-												className={input}
-												value={dataEvent.time_start}
-												onChange={handleInputChange}
-												onBlur={handleBlur}
-												placeholder="Время начала"
-												maxLength={5}
-												name="time_start"
-											/>
-										</div> */}
+
 									</div>
 								</div>
 								) : (
@@ -882,7 +821,7 @@ const {
 											}
 										}
 									`}>
-										
+
 						<div>
 											<p>Дата начала</p>
 											<EventDate title='Выберите дату' initialDate={dataEvent.date_start} changeDate={testCalendar} whatDate='date_start' error={eventErrors.date_start && true} />
@@ -907,34 +846,6 @@ const {
 											/>
 										</div>
 
-										{/* <div>
-											<p>Дата начала</p>
-											<EventDate title='Выберите дату' initialDate={dataEvent.date_start} changeDate={testCalendar} whatDate='date_start' />
-										</div>
-										<div>
-											<p>Дата окончания</p>
-											<EventDate title='Выберите дату' initialDate={dataEvent.date_end} changeDate={testCalendar} whatDate='date_end' />
-										</div>
-										<div>
-											<p>Время начала</p>
-											<input
-												type="text"
-												className={input}
-												value={dataEvent.time_start}
-												onChange={handleInputChange}
-												onBlur={handleBlur}
-												placeholder="Время начала"
-												maxLength={5}
-											/>
-										</div> */}
-										{/* <div className={css`
-											flex: 0 1 100%!important;
-											max-width: 100%!important;
-										`}>
-											<p>Ссылка на трансляцию</p>
-											<input className={input} type="text" placeholder="https://" name="broadcast" value={dataEvent?.broadcast ?? ''} onChange={handleDataEventChange} />
-											<p className={css`color: #6C6C71;`}>Добавление ссылок доступно пользователям со&nbsp;статусом <span className={css`color: ${theme.colors.font};`}>&laquo;Стандарт&raquo;</span> или <span className={css`color: ${theme.colors.font};`}>&laquo;Бизнес&raquo;</span>. <Link href='' className={css`color: ${theme.colors.purple};`}>Сменить статус</Link></p>
-										</div> */}
 									</div>
 								</div>
 							)}
@@ -968,7 +879,7 @@ const {
 							`}>
 								<div className={css`color: #47474D;margin-bottom: 4px;`}>Изображение для анонса</div>
 								<div className={css`color: #6C6C71;margin-bottom: 16px;`}>Изображение в&nbsp;ленте мероприятий</div>
-								
+
 								<div className={css`background-color: #fff;border-radius: 24px;display: flex;align-items:center;justify-content: center;height: 226px;margin-bottom: 8px;`}
 								style={{cursor: "pointer"}}
 								onClick={clickCover}
@@ -977,19 +888,19 @@ const {
 										ref={coverInputRef}
 										style={{ display: 'none' }}
 										onChange={handleCoverChange} />
-									{dataEvent?.cover?.id && !coverPreview ? 
+									{dataEvent?.cover?.id && !coverPreview ?
 										<img src={dataEvent.cover.url} alt="" style={{objectFit: 'scale-down', width: '100%', height: '100%'}} />
 									:
-										
+
 										coverPreview ? <img src={coverPreview} alt="" style={{objectFit: 'scale-down', width: '100%', height: '100%'}} /> : <AvatarIcon />
 									}
-									
+
 								</div>
-								
+
 								{dataEvent?.cover?.id || coverPreview ? (
 								<div style={{display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center'}}>
 									<div className={css`font-size: 12px;color:#6C6C71;line-height: 1.2;`}>
-									{coverPreview 
+									{coverPreview
 									? coverSize
 									: dataEvent.cover?.size}
 									</div>
@@ -1021,7 +932,7 @@ const {
 									Загрузить
 								</div>
 								)}
-								
+
 								<div className={css`font-size: 12px; color: #6C6C71; span {color: ${theme.colors.font};}`}>
 									<p><span>Разрешение</span>&nbsp;&mdash; 400&times;270 пикселей</p>
 									<p><span>Формат</span>&nbsp;&mdash; PNG или JPEG</p>
@@ -1034,10 +945,7 @@ const {
 							`}>
 								<div className={css`color: #47474D;margin-bottom: 4px;`}>Широкое изображение на&nbsp;странице события</div>
 								<div className={css`color: #6C6C71;margin-bottom: 16px;`}>Изображение на&nbsp;внутренней странице мероприятия</div>
-								{/* <div className={css`background-color: #fff;border-radius: 24px;display: flex;align-items:center;justify-content: center;height: 226px;margin-bottom: 8px;`}>
-									<AvatarIcon />
-								</div>
-								 */}
+
 								<div className={css`background-color: #fff;border-radius: 24px;display: flex;align-items:center;justify-content: center;height: 226px;margin-bottom: 8px;`}
 								style={{cursor: "pointer"}}
 								onClick={clickAnons}
@@ -1046,19 +954,19 @@ const {
 										ref={anonsInputRef}
 										style={{ display: 'none' }}
 										onChange={handleAnonsChange} />
-									{dataEvent?.anons?.id && !anonsPreview ? 
+									{dataEvent?.anons?.id && !anonsPreview ?
 										<img src={dataEvent.anons.url} alt="" style={{objectFit: 'scale-down', width: '100%', height: '100%'}} />
 									:
-										
+
 										anonsPreview ? <img src={anonsPreview} alt="" style={{objectFit: 'scale-down', width: '100%', height: '100%'}} /> : <AvatarIcon />
 									}
-									
+
 								</div>
-								{/* {dataEvent?.anons?.id && <div onClick={()=>handleRemoveImage(dataEvent.anons.id)}>УДАЛИТЬ КАРТИНКУ</div>} */}
+
 								{dataEvent?.anons?.id || anonsPreview ? (
   <div style={{display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center'}}>
     <div className={css`font-size: 12px;color:#6C6C71;line-height: 1.2;`}>
-      {anonsPreview 
+      {anonsPreview
 									? anonsSize
 									: dataEvent.anons?.size}
     </div>
@@ -1096,7 +1004,7 @@ const {
 								</div>
 							</div>
 						</div>
-						
+
 						<div className={css`
 							margin-bottom: 32px;
 							font-family: Impact;
@@ -1138,7 +1046,7 @@ const {
 										<AnimatedSwitch label="Цена от" initialChecked={!!dataEvent?.cost_from} incomeFunction={handleDataEventChangeCostFrom} />
 									</>
 								}
-								
+
 								<AnimatedSwitch label="Бесплатное участие" initialChecked={dataEvent?.free} incomeFunction={handleDataEventChangeFree} />
 							</div>
 						</div>
@@ -1158,38 +1066,29 @@ const {
 								}    
 							`}>
 								<p className={css`color: #47474D;`}>Детальное описание</p>
-								{/* <p className={css`color: #6C6C71;`}>Максимальное количество символов - 5000</p> */}
+
 							</div>
 							<TextEditor
 								content={dataEvent.content}
 								onChange={(html, length) => {
 									setDataEvent((prev) => ({
 									...prev,
-									content: html, // только HTML кладём в dataEvent
+									content: html,
 									}));
-									setContentLength(length); // длину сохраняем в отдельный стейт
+									setContentLength(length);
 								}}
 							/>
 							<div className={css`color: #6C6C71;font-size: 14px;line-height:1.16;text-align: right;margin-top: 8px;`}>{contentLength} / 5000</div>
 						</div>
-						
-						
+
 					</UserMain>
 					}
-					{/* {view === 2 && 
-					<UserMain
-					initial={{ opacity: 0, y: 50 }}
-					animate={{ opacity: 1, y: 0 }} 
-					transition={{ duration: .3 }}>
-						
-					</UserMain>
-					} */}
 
-					{view === 2 && 
+					{view === 2 &&
 					<>
 					<div className={css`color: #6C6C71;margin: 48px 0; font-size: 14px;`}>
 						По статистике, события с фото и видео получают до 20% больше трафика. 
-						{/* Материалы отображаются на странице при активации тарифа <span className={css`color: #191921;`}>«Расширенный»</span>. Оплатить тариф можно в любое время. */}
+
 						</div>
 						<div className={css`
 							margin-bottom: 8px;
@@ -1212,7 +1111,7 @@ const {
 							<p><span>Разрешение</span>&nbsp;&mdash; не&nbsp;более 9&nbsp;фотографий</p>
 							<p><span>Формат</span>&nbsp;&mdash; PNG или JPEG, рекомендуемое разрешение&nbsp;&mdash; 900&times;600</p>
 						</div>
-						
+
 						<div className={css`
 								display: flex;
 								flex-wrap: wrap;
@@ -1234,8 +1133,7 @@ const {
 										object-fit: cover;
 									}
 								}
-							`}>	
-
+							`}>
 
 								<input
 									type="file"
@@ -1244,7 +1142,7 @@ const {
 									onChange={handleGalleryChange}
 									multiple
 								/>
-								{/* отдельный input для замены */}
+
 								<input
 								type="file"
 								ref={replaceGalleryInputRef}
@@ -1252,8 +1150,6 @@ const {
 								onChange={handleGalleryReplace}
 								/>
 
-
-	{/* уже загруженные картинки */}
 	{dataEvent.gallery.map((img, index) => (
 		<div key={img.id || index}>
 
@@ -1301,7 +1197,6 @@ const {
 		</div>
 	))}
 
-  {/* временные превью (ещё не отправлены) */}
   {galleryPreviews.map((src, idx) => (
     <div key={"temp-" + idx}>
 		<div
@@ -1332,11 +1227,10 @@ const {
     </div>
   ))}
 
-  {/* заглушки (если меньше 3 элементов всего) */}
 {Array.from(
   { length: Math.max(0, 3 - (dataEvent.gallery.length + galleryPreviews.length)) }
 ).map((_, i) => {
-  const index = dataEvent.gallery.length + galleryPreviews.length + i; // продолжаем индекс
+  const index = dataEvent.gallery.length + galleryPreviews.length + i;
   return (
     <div key={"placeholder-" + i}  onClick={clickGallery}>
       <div
@@ -1362,13 +1256,11 @@ const {
     </div>
   );
 })}
-  
-								
+
 							</div>
 							{(dataEvent.gallery.length + galleryPreviews.length) < 9 && (
 								<Button className={cx(css`color:#8553F9!important;background-color:#fff!important;margin-bottom: 48px;`)} onClick={clickGallery}>+ Добавить изображение</Button>
 							)}
-						
 
 						<div className={css`
 							margin-bottom: 8px;
@@ -1381,8 +1273,7 @@ const {
 							font-size: 12px;
 						`}>Вы можете добавить Iframe с Ютуба или ВК</div>
 						<textarea className={cx(textarea, css`margin-bottom: 20px;`)} name="video" id="" placeholder="Вставьте iframe или ссылку на видео (YouTube или VK)" value={dataEvent.video} onChange={handleDataEventChange}></textarea>
-						
-						{/* Preview под полем ввода */}
+
 						{videoPreview && (
 							<div style={{ marginBottom: '20px' }}>
 							<p style={{fontSize: 14, marginBottom: 10}}>Предпросмотр видео:</p>
@@ -1390,10 +1281,9 @@ const {
 							</div>
 						)}
 
-						{/* Сообщение о неподдерживаемом формате */}
 						{dataEvent.video && !videoPreview && (
-							<div style={{ 
-							marginBottom: '20px', 
+							<div style={{
+							marginBottom: '20px',
 							color: '#FC1234',
 							fontSize: '12px'
 							}}>
@@ -1423,7 +1313,7 @@ const {
 								width: 100%;
 							}
 						`}>
-						{view == 1 ? 
+						{view == 1 ?
 						<>
 							<Button onClick={()=>{firstScreenCheck()}}>
 								<p>
@@ -1431,17 +1321,10 @@ const {
 									<span>Продолжить</span>
 								</p>
 							</Button>
-							{/* {dataEventStatus === 'publish' && 
-							<Button className={cx(css`color:#8553F9!important;background-color:#fff!important;`)} onClick={()=>{handleSubmitModal()}}>Сохранить</Button>
-							} */}
+
 						</>
-						// : view == 2 ? 
-						// <>
-						// 	<div onClick={()=>{setView(prev => prev - 1)}} style={{cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, width: 112}}><BackIcon /> Назад</div>
-						// 	<Button onClick={()=>{setView(prev => prev + 1)}}>Продолжить</Button>
-						// 	<Button className={cx(css`color:#8553F9!important;background-color:#fff!important;`)} onClick={()=>{handleSubmitModal()}}>Отправить на модерацию</Button>
-						// </>
-						: 
+
+						:
 						<>
 							<div onClick={()=>{setView(prev => prev - 1)}} style={{cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, width: 112}}><BackIcon /> Назад</div>
 							<Button onClick={()=>{handleSubmitModal()}}>
@@ -1457,9 +1340,9 @@ const {
 									? 'Сохранить'
 									: 'Отправить на модерацию'}</span>
 								</p>
-								
+
 							</Button>
-							{/* {dataEventStatus === 'publish' ? 'Сохранить' : 'Отправить на модерацию'} */}
+
 						</>
 						}
 						</div>

@@ -114,8 +114,8 @@ export const Form = () => {
                         </FormMain>
                         <FormAgree>Нажимая &laquo;Подписаться&raquo;, вы&nbsp;соглашаетесь получать материалы компании GoConf на&nbsp;свой электронный адрес и&nbsp;даете согласие на&nbsp;обработку персональных данных</FormAgree>
                     </FormBlockLeft>
-					<Image 
-						src="/images/form.png" 
+					<Image
+						src="/images/form.png"
 						alt="GoConf подписка"
 						width={416}
 						height={392}

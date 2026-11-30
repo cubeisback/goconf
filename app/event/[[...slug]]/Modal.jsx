@@ -286,7 +286,7 @@ const [accessWasSended, setAccessWasSended] = useState();
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              onClick={onClose} // Закрытие при клике на фон
+              onClick={onClose}
             >
               <motion.div
                 className={modalContent}
@@ -294,18 +294,18 @@ const [accessWasSended, setAccessWasSended] = useState();
                 animate={{ scale: 1 }}
                 exit={{ scale: 0.8 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                onClick={(e) => e.stopPropagation()} // Не закрывать при клике на модальное окно
+                onClick={(e) => e.stopPropagation()}
               >
                 <div className={modalClose} onClick={onClose}></div>
-                
-                {!ready ? 
+
+                {!ready ?
                 <div className={modalContentTop}>
                   <div className={modalTitle}>Запрос на&nbsp;редактирование</div>
 				  <div className={modalText}>
 					<p>Мы&nbsp;публикуем события из&nbsp;открытых источников. Если это ваше мероприятие и&nbsp;вы&nbsp;хотите получить доступ к&nbsp;его редактированию, пожалуйста, зарегистрируйтесь на&nbsp;сайте.</p>
 					<p style={{fontWeight: 700}}>Совет: зарегистрируйтесь с&nbsp;корпоративной почты&nbsp;&mdash; это значительно ускорит модерацию.</p>
 					<p>После авторизации откройте карточку события на&nbsp;сайте и&nbsp;нажмите кнопку &laquo;Отправить запрос&raquo;. После подтверждения владения событие появится в&nbsp;вашем личном кабинете, и&nbsp;вы&nbsp;сможете управлять&nbsp;им.</p>
-					{/* <p>Кроме того, всем подтвержденным профилям автоматически активируется тариф <span style={{color: '#8553F9'}}>&laquo;Расширенный&raquo;</span> для первого события.</p> */}
+
 				  </div>
 				  <Button $button type="submit" style={{width: '100%'}} onClick={()=>{onClose(), onReg()}}>
 							<p>
@@ -314,7 +314,7 @@ const [accessWasSended, setAccessWasSended] = useState();
 							</p>
 					</Button>
                 </div>
-                : 
+                :
 					view === 1 ?
                   <div className={modalContentTop}>
 					<div className={modalTitle}>Запрос на&nbsp;редактирование</div>
@@ -354,42 +354,12 @@ const [accessWasSended, setAccessWasSended] = useState();
 						</Button>
 					</div>
                 }
-                
 
               </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
 
-		{/* {showSuccesWindow &&
-		
-		<ModalBackdrop
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-				<ConfirmWindow
-					initial={{ scale: 0.8 }}
-					animate={{ scale: 1 }}
-					exit={{ scale: 0.8 }}
-					transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-				>
-					<ModalClose onClick={()=>setShowSuccesWindow(false)} />
-					<SuccessReg />
-					<ConfirmWindowTitle>Вы успешно зарегистрировались</ConfirmWindowTitle>
-					<ConfirmWindowText>На&nbsp;указанный e-mail отправлена ссылка для подтверждения регистрации</ConfirmWindowText>
-					<Button onClick={()=>setShowSuccesWindow(false)} full="true">
-						<p>
-							<span>Вернуться на&nbsp;сайт</span>
-							<span>Вернуться на&nbsp;сайт</span>
-						</p>
-					</Button>
-				</ConfirmWindow>
-				
-			</ModalBackdrop>
-		} */}
       </>
     );
 };
-  

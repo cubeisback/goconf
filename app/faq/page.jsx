@@ -7,11 +7,11 @@ export async function generateMetadata() {
     const response = await fetch(getApiUrl("/backend/wp-json/pages/v2/faq/"), {
       next: { revalidate: 60 }
     });
-    
+
     if (!response.ok) {
       throw new Error('Failed to fetch SEO data');
     }
-    
+
     const data = await response.json();
     const seo = data.data?.seo;
 	const baseUrl = await getBaseUrl();

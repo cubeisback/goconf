@@ -5,8 +5,6 @@ import styled from "@emotion/styled";
 import { motion } from 'framer-motion';
 import Link from "next/link";
 
-//TODO Удалить старые стили
-
 export const Container = styled.div`
 	width: 1340px;
   	margin: 0 auto;
@@ -343,17 +341,6 @@ export const SelectorDate = styled.div`
   }
 `;
 
-// export const filterBtn = css`
-//   background-color: #191921;
-//   color: #fff;
-//   text-align: center;
-//   font-size: 16px;
-//   padding: 14px 32px;
-//   border-radius: 28px;
-//   cursor: pointer;
-//   flex: 1;
-// `;
-
 export const PagePromo = styled.div`
   background-color: #F5F7FA;
   padding: 120px 0 32px;
@@ -391,7 +378,7 @@ export const Breadcrumbs = styled.div`
 	}
 `;
 
-//TODO Удалить просто стиль
+
 export const pageTitle = css`
   margin-bottom: 24px;
   font-family: var(--font-impact), sans-serif;
@@ -541,7 +528,7 @@ export const inputRadioActive = css`
 	}
 `;
 
-//TODO удалить
+
 export const lkContainer = css`
             padding: 120px 0;
             background-color: #F5F7FA;
@@ -564,7 +551,7 @@ export const LkWrapper = styled.div`
     }
 `;
 
-//TODO добавить для всех мест с текстом
+
 export const Article = styled.article`
 	padding: 64px 0;
 	font-size: 16px;
@@ -619,8 +606,6 @@ export const Article = styled.article`
 		}
 `;
 
-
-//USER STYLES START
 export const UserMain = styled(motion.div)`
 	flex: 1;
 	padding-top: 24px;
@@ -635,7 +620,6 @@ export const UserEventsBlock = styled.div`
     gap: 32px;
 `;
 export const UserEventsBlockItem = styled.div`
-	// border-radius: 0 0 28px 28px;
 	border-radius: 28px;
     background-color: #fff;
     box-shadow: 0px 196px 55px 0px rgba(0, 0, 0, 0.00), 0px 125px 50px 0px rgba(0, 0, 0, 0.01), 0px 71px 42px 0px rgba(0, 0, 0, 0.02), 0px 31px 31px 0px rgba(0, 0, 0, 0.03), 0px 8px 17px 0px rgba(0, 0, 0, 0.04);
@@ -792,9 +776,7 @@ export const UserEventNavSeparator = styled.div`
 	padding: 0;
 	border: none;
 `;
-// USER STYLES END
 
-// PageNotFound 404 START
 export const PageNotFound = styled.div`
 	padding: 140px 0 32px;
     background-color: #F5F7FA;
@@ -862,14 +844,13 @@ export const PageNotFoundBlockImg = styled.div`
         }
     }
 `;
-// PageNotFound 404 END
+
 
 export const OrgSubtitle = styled.div`
 	font-size: 20px;
 	line-height: 1.4;
 	text-align: center;
 
-	// time for about pageTitle
 	margin: 64px 0;
 
 	span {
@@ -1101,7 +1082,6 @@ export const OrgPageInfoImg = styled.div`
 	}
 `;
 
-
 export const SkeletonText = styled.div`
 	height: ${props => props.$height ? props.$height+`px` : '1em'};
 	width: ${props => props.$width ? props.$width+`%` : '100%'};
@@ -1172,12 +1152,10 @@ flex: 1;
 							max-width: 952px;
 `;
 export const EventPageBlockMainImage = styled.div`
-// height: 400px;
 								position: relative;
 								overflow: hidden;
 								margin-bottom: 40px;
 								@media(max-width: 575px) {
-									// height: 160px;
 								}
 	
 								img {
@@ -1259,9 +1237,7 @@ export const EventPageBlockInfoIsYour = styled.div`
 	color: #8553F9;
 	cursor: pointer;
 `;
-// export const EventPageBlockInfo = styled.div`
 
-// `;
 export const EventPageArticle = styled.div`
 
 		display: flex;
@@ -1310,7 +1286,6 @@ export const EventPageArticle = styled.div`
 		}
 
 `;
-
 
 export const EventsSearchInput = styled.form`
 background-color: #fff;
@@ -1382,9 +1357,6 @@ display: flex;
                     color: #47474D;
                   }
 `;
-
-
-
 
 export const FilterBlock = styled.div`
 width: 100%;

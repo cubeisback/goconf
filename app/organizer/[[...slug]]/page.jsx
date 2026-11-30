@@ -4,7 +4,6 @@ import { getApiUrl } from '@/functions/functions';
 import { notFound } from 'next/navigation';
 import { getBaseUrl } from '@/lib/getBaseUrl';
 
-// Не SSG: metadata/layout используют headers(), из-за этого на проде был 500
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }) {
     const seo = await getOrganizatorSeo(slug);
     const baseUrl = await getBaseUrl();
     const organizerUrl = new URL(`/organizer/${slug}`, baseUrl).href;
-    
+
     return {
       title: seo?.title || 'Организатор',
       description: seo?.description || 'Описание организатора',
@@ -56,11 +55,11 @@ async function getOrganizerData(slug) {
       getApiUrl(`/backend/wp-json/org/v2/simple/?slug=${encodeURIComponent(slug)}`),
       { cache: 'no-store' }
     );
-    
+
     if (!response.ok) {
       return null;
     }
-    
+
     return await response.json();
   } catch (error) {
     console.error('Error fetching organizer data:', error);
@@ -74,11 +73,11 @@ async function getArchiveEvents(slug) {
       getApiUrl(`/backend/wp-json/org/v2/archive/?slug=${encodeURIComponent(slug)}`),
       { cache: 'no-store' }
     );
-    
+
     if (!response.ok) {
       return { items: [] };
     }
-    
+
     return await response.json();
   } catch (error) {
     console.error('Error fetching archive events:', error);
@@ -94,18 +93,18 @@ export default async function OrganizerPage({ params }) {
     if (!slug) {
       notFound();
     }
-    
+
     const [organizerData, archiveData] = await Promise.all([
       getOrganizerData(slug),
       getArchiveEvents(slug)
     ]);
-    
+
     if (!organizerData) {
       notFound();
     }
-    
+
     return (
-      <OrganizerClient 
+      <OrganizerClient
         initialData={organizerData}
         initialArchiveEvents={archiveData?.items || []}
       />

@@ -31,7 +31,7 @@ export default function NotFoundPage() {
                     </PageNotFoundBlock>
                 </Container>
             </PageNotFound>
-            
+
             <MainEvents />
         </>
     )

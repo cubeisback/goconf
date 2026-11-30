@@ -7,13 +7,13 @@ import { getBaseUrl } from '@/lib/getBaseUrl';
 export async function generateMetadata() {
   try {
     const response = await fetch(getApiUrl("/backend/wp-json/pages/v2/about/"), {
-      next: { revalidate: 3600 } // Кэшируем на 1 час
+      next: { revalidate: 3600 }
     });
-    
+
     if (!response.ok) {
       throw new Error('Failed to fetch SEO data');
     }
-    
+
     const data = await response.json();
     const seo = data.data?.seo;
 	const baseUrl = await getBaseUrl();

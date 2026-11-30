@@ -14,7 +14,6 @@ import styled from "@emotion/styled";
 import { DoubleLinkArrow } from "@/styles/ui";
 import EventCover from '@/components/EventCover';
 
-
 const Next = styled.div`
 	width: 56px;
 	height: 56px;
@@ -133,7 +132,7 @@ const SliderFormatsItem = styled.div`
     font-weight: 500;
     line-height: 1.16;
     width: max-content; 
-` 
+`
 const SliderItemTitle = styled(Link)`
 	font-size: 18px;
     font-weight: 500;
@@ -163,7 +162,7 @@ export const MainEventsSlider = ({ initialData }) => {
 
     const [events, setEvents] = useState(initialData || null);
 	const [isLoading, setIsLoading] = useState(!initialData);
-	// Стабильный порядок для SSR/гидрации; shuffle только после mount
+
 	const [displayItems, setDisplayItems] = useState(initialData?.items || []);
 
     useEffect(() => {
@@ -190,7 +189,7 @@ export const MainEventsSlider = ({ initialData }) => {
 		setDisplayItems([...items].sort(getRandomOrder));
 	}, [events]);
 
-    return (       
+    return (
         <SliderBlock>
             <SliderBlockTop>
                 <SliderBlockTopTitle>Интересные события</SliderBlockTopTitle>
@@ -210,8 +209,8 @@ export const MainEventsSlider = ({ initialData }) => {
                 </SliderBlockTopNav>
             </SliderBlockTop>
                     <SliderMainPart>
-                    <Swiper 
-                        modules={[Navigation]} 
+                    <Swiper
+                        modules={[Navigation]}
                         navigation={{
                             prevEl: navigationPrevRef.current,
                             nextEl: navigationNextRef.current,
@@ -222,7 +221,7 @@ export const MainEventsSlider = ({ initialData }) => {
                                 if (swiper.params) {
                                   swiper.params.navigation.prevEl = navigationPrevRef.current;
                                   swiper.params.navigation.nextEl = navigationNextRef.current;
-                    
+
                                   swiper.navigation.destroy();
                                   swiper.navigation.init();
                                   swiper.navigation.update();
@@ -240,14 +239,14 @@ export const MainEventsSlider = ({ initialData }) => {
                               	slidesPerView: 3,
                             },
                         }}
-                    >   
+                    >
 					{isLoading ? (
 						<div style={{display: 'flex', gap: 32}}>
 							{[...Array(3)].map((_, i) => (
 								<SkeletonItem key={i}></SkeletonItem>
 							))}
 						</div>
-					) : 
+					) :
                         displayItems.map((item, index) => (
                             <SwiperSlide key={item.id || item.slug || index} style={{borderRadius: 24, backgroundColor: '#fff', overflow: 'hidden'}}>
                                 <Link href={`/event/${item.slug}`} style={{width: '100%', height: 256}}>
@@ -265,11 +264,11 @@ export const MainEventsSlider = ({ initialData }) => {
                                     </div>
 
                                     <SliderItemTitle href={`/event/${item.slug}`} dangerouslySetInnerHTML={{ __html: item.title }} />
-                                    
+
                                     <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto'}}>
                                         <div>
                                             <SliderItemDate>
-												
+
 												{
 									(() => {
 										const [d1, m1, y1] = item.date_start.split('.');
@@ -278,10 +277,10 @@ export const MainEventsSlider = ({ initialData }) => {
 										if (item.date_start === item.date_end) {
 										return formatDate(item.date_start);
 										} else if (m1 === m2 && y1 === y2) {
-										// Берём отформатированную дату и убираем оттуда число, оставляя "июня 2025"
+
 										const formatted = formatDate(item.date_start);
-										const [, monthAndYear] = formatted.split(' ', 2); // может вернуть только месяц
-										const rest = formatted.slice(formatted.indexOf(' ') + 1); // "июня 2025"
+										const [, monthAndYear] = formatted.split(' ', 2);
+										const rest = formatted.slice(formatted.indexOf(' ') + 1);
 										return `${d1}–${d2} ${rest}`;
 										} else {
 										return (
@@ -306,7 +305,7 @@ export const MainEventsSlider = ({ initialData }) => {
                                 </div>
                             </SwiperSlide>
                         ))}
-                        
+
                     </Swiper>
                     </SliderMainPart>
                 </SliderBlock>

@@ -3,7 +3,7 @@
 import { Breadcrumbs, Button, Container, PagePromo, PageTitle } from "@/styles/ui";
 import { css } from '@emotion/css';
 import { useTheme } from '@emotion/react';
-// import { Form } from '@/components/Form';
+
 import { MainEvents } from '@/components/MainEvents';
 import { motion } from 'framer-motion';
 import Link from "next/link";
@@ -20,17 +20,15 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
   const [archiveOrgEvents, setArchiveOrgEvens] = useState(initialArchiveEvents || []);
   const [orgEvents, setOrgEvens] = useState(initialData?.["similar-events"] || []);
   const [isLoading, setIsLoading] = useState(!initialData);
-  
+
   const { slug: slugParam } = useParams();
   const slug = Array.isArray(slugParam) ? slugParam[0] : slugParam;
   const theme = useTheme();
 
-  // Дозагружаем данные если initialData не было
   useEffect(() => {
     if (!initialData && slug) {
       setIsLoading(true);
-      
-      // Загружаем основные данные организатора
+
       axios
         .get(getApiUrl(`/backend/wp-json/org/v2/simple/?slug=${encodeURIComponent(slug)}`))
         .then((response) => {
@@ -43,7 +41,6 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
           setIsLoading(false);
         });
 
-      // Загружаем архивные события
       axios
         .get(getApiUrl(`/backend/wp-json/org/v2/archive/?slug=${encodeURIComponent(slug)}`))
         .then((response) => {
@@ -55,7 +52,6 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
     }
   }, [initialData, slug]);
 
-  // Если загрузка
   if (isLoading) {
     return (
       <Container>
@@ -66,9 +62,8 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
     );
   }
 
-  // Если данных нет (но это маловероятно, так как notFound уже отработал на сервере)
   if (!pageInfo) {
-    return null; // или можно показать сообщение об ошибке
+    return null;
   }
 
   const text = css`
@@ -147,15 +142,15 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
               flex-direction: column;
             }
           `}>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }} 
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: .3 }}
               className={css`
                 flex: 1;
                 max-width: 952px;
               `}>
-              {pageInfo?.fields?.logo && 
+              {pageInfo?.fields?.logo &&
                 <div className={css`
                   width: 150px;
                   height: 150px;
@@ -178,9 +173,9 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
                 <div className={text} dangerouslySetInnerHTML={{ __html: pageInfo.text }} />
               }
             </motion.div>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 80 }}
-              animate={{ opacity: 1, x: 0 }} 
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: .3 }}
               className={css`
                 flex: 0 1 296px;
@@ -205,26 +200,26 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
                 flex-direction: column;
                 gap: 16px;
               `}>
-				{pageInfo?.fields?.city && 
+				{pageInfo?.fields?.city &&
                   <p className={css`
                     font-size: 14px;
                     line-height: 1.16;
                   `}>{pageInfo.fields.city}</p>
                 }
-                {pageInfo?.fields?.address && 
+                {pageInfo?.fields?.address &&
                   <p className={css`
                     font-size: 14px;
                     line-height: 1.16;
                   `}>{pageInfo.fields.address}</p>
                 }
-                {pageInfo?.fields?.phones && 
+                {pageInfo?.fields?.phones &&
                   <a href={`tel:${pageInfo.fields.phones[0]}`} className={css`
                     font-size: 14px;
                     line-height: 1.16;
                     color: ${theme.colors.purple};
                   `}>{pageInfo.fields.phones[0]}</a>
                 }
-                {pageInfo?.fields?.emails && 
+                {pageInfo?.fields?.emails &&
                   <a href={`mailto:${pageInfo.fields.emails[0]}`} className={css`
                     font-size: 14px;
                     line-height: 1.16;
@@ -262,12 +257,11 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
           </div>
         </Container>
       </div>
-      
+
       {orgEvents?.length > 0 && <MainEvents similar={true} events={orgEvents} onPage={true} showMore={true} />}
 
       {archiveOrgEvents?.length > 0 && <MainEvents similar={true} archive={true} events={archiveOrgEvents} onPage={true} />}
 
-      {/* <Form /> */}
     </>
   );
 }

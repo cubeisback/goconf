@@ -4,18 +4,13 @@ import { getApiUrl } from "@/functions/functions";
 import EventClient from "./EventClient";
 import { notFound } from "next/navigation";
 
-// Не кэшируем HTML: удалённое в WP мероприятие должно сразу отдавать 404
-// (как /organizer — иначе ISR может держать страницу дольше TTL)
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
-// Нормализация slug для [[...slug]]
 function normalizeSlug(slug) {
 	if (!slug) return null;
 	return Array.isArray(slug) ? slug[0] : slug;
 }
-
-// ---------------- METADATA ----------------
 
 export async function generateMetadata({ params }) {
 	try {
@@ -68,8 +63,6 @@ export async function generateMetadata({ params }) {
 	}
 }
 
-// ---------------- API ----------------
-
 async function getEventData(slug) {
 	try {
 		const response = await fetch(
@@ -121,8 +114,6 @@ async function getSimilarEvents(id) {
 		return { items: [] };
 	}
 }
-
-// ---------------- PAGE ----------------
 
 export default async function EventPage({ params }) {
 	const slug = normalizeSlug(params.slug);

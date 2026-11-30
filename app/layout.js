@@ -8,7 +8,6 @@ import { getRobotsMetadata } from '@/lib/seoIndexing';
 // Metadata/robots считаем на каждый запрос по Host (иначе на dev может запечься prod index)
 export const dynamic = 'force-dynamic';
 
-// Локальные шрифты
 const styrene = localFont({
   src: [
     {
@@ -45,7 +44,7 @@ export async function generateMetadata() {
   return {
     title: "GoConf",
     description: "Конференции и события",
-    // На prod — index; на dev/local — noindex (плюс X-Robots-Tag в middleware).
+
     robots: getRobotsMetadata(isProd),
     icons: {
       icon: [
@@ -90,7 +89,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="ru" className={fontClasses}>
 		<head>
-        {/* Дублируем noindex в HTML явно — не только через metadata API */}
+
         {!isProd ? (
           <>
             <meta name="robots" content="noindex, nofollow" />
@@ -126,7 +125,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         {!isProd ? (
-          // Яндекс: весь контент вне индекса на non-prod (display:contents — без влияния на вёрстку)
+
           <noindex style={{ display: 'contents' }}>
             <ThemeWrapper>
               {children}

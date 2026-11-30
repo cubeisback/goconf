@@ -19,7 +19,7 @@ const EventDropdown = ({ options, placeholder, incomeFunction, items, type }) =>
     background-color: #fff;
     border-radius: 28px;
   `;
-  
+
   const Input = styled.input`
     font-size: 14px;
     padding: 14px 0 14px 16px;
@@ -62,11 +62,10 @@ const EventDropdown = ({ options, placeholder, incomeFunction, items, type }) =>
     };
   }, []);
 
-  // Надежная проверка и преобразование items в массив
   const getSafeItems = () => {
     if (!items) return [];
     if (Array.isArray(items)) return items;
-    if (items.name) return [items]; // если передан одиночный объект
+    if (items.name) return [items];
     return [];
   };
 
@@ -74,7 +73,7 @@ const EventDropdown = ({ options, placeholder, incomeFunction, items, type }) =>
   const inputValue = safeItems.map(item => item?.name).filter(Boolean).join(', ') || '';
 
   return (
-    <div 
+    <div
       style={{position: 'relative'}}
       ref={dropdownRef}
     >
@@ -86,12 +85,12 @@ const EventDropdown = ({ options, placeholder, incomeFunction, items, type }) =>
           onFocus={handleFocus}
           placeholder={placeholder}
         />
-        <ArrowDown 
+        <ArrowDown
           className={css`
             cursor:pointer;
             transition: ${theme.transition};
             transform: rotate(${isOpen ? '-180deg' : '0deg'});
-          `} 
+          `}
           onClick={() => options.length > 0 && setIsOpen(prev => !prev)}
         />
       </Dropdown>
@@ -153,7 +152,7 @@ const EventDropdown = ({ options, placeholder, incomeFunction, items, type }) =>
 			  </li>
               {(Array.isArray(options) ? options : []).map((option) => {
                 return (
-                  <li 
+                  <li
                     key={option.id}
                     onClick={() => {setIsOpen(false), incomeFunction(option)}}
                     className={css`

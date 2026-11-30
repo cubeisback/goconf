@@ -5,7 +5,6 @@ import {
   SEO_GUARD_BUILD,
 } from '@/lib/getBaseUrl';
 
-// Disallow на local + dev; боевой robots — только production-сборка
 const NON_PROD_ROBOTS = `User-agent: *
 Disallow: /
 `;

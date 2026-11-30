@@ -18,7 +18,7 @@ export const useDateStore = create(
       name: 'date-store',
       storage: isClient
         ? createJSONStorage(() => sessionStorage)
-        : undefined, // отключаем persist на сервере
+        : undefined,
     }
   )
 );

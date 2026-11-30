@@ -13,8 +13,6 @@ import axios from "axios";
 import { getApiUrl } from "@/functions/functions";
 import styled from "@emotion/styled";
 
-//TODO перенести весь компонент в основной page.jsx
-
 const UserMainScreen = () => {
     const theme = useTheme();
 
@@ -76,7 +74,7 @@ const UserMainScreen = () => {
 	},[])
 
 	const [infoChangeSuccess, setInfoChangeSuccess] = useState(false);
-	
+
 	useEffect(()=>{
 		infoChangeSuccess && setTimeout(()=>{
 			setInfoChangeSuccess(false)
@@ -96,7 +94,7 @@ const UserMainScreen = () => {
 				first_name: userData.first_name,
 				last_name: userData.last_name,
 				phone: userData.phone,
-				// email: userData.email
+
 			}
 			:
 			{
@@ -139,13 +137,6 @@ const UserMainScreen = () => {
             color: #fff;
         `;
 
-	// Установить новый пароль:
-	// POST: https://dev.goconf.ru/wp-json/account/v2/password/
-	// Параметры: 
-	// password*
-	// confirm_password*
-
-
 	const Error = styled.div`
 		font-size: 12px;
 		color: #FC1234;
@@ -156,7 +147,7 @@ const UserMainScreen = () => {
 	const [passwordChangeConfirm, setPasswordChangeConfirm] = useState('');
 	const [passwordError, setPasswordError] = useState('');
 	const [passwordChangeSuccess, setPasswordChangeSuccess] = useState(false);
-	
+
 	useEffect(()=>{
 		passwordChangeSuccess && setTimeout(()=>{
 			setPasswordChangeSuccess(false)
@@ -170,26 +161,26 @@ const UserMainScreen = () => {
 
 		console.log('pswd change', passwordChange, passwordChangeConfirm);
 
-		// 1. Проверка на пустые пароли
+
 		if (!passwordChange.trim() || !passwordChangeConfirm.trim()) {
 			setPasswordError('Заполните пароли');
 			return;
 		}
 
-		// 2. Проверка на совпадение
+
 		if (passwordChange !== passwordChangeConfirm) {
 			setPasswordError('Пароли не совпадают');
 			return;
 		}
 
-		// 3. Проверка сложности пароля
-		const strongPasswordRegex = /^(?=.*\d).{8,}$/; // хотя бы одна цифра и минимум 8 символов
+
+		const strongPasswordRegex = /^(?=.*\d).{8,}$/;
 		if (!strongPasswordRegex.test(passwordChange)) {
 			setPasswordError('Пароль должен содержать не менее 8 символов и содержать хотя бы одну цифру');
 			return;
 		}
 
-		// Если всё ок
+
 		setPasswordError('');
 		setPasswordChangeSuccess(true);
 		try {
@@ -214,11 +205,10 @@ const UserMainScreen = () => {
 		}
 	};
 
-
     return(
         <UserMain
         initial={{ opacity: 0, x: 50 }}
-        animate={{ opacity: 1, x: 0 }} 
+        animate={{ opacity: 1, x: 0 }}
         transition={{ duration: .3 }}>
             <div className={css`
                 font-family: Impact;
@@ -230,15 +220,7 @@ const UserMainScreen = () => {
                     font-size: 28px;
                 }
             `}>Мой профиль</div>
-            {/* <div className={css`
-                display: flex;
-                gap: 4px;
-                align-items: center;
-                margin-bottom: 24px;
-            `}>
-                <div>Статус профиля:</div>
-                <Link  href="/cabinet/status" className={css`color: ${theme.colors.purple};display: flex;align-items: center;gap: 4px;`}>Базовый <EditIcon /></Link>
-            </div> */}
+
             <div className={css`
                 display: flex;
                 gap: 4px;
@@ -280,8 +262,8 @@ const UserMainScreen = () => {
                             </div>
                             <div className={inputItem}>
                                 <p>E-mail</p>
-                                <input type="email" className={input} value={userData.email} placeholder="Электронная почта" 
-								// onChange={(e) => setUserData(prev => ({ ...prev, email: e.target.value }))}
+                                <input type="email" className={input} value={userData.email} placeholder="Электронная почта"
+
 								readOnly
 								style={{opacity: 0.64, pointerEvents: 'none'}}
 								 />
@@ -290,9 +272,9 @@ const UserMainScreen = () => {
                                 <p>Телефон</p>
                                 <input type="text" className={input} value={userData.phone} placeholder="Телефон" onChange={(e) => setUserData(prev => ({ ...prev, phone: e.target.value }))} />
                             </div>
-								{infoChangeSuccess && 
+								{infoChangeSuccess &&
 									<AnimatePresence>
-										<motion.div 
+										<motion.div
 											initial={{ opacity: 0, x: -20, }}
 											animate={{ opacity: 1, x: 0 }}
 											exit={{ opacity: 0, x: 0 }}
@@ -303,8 +285,8 @@ const UserMainScreen = () => {
 										</motion.div>
 									</AnimatePresence>
 								}
-                            <Button 
-								// className={cx(css`opacity: .2; pointer-events: none;`)}
+                            <Button
+
 								onClick={()=>handleUpdateUserInfo(1)}
 							>
 								<p>
@@ -334,9 +316,9 @@ const UserMainScreen = () => {
                             <div className={inputItem}>
                                 <p>Пароль</p>
                                 <PasswordInput text='Введите пароль' value={passwordChange} onChange={setPasswordChange} style={passwordError ? { borderColor: "#FC1234" } : {}} />
-								{passwordChangeSuccess && 
+								{passwordChangeSuccess &&
 									<AnimatePresence>
-										<motion.div 
+										<motion.div
 											initial={{ opacity: 0, x: -20, }}
 											animate={{ opacity: 1, x: 0 }}
 											exit={{ opacity: 0, x: 0 }}
@@ -346,9 +328,9 @@ const UserMainScreen = () => {
 										</motion.div>
 									</AnimatePresence>
 								}
-								{passwordError && 
+								{passwordError &&
 									<AnimatePresence>
-										<motion.div 
+										<motion.div
 											initial={{ opacity: 0, x: -20, }}
 											animate={{ opacity: 1, x: 0 }}
 											exit={{ opacity: 0, x: 0 }}
@@ -379,7 +361,7 @@ const UserMainScreen = () => {
                     initial={{opacity: 0, y: 40}}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: .3 }}
-                    
+
                 >
                     <div className={css`margin-bottom: 32px;`}>Юридическая информация, необходимая для выставления счетов</div>
                     <div className={css`
@@ -389,7 +371,7 @@ const UserMainScreen = () => {
                     `}>
                         <div className={inputItem}>
                             <p>Юридическое наименование</p>
-                            <input type="text" className={input} placeholder='Юридическое наименование' 
+                            <input type="text" className={input} placeholder='Юридическое наименование'
 							value={userData.info.name}
 							onChange={(e) =>
 							setUserData(prev => ({
@@ -426,7 +408,7 @@ const UserMainScreen = () => {
 								...prev.info,
 								rs: e.target.value
 							}
-							}))} 
+							}))}
 							/>
                         </div>
                         <div className={inputItem}>
@@ -467,12 +449,12 @@ const UserMainScreen = () => {
 								...prev.info,
 								ogrn: e.target.value
 							}
-							}))} 
+							}))}
 							/>
                         </div>
-						{infoChangeSuccess && 
+						{infoChangeSuccess &&
 									<AnimatePresence>
-										<motion.div 
+										<motion.div
 											initial={{ opacity: 0, x: -20, }}
 											animate={{ opacity: 1, x: 0 }}
 											exit={{ opacity: 0, x: 0 }}

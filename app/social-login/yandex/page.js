@@ -12,8 +12,7 @@ export function YandexSocialLogin() {
 	const code = params.get('code');
 	const router = useRouter();
 	const login = useAuthStore.getState().login;
-	
-	// uri должен совпадать с redirect_uri, с которым уходили в OAuth
+
 	const redirectUri = typeof window !== 'undefined'
 		? `${window.location.origin}/social-login/yandex`
 		: process.env.NEXT_PUBLIC_YANDEX_REDIRECT_URI;
@@ -31,10 +30,10 @@ export function YandexSocialLogin() {
 			});
 		}
 	}, [code, redirectUri]);
-	
+
 	return (
 		<div style={{position: 'fixed', width: '100vw', height: '100vh', background: '#fff', zIndex: 99}}>
-		
+
 		</div>
 	);
 }

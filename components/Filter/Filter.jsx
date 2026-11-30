@@ -1,4 +1,4 @@
-// "use client"
+
 
 import { motion } from 'framer-motion';
 import { css } from "@emotion/css";
@@ -15,16 +15,16 @@ import { useDateStore } from '@/store/useDateStore';
 import { getEventsPageParams } from '@/lib/eventsPagination';
 
 export const Filter = ({
-	full, 
+	full,
 	setEvents,
 	setPastEvents,
 	setHasMorePastEvents,
 	setPastCurrentPage,
-	setTotal, 
-	setPageH1, 
-	setPageText, 
-	setQuery, 
-	setSeoTitle, 
+	setTotal,
+	setPageH1,
+	setPageText,
+	setQuery,
+	setSeoTitle,
 	setSeoDescription,
 	setCurrentFilters,
 	setCurrentPage,
@@ -42,7 +42,7 @@ export const Filter = ({
 		const pathAfterEvents = pathname.replace(/^\/events\/?/, "");
 		return pathAfterEvents ? pathAfterEvents.split("/") : [];
 	  }, [pathname]);
-  
+
     const [filterValues, setFilterValues] = useState({});
     const [formData, setFormData] = useState({
       city: null,
@@ -53,13 +53,13 @@ export const Filter = ({
       isOnline: false,
       isFree: false,
     });
-  
-    // Обновление formData из URL и отправка запроса
+
+
     useEffect(() => {
     if (typeof window !== 'undefined') {
         const sessionDate = window.sessionStorage.getItem('date-store');
         const parsedDate = sessionDate ? JSON.parse(sessionDate) : null;
-        
+
         let formDataToSet;
 
         if (filterParams.length > 0) {
@@ -101,7 +101,7 @@ export const Filter = ({
         if (setCurrentFilters) {
             setCurrentFilters(formDataToSet);
         }
-        
+
         handleFilterSubmit(formDataToSet, 1);
     }
 }, [filterParams]);
@@ -115,22 +115,22 @@ export const Filter = ({
 			.filter(key => updatedFilters[key])
 			.map(key => `${key}_${updatedFilters[key]}`)
 			.join('/');
-		
+
 		router.push(`/events/${filterString}`);
-		
+
 		const updatedForm = {
 			...formData,
 			[type]: newValue
 		};
-		
+
 		setFormData(updatedForm);
 		if (setQuery) {
 			setQuery('');
 		}
 		handleFilterSubmit(updatedForm, 1);
 	};
-  
-    // Отправка запроса
+
+
 	const handleFilterSubmit = async (data, page = 1) => {
     console.log('запрос ушел с фильтрами:', data);
     setLoading(true);
@@ -147,10 +147,10 @@ export const Filter = ({
                 },
             }
         );
-        
+
         console.log("Events filter response:", res.data);
-        
-        // Если это не первая страница, защищаем от дубликатов
+
+
         if (page > 1) {
             setEvents(prev => {
                 const eventsMap = new Map();
@@ -170,23 +170,23 @@ export const Filter = ({
                 setPastCurrentPage(1);
             }
         }
-        
+
         setTotal(res.data.total);
         setPageH1(res.data.h1);
         setPageText(res.data.text);
         setSeoTitle(res.data.seo.title);
         setSeoDescription(res.data.seo.description);
-        
-        // Сохраняем текущие фильтры
+
+
         if (setCurrentFilters) {
             setCurrentFilters(data);
         }
-        
-        // Сбрасываем пагинацию при новом фильтре (только если page = 1)
+
+
         if (setCurrentPage && page === 1) {
             setCurrentPage(1);
         }
-        
+
         useDateStore.getState().resetMainDates();
     } catch (err) {
         console.log("Error:", err.message);
@@ -194,8 +194,8 @@ export const Filter = ({
         setLoading(false);
     }
 };
-  
-    // Обновляем обработчики
+
+
 	const handleBooleanFilterChange = (key) => {
 		const updatedForm = {
 			...formData,
@@ -216,7 +216,6 @@ export const Filter = ({
 		}
 		handleFilterSubmit(updatedForm, 1);
 	};
-
 
 	const resetFilter = () => {
 		const defaultForm = {
@@ -247,24 +246,24 @@ export const Filter = ({
                     <FilterBlockItem full={true}>
                       <DropdownInput full={full} options={filtersData && filtersData.formats} handleFilterChange={handleFilterChange} filterValues={filterValues} type={'format'} placeholder={'Формат'} />
                     </FilterBlockItem>
-                    
-                    
-                    <Datepicker full={full} title={'Начало'} handleFilterChange={handleDateChange} filterValues={filterValues} type={'start'} />
-                    <Datepicker full={full} title={'Окончание'} fixmob={true} handleFilterChange={handleDateChange} filterValues={filterValues} type={'end'} /> {/*TODO Передалать на экран*/}
 
-                    {full && 
+
+                    <Datepicker full={full} title={'Начало'} handleFilterChange={handleDateChange} filterValues={filterValues} type={'start'} />
+                    <Datepicker full={full} title={'Окончание'} fixmob={true} handleFilterChange={handleDateChange} filterValues={filterValues} type={'end'} />
+
+                    {full &&
                       <FilterBlockMore>
                         <FilterBlockMoreLeft>
                           <CheckBox>
-                            <input type="checkbox" id="expample1" 
+                            <input type="checkbox" id="expample1"
                             checked={formData.isOnline}
                             onChange={() => handleBooleanFilterChange("isOnline")}
                              />
-                            
+
                             <label htmlFor="expample1">Онлайн</label>
                           </CheckBox>
                           <CheckBox>
-                            <input type="checkbox" id="expample2" 
+                            <input type="checkbox" id="expample2"
                             checked={formData.isFree}
                             onChange={() => handleBooleanFilterChange("isFree")}
                             />
@@ -276,7 +275,7 @@ export const Filter = ({
                         </FilterBlockMoreRight>
                       </FilterBlockMore>
                     }
-                    
+
         </FilterBlock>
     )
 };

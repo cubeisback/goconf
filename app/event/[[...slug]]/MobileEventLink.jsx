@@ -21,7 +21,7 @@ export default function MobileEventLink({ children, marginTop = 0 }) {
 
       const contentHeight = content.getBoundingClientRect().height;
       setHeight(contentHeight);
-      // Return to the normal flow once the whole button fits in the viewport.
+
       setIsFixed(media.matches && slot.getBoundingClientRect().top + contentHeight > window.innerHeight);
     };
 

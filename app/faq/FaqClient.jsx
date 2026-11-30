@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from "react";
 import PlusIcon from "@/public/images/svg/plus.svg";
 import MinusIcon from "@/public/images/svg/minus.svg";
-// import { Form } from '@/components/Form';
+
 import styled from "@emotion/styled";
 import axios from "axios";
 import { getApiUrl } from "@/functions/functions";
@@ -53,30 +53,27 @@ const SkeletonItem = styled.div`
 		100% { opacity: 1 }
 	}
 `
-//TODO SEO
+
 const FaqClient = ({ initialData }) => {
 	const [questions, setQuestions] = useState(initialData?.fields?.faq || null);
-	// На сервере сразу открываем все вопросы, чтобы ответы попали в HTML (SSR)
+
 	const [openIndexes, setOpenIndexes] = useState(
 		initialData?.fields?.faq ? initialData.fields.faq.map((_, index) => index) : []
 	);
 	const [isLoading, setIsLoading] = useState(!initialData);
 
-    // Функция для обработки клика
     const handleToggle = (index) => {
         if (openIndexes.includes(index)) {
-            // Если вопрос уже открыт, то закрываем его (удаляем индекс из массива)
+
             setOpenIndexes(openIndexes.filter(i => i !== index));
         } else {
-            // Если вопрос закрыт, то открываем его (добавляем индекс в массив)
+
             setOpenIndexes([...openIndexes, index]);
         }
     };
 
 	const [pageInfo, setPageInfo] = useState(initialData || null);
 
-	// На клиенте сразу после гидратации сворачиваем все ответы,
-	// чтобы пользователь видел закрытый аккордеон, но HTML с ответами уже был отрендерен на сервере.
 	useEffect(() => {
 		if (initialData?.fields?.faq) {
 			setOpenIndexes([]);
@@ -109,10 +106,9 @@ const FaqClient = ({ initialData }) => {
                     </Breadcrumbs>
                     <PageTitle style={{textAlign: 'center'}}>FAQ</PageTitle>
                     <div style={{textAlign: 'center', marginBottom: 64}}>
-						{/* Выберите подходящий тарифный план */}
+
 						<div dangerouslySetInnerHTML={{ __html: pageInfo?.content }} />
 					</div>
-					
 
                     <FaqBlock>
 						{isLoading ? (
@@ -121,7 +117,7 @@ const FaqClient = ({ initialData }) => {
 									<SkeletonItem key={i}></SkeletonItem>
 								))}
 							</>
-						) : 
+						) :
                         questions.map((item, index) => (
                             <div key={index} style={{backgroundColor: '#fff', borderRadius: 28}}>
                                 <FaqItem
@@ -140,7 +136,7 @@ const FaqClient = ({ initialData }) => {
 											style={{overflow: 'hidden'}}
                                         >
                                             <div style={{fontSize: 14, padding: '0 16px 16px 32px'}}>
-												{/* {item.answer} */}
+
 												<div dangerouslySetInnerHTML={{ __html: item.answer }} />
 											</div>
                                         </motion.div>
@@ -151,8 +147,7 @@ const FaqClient = ({ initialData }) => {
                     </FaqBlock>
                 </Container>
             </PagePromo>
-            
-            {/* <Form /> */}
+
         </>
     );
 }

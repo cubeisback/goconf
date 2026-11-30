@@ -1,17 +1,15 @@
 import { css } from '@emotion/css';
 
 export function formatDate(dateString) {
-  if (!dateString) return ""; // или вернуть null
+  if (!dateString) return "";
 
   const [day, month, year] = dateString.split('.');
 
-  // Проверяем что все части есть
   if (!day || !month || !year) return "";
 
-  // month в JS начинается с 0 → поэтому -1
   const date = new Date(year, month - 1, day);
 
-  if (isNaN(date)) return ""; // защита от Invalid Date
+  if (isNaN(date)) return "";
 
   return new Intl.DateTimeFormat('ru-RU', {
     day: 'numeric',
@@ -31,67 +29,20 @@ export function decodeHtmlEntities(str) {
 	return doc.documentElement.textContent;
 }
 
-
-// export const getApiUrl = (url) => {
-// 	if (typeof window !== "undefined" && window.location.hostname === "localhost") {
-// 	  return `https://dev.goconf.ru${url}`;
-// 	}
-// 	return url;
-// };
-
-// export const getApiUrl = (url) => {
-// 	if (typeof window === "undefined") {
-// 	  // SSR (на сервере) — всегда отдаём полный URL
-// 	  return `https://goconf.ru${url}`;
-// 	}
-  
-// 	if (window.location.hostname === "localhost") {
-// 	  return `https://goconf.ru${url}`;
-// 	}
-  
-// 	// На клиенте, если не localhost
-// 	return url;
-//   };
-
-// export const getApiUrl = (url) => {
-//   console.log("getApiUrl input:", url, "typeof window:", typeof window);
-
-//   if (url.startsWith("http")) return url;
-
-//   if (typeof window === "undefined") {
-//     const full = `https://goconf.ru${url}`;
-//     console.log("SSR ->", full);
-//     return full;
-//   }
-
-//   if (window.location.hostname === "localhost") {
-//     const full = `https://goconf.ru${url}`;
-//     console.log("Local client ->", full);
-//     return full;
-//   }
-
-//   console.log("Client prod ->", url);
-//   return url;
-// };
 export const getApiUrl = (url) => {
   if (url.startsWith("http")) return url;
-  return `https://goconf.ru${url}`; // или без www, как у тебя реально
+  return `https://goconf.ru${url}`;
 };
 
-
-
-// utils/videoUtils.js
 export const detectVideoType = (input) => {
   if (!input || input.trim() === '') return null;
 
   const trimmedInput = input.trim();
 
-  // Проверяем, является ли ввод iframe
   if (trimmedInput.startsWith('<iframe')) {
     return parseIframe(trimmedInput);
   }
 
-  // Проверяем, является ли ввод ссылкой
   if (trimmedInput.startsWith('http')) {
     return parseUrl(trimmedInput);
   }
@@ -100,7 +51,7 @@ export const detectVideoType = (input) => {
 };
 
 const parseIframe = (iframe) => {
-  // Извлекаем src из iframe
+
   const srcMatch = iframe.match(/src=["']([^"']+)["']/);
   if (!srcMatch) return null;
 
@@ -113,11 +64,11 @@ const parseUrl = (url) => {
 };
 
 const parseSource = (src) => {
-  // YouTube
+
   if (src.includes('youtube.com') || src.includes('youtu.be')) {
     const videoId = extractYouTubeId(src);
     if (!videoId) return null;
-    
+
     return {
       type: 'youtube',
       id: videoId,
@@ -126,11 +77,10 @@ const parseSource = (src) => {
     };
   }
 
-  // VK
   if (src.includes('vk.com') || src.includes('vkvideo.ru')) {
     const videoId = extractVKId(src);
     if (!videoId) return null;
-    
+
     return {
       type: 'vk',
       id: videoId,
@@ -143,7 +93,7 @@ const parseSource = (src) => {
 };
 
 const extractYouTubeId = (url) => {
-  // Регулярки для разных форматов YouTube
+
   const patterns = [
     /(?:youtube\.com\/embed\/)([\w\-_]+)/,
     /(?:youtube\.com\/watch\?v=)([\w\-_]+)/,
@@ -160,17 +110,15 @@ const extractYouTubeId = (url) => {
 };
 
 const extractVKId = (url) => {
-  // Для ссылок типа https://vk.com/video-127553155_456244359
+
   const vkPattern1 = /video-(\d+_\d+)/;
   const match1 = url.match(vkPattern1);
   if (match1) return `oid=-${match1[1].split('_')[0]}&id=${match1[1].split('_')[1]}`;
 
-  // Для ссылок типа https://vkvideo.ru/video-127553155_456244359
   const vkPattern2 = /video\/(?:video-)?(\d+_\d+)/;
   const match2 = url.match(vkPattern2);
   if (match2) return `oid=-${match2[1].split('_')[0]}&id=${match2[1].split('_')[1]}`;
 
-  // Для embed ссылок
   const vkPattern3 = /video_ext\.php\?(.+)/;
   const match3 = url.match(vkPattern3);
   if (match3) return match3[1];
@@ -178,7 +126,6 @@ const extractVKId = (url) => {
   return null;
 };
 
-// components/VideoPlayer.jsx
 export const VideoPlayer = ({ videoData }) => {
   if (!videoData) return null;
 
