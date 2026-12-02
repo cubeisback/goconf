@@ -58,23 +58,14 @@ export default function PromotionFlow({ event, onBack }) {
       setLoadError('');
       if (!token) { setLoadError('Войдите в аккаунт владельца события.'); return; }
       try {
-        const [options, slider, pin] = await Promise.allSettled([
-          axios.get(getApiUrl('/backend/wp-json/account/v2/promotion/options/'), {
+        const options = await axios.get(getApiUrl('/backend/wp-json/account/v2/promotion/options/'), {
             params: { id: event.id }, headers: { Authorization: `Bearer ${token}` }, signal,
-          }),
-          axios.get(getApiUrl('/backend/wp-json/account/v2/promotion/tariffs/'), { signal }),
-          axios.get(getApiUrl('/backend/wp-json/account/v2/promotion/pin-tariffs/'), { signal }),
-        ]);
+          });
         if (signal.aborted || checkoutPending.current) return;
-        if (options.status === 'rejected') throw options.reason;
-        const raw = options.value.data;
+        const raw = options.data;
         if (String(raw?.event?.id) !== String(event.id)) throw new Error('Сервер вернул данные другого события.');
-        const tariffs = {
-          slider: slider.status === 'fulfilled' ? slider.value.data : undefined,
-          pin: pin.status === 'fulfilled' ? pin.value.data : undefined,
-        };
-        normalizePromotionOptions(raw, todayDay(), tariffs);
-        setResult({ raw, tariffs, today: todayDay(), eventId: event.id });
+        normalizePromotionOptions(raw, todayDay());
+        setResult({ raw, today: todayDay(), eventId: event.id });
       } catch (error) {
         if (!signal.aborted && !checkoutPending.current) setLoadError(error.response?.data?.message || error.message || 'Не удалось загрузить опции продвижения.');
       }
@@ -92,7 +83,7 @@ export default function PromotionFlow({ event, onBack }) {
 
 function PromotionForm({ event, token, result, onBack, onCheckoutStateChange }) {
   const { today } = result;
-  const data = useMemo(() => normalizePromotionOptions(result.raw, today, result.tariffs), [result, today]);
+  const data = useMemo(() => normalizePromotionOptions(result.raw, today), [result, today]);
   const [step, setStep] = useState(1);
   const [slider, setSlider] = useState(() => data.sliderChoices.length > 0);
   const [pinning, setPinning] = useState(false);
