@@ -28,6 +28,9 @@ assert.equal(periodPrice(7, pinRates).price, 1000);
 assert.equal(periodPrice(14, pinRates).price, 1800);
 assert.equal(periodPrice(14, pinRates).old, 2000);
 assert.equal(periodPrice(21, pinRates), null);
+const shortPinRates = normalizeRates({ pin_cost_2: { new: '1000', old: '' }, pin_cost_17: { new: '2229', old: '2500' } }, undefined, 'pin_cost');
+assert.deepEqual(periodPrice(2, shortPinRates), { price: 1000, old: null, packageDays: 2 });
+assert.deepEqual(periodPrice(17, shortPinRates), { price: 2229, old: 2500, packageDays: 17 });
 const option = { available: true, max_days: 44, allowed_days: [7, 14, 21, 28], default_days: 7 };
 const response = {
   event: { id: 5861, title: 'Событие', date_start: '09.01.2027' },
