@@ -21,6 +21,7 @@ import { useConfirmModal } from "@/store/confirmModalStore";
 import Loader from "@/public/images/svg/preloader.svg";
 import { useRouter } from "next/navigation";
 import dynamic from 'next/dynamic';
+import ActivePromotionOptions, { PromotionBadge, PromotionCardAction } from './ActivePromotionOptions';
 
 const PromotionFlow = dynamic(() => import('./promotion/PromotionFlow'));
 
@@ -374,9 +375,10 @@ const UserEvents = ({ developmentFeatures = false }) => {
             <Container>
                 <div style={{display: 'flex', gap: 64}}>
                     <LkMenu />
-        {developmentFeatures && promotionEvent && <PromotionFlow event={promotionEvent} sliderTariffs={actualTariffs} onBack={() => {
+        {developmentFeatures && promotionEvent && <PromotionFlow event={promotionEvent} onBack={() => {
             setPromotionEvent(null);
             setView(1);
+            handleGetEvents();
         }} />}
         {view === 1 &&
         <UserMain
@@ -425,11 +427,20 @@ const UserEvents = ({ developmentFeatures = false }) => {
 														width: 24px;
 													}
 												`}><Loader /></div>
-											) : events && events.length > 0 ? (events.map((event, index) => (
-					<div key={index}>
+											) : events?.length > 0 ? (events.map((event) => (
+					<div key={event.id}>
 
 					<UserEventsBlockItem>
-						<UserEventsBlockItemTop>
+						<UserEventsBlockItemTop className={css`
+                            @media(max-width: 575px) {
+                                display: grid;
+                                grid-template-columns: minmax(0, 1fr) auto;
+                                gap: 12px 8px;
+                                [data-publication-date] { grid-column: 1 / -1; grid-row: 2; }
+                                [data-event-actions] { grid-column: 2; grid-row: 1; align-self: start; }
+                            }
+                        `}>
+                            <div className={css`display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px;`}>
 							{event.status === 'publish' ?
 							<UserEventsBlockItemTopStatus style={{backgroundColor: '#69B90F'}}>Опубликовано</UserEventsBlockItemTopStatus>
 							: event.status === 'draft' ?
@@ -456,14 +467,17 @@ const UserEvents = ({ developmentFeatures = false }) => {
 							<UserEventsBlockItemTopStatus style={{backgroundColor: '#8553F9'}}>На модерации</UserEventsBlockItemTopStatus>
 							}
 
+                            {(event.promoted || event.active_options?.length > 0) && <PromotionBadge />}
+                            </div>
+
 							{event.date_publish &&
-							<UserEventsBlockItemTopPublishDate>Дата публикации: {event.date_publish}</UserEventsBlockItemTopPublishDate>
+							<UserEventsBlockItemTopPublishDate data-publication-date>Дата публикации: {event.date_publish}</UserEventsBlockItemTopPublishDate>
 							}
-							<UserEventsBlockItemTopIcons>
-								<Link href={`/cabinet/events/edit/?id=${event.id}`} style={{display: 'flex'}}>
+							<UserEventsBlockItemTopIcons data-event-actions>
+                                <Link href={`/cabinet/events/edit/?id=${event.id}`} style={{display: 'flex'}}>
 									<EditIcon  />
 								</Link>
-								<RemoveIcon  onClick={()=>handleSubmitDeleteModal(event.id)} />
+                                <RemoveIcon onClick={()=>handleSubmitDeleteModal(event.id)} />
 							</UserEventsBlockItemTopIcons>
 						</UserEventsBlockItemTop>
 						<Link href={`/event/${event.slug}`} target="_blank"
@@ -513,14 +527,15 @@ const UserEvents = ({ developmentFeatures = false }) => {
                             <div className={css`font-size: 14px; line-height: 1.16;  & > b {font-weight: 500}; width: max-content`}><b>Организатор:</b> {event.company[0].name}</div>
 							}
                         </div>
-						<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}} className={css`
+                        <ActivePromotionOptions options={event.active_options} />
+						<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, marginTop: 16}} className={css`
 							@media(max-width: 575px) {
 								flex-direction: column;
 								gap: 8px;
 							}	
 						`}>
 						{event.status === 'publish' &&
-						<Button onClick={()=>{
+						<PromotionCardAction $button type="button" onClick={()=>{
 							if (developmentFeatures) {
 								setPromotionEvent(event);
 								setView(0);
@@ -535,21 +550,18 @@ const UserEvents = ({ developmentFeatures = false }) => {
 							getUrData();
 							setView(2)}}>
 								<p>
-									<span>Продвигать событие</span>
-									<span>Продвигать событие</span>
+									<span>Опции для продвижения</span>
+									<span>Опции для продвижения</span>
 								</p>
-						</Button>
+						</PromotionCardAction>
 						}
 						{event.tariff.value === 'advanced' &&
-							<div style={{borderRadius: 16, background: '#F5F7FA', display: 'flex', gap: 8, padding: 12, color: '#47474D', fontSize: 14, lineHeight: 1.16}} className={css`
-								position: absolute;
-								right: 32px;
-								bottom: 24px;
+							<div style={{borderRadius: 16, background: '#F5F7FA', display: 'flex', gap: 8, padding: '12px 16px', color: '#47474D', fontSize: 14, lineHeight: 1.16}} className={css`
+                                width: 243px;
+                                flex-shrink: 0;
+                                & > p { flex: 1; }
 
 								@media(max-width: 575px) {
-									position: relative;
-									right: 0;
-									top: 0;
 									width: 100%;
 									justify-content: space-between;
 								}

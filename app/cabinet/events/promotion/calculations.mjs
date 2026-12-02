@@ -5,7 +5,7 @@ export const PERIODS = [7, 14, 21, 28];
 export function parseDay(value) {
   if (typeof value !== 'string') return null;
   const parts = value.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
-  const iso = value.match(/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/);
+  const iso = value.match(/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/) || value.match(/^(\d{4})(\d{2})(\d{2})$/);
   if (!parts && !iso) return null;
   const [y, m, d] = parts ? [+parts[3], +parts[2], +parts[1]] : [+iso[1], +iso[2], +iso[3]];
   const date = new Date(Date.UTC(y, m - 1, d));
@@ -34,9 +34,9 @@ export function periodChoices(startDay, eventDay) {
   return [...new Set([...PERIODS.filter(days => days <= maximum), maximum])].sort((a, b) => a - b);
 }
 
-export function normalizeRates(raw, weeklyPrice) {
+export function normalizeRates(raw, weeklyPrice, prefix = 'cost') {
   return Object.fromEntries(PERIODS.map(days => {
-    const item = raw?.[`cost_${days}`];
+    const item = raw?.[`${prefix}_${days}`];
     const fallback = Number.isFinite(weeklyPrice) ? weeklyPrice * days / 7 : null;
     const old = Number(item?.old ?? fallback);
     const price = Number(item?.new ?? fallback);
@@ -52,12 +52,4 @@ export function periodPrice(days, rates) {
   if (!Number.isFinite(days) || days <= 0 || days > 28) return null;
   const packageDays = PERIODS.find(period => period >= days);
   return rates[packageDays]?.price == null ? null : { ...rates[packageDays], packageDays };
-}
-
-export function topicAvailability(topic, today) {
-  const until = parseDay(topic.active_until);
-  if (until != null && until > today) return { selectable: true, renewal: true, start: until };
-  const occupied = topic.occupied;
-  if (!Number.isInteger(occupied) || occupied < 0) return { selectable: false, unknown: true };
-  return { selectable: occupied < 3, free: Math.max(0, 3 - occupied), next: parseDay(topic.next_available_at), start: today };
 }

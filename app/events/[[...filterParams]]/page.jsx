@@ -1,3 +1,4 @@
+import { getDevelopmentFeatures } from '@/lib/getDevelopmentFeatures';
 import { getBaseUrl, isProductionRequest } from '@/lib/getBaseUrl';
 import EventsClient from './EventsClient';
 import { getApiUrl } from '@/functions/functions';
@@ -164,5 +165,5 @@ export default async function EventsPage({ params }) {
     formatItems,
   };
 
-  return <EventsClient params={resolvedParams} initialData={initialData} />;
+  return <EventsClient params={resolvedParams} initialData={initialData} developmentFeatures={await getDevelopmentFeatures()} />;
 }
