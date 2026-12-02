@@ -1,9 +1,6 @@
 import { NextResponse } from 'next/server';
 
-export const getApiUrl = (url) => {
-  if (url.startsWith("http")) return url;
-  return `https://goconf.ru${url}`;
-};
+import { getApiUrl } from '@/lib/apiUrl.mjs';
 
 function getBaseUrl() {
   return process.env.NODE_ENV === 'development'

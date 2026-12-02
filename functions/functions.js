@@ -29,10 +29,7 @@ export function decodeHtmlEntities(str) {
 	return doc.documentElement.textContent;
 }
 
-export const getApiUrl = (url) => {
-  if (url.startsWith("http")) return url;
-  return `https://goconf.ru${url}`;
-};
+export { getApiUrl } from '../lib/apiUrl.mjs';
 
 export const detectVideoType = (input) => {
   if (!input || input.trim() === '') return null;

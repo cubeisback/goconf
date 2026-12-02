@@ -1,9 +1,6 @@
 import { NextResponse } from 'next/server';
 
-export const getApiUrl = (url) => {
-  if (url.startsWith("http")) return url;
-  return `https://goconf.ru${url}`;
-};
+import { getApiUrl } from '@/lib/apiUrl.mjs';
 
 function getBaseUrl() {
   return process.env.NODE_ENV === 'development'
@@ -49,7 +46,7 @@ export async function GET() {
 
   if (sitemap.loc) {
 
-    const backendPath = sitemap.loc.replace('https://goconf.ru/backend/wp-json/sitemap/v2/', '');
+    const backendPath = sitemap.loc.replace(/^https?:\/\/[^/]+\/backend\/wp-json\/sitemap\/v2\//, '');
 
     if (backendPath.startsWith('main')) {
 
