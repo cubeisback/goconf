@@ -27,6 +27,12 @@ images: {
     remotePatterns: [
       {
         protocol: 'https',
+        hostname: 'dev.goconf.ru',
+        port: '',
+        pathname: '/backend/wp-content/uploads/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'goconf.ru',
         port: '',
         pathname: '/backend/wp-content/uploads/**',
