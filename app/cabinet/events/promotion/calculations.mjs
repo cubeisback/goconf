@@ -35,7 +35,10 @@ export function periodChoices(startDay, eventDay) {
 }
 
 export function normalizeRates(raw, weeklyPrice, prefix = 'cost') {
-  return Object.fromEntries(PERIODS.map(days => {
+  const serverDays = Object.keys(raw || {}).filter(key => key.startsWith(`${prefix}_`))
+    .map(key => Number(key.slice(prefix.length + 1)))
+    .filter(days => Number.isInteger(days) && days > 0 && days <= 28);
+  return Object.fromEntries([...new Set([...PERIODS, ...serverDays])].map(days => {
     const item = raw?.[`${prefix}_${days}`];
     const fallback = Number.isFinite(weeklyPrice) ? weeklyPrice * days / 7 : null;
     const old = Number(item?.old ?? fallback);
@@ -50,6 +53,6 @@ export function normalizeRates(raw, weeklyPrice, prefix = 'cost') {
 // Use package prices unchanged; a shortened period retains its package price.
 export function periodPrice(days, rates) {
   if (!Number.isFinite(days) || days <= 0 || days > 28) return null;
-  const packageDays = PERIODS.find(period => period >= days);
+  const packageDays = Object.keys(rates).map(Number).sort((a, b) => a - b).find(period => period >= days);
   return rates[packageDays]?.price == null ? null : { ...rates[packageDays], packageDays };
 }

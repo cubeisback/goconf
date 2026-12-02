@@ -58,14 +58,19 @@ export default function PromotionFlow({ event, onBack }) {
       setLoadError('');
       if (!token) { setLoadError('Войдите в аккаунт владельца события.'); return; }
       try {
-        const options = await axios.get(getApiUrl('/backend/wp-json/account/v2/promotion/options/'), {
+        const [options, slider] = await Promise.allSettled([
+          axios.get(getApiUrl('/backend/wp-json/account/v2/promotion/options/'), {
             params: { id: event.id }, headers: { Authorization: `Bearer ${token}` }, signal,
-          });
+          }),
+          axios.get(getApiUrl('/backend/wp-json/account/v2/promotion/tariffs/'), { signal }),
+        ]);
         if (signal.aborted || checkoutPending.current) return;
-        const raw = options.data;
+        if (options.status === 'rejected') throw options.reason;
+        const raw = options.value.data;
         if (String(raw?.event?.id) !== String(event.id)) throw new Error('Сервер вернул данные другого события.');
-        normalizePromotionOptions(raw, todayDay());
-        setResult({ raw, today: todayDay(), eventId: event.id });
+        const tariffs = { slider: slider.status === 'fulfilled' ? slider.value.data : undefined };
+        normalizePromotionOptions(raw, todayDay(), tariffs);
+        setResult({ raw, tariffs, today: todayDay(), eventId: event.id });
       } catch (error) {
         if (!signal.aborted && !checkoutPending.current) setLoadError(error.response?.data?.message || error.message || 'Не удалось загрузить опции продвижения.');
       }
@@ -83,7 +88,7 @@ export default function PromotionFlow({ event, onBack }) {
 
 function PromotionForm({ event, token, result, onBack, onCheckoutStateChange }) {
   const { today } = result;
-  const data = useMemo(() => normalizePromotionOptions(result.raw, today), [result, today]);
+  const data = useMemo(() => normalizePromotionOptions(result.raw, today, result.tariffs), [result, today]);
   const [step, setStep] = useState(1);
   const [slider, setSlider] = useState(() => data.sliderChoices.length > 0);
   const [pinning, setPinning] = useState(false);
@@ -122,7 +127,9 @@ function PromotionForm({ event, token, result, onBack, onCheckoutStateChange }) 
     });
   }, [data]);
   const { sliderRates, pinningRates, sliderChoices } = data;
-  const weeklyPinPrice = pinningRates[7]?.price;
+  const pinPriceDays = pinningRates[7]?.price ? 7 : Object.keys(pinningRates).map(Number).sort((a, b) => a - b).find(days => pinningRates[days]?.price);
+  const weeklyPinPrice = pinningRates[pinPriceDays]?.price;
+  const pinPriceTerm = pinPriceDays === 7 ? 'неделю' : daysLabel(pinPriceDays);
   const chosenTopics = data.topics.filter(topic => selected.includes(topic.id));
   const termValue = (key, choices, defaultDays) => choices.includes(durations[key]) ? durations[key] : choices.includes(defaultDays) ? defaultDays : choices[0];
   const changeTerm = (key, days) => setDurations(prev => ({ ...prev, [key]: days }));
@@ -204,8 +211,8 @@ function PromotionForm({ event, token, result, onBack, onCheckoutStateChange }) 
       </div></Option>
       <Option><input type="checkbox" checked={pinning} onChange={e => enablePinning(e.target.checked)} /><div>
         <p>Закрепление события в списке <b>«Топ тематики»</b></p>
-        <small>Срок размещения — <b>от 1 недели до даты события</b></small>
-        <small>Стоимость услуги — <b>{weeklyPinPrice ? `от ${money(weeklyPinPrice)} рублей в неделю` : 'тариф недоступен'}</b> за каждую тематику</small>
+        <small>Срок размещения — <b>на доступные сроки до даты события</b></small>
+        <small>Стоимость услуги — <b>{weeklyPinPrice ? `от ${money(weeklyPinPrice)} рублей за ${pinPriceTerm}` : 'тариф недоступен'}</b> за каждую тематику</small>
       </div></Option>
       {pinning && <Topics>
         <header><p>В каких тематиках закрепить? <span style={{ color: '#6c6c71' }}>Можно выбрать несколько</span></p>
@@ -218,13 +225,13 @@ function PromotionForm({ event, token, result, onBack, onCheckoutStateChange }) 
           const checked = selected.includes(topic.id);
           return <Topic key={topic.id} $selected={checked} $disabled={disabled} $state={status.renewal ? 'renewal' : !status.selectable ? 'full' : status.free === 1 ? 'last' : 'free'}>
             <input type="checkbox" checked={checked} disabled={disabled} onChange={() => setSelected(prev => checked ? prev.filter(id => id !== topic.id) : [...prev, topic.id])} />
-            <div><header><span>{topic.name}</span>{topic.primary && <em>Основная</em>}<strong>{weeklyPinPrice ? `${money(weeklyPinPrice)} ₽ / неделя` : 'Тариф недоступен'}</strong></header>
+            <div><header><span>{topic.name}</span>{topic.primary && <em>Основная</em>}<strong>{weeklyPinPrice ? `${money(weeklyPinPrice)} ₽ за ${pinPriceTerm}` : 'Тариф недоступен'}</strong></header>
               <small>{status.renewal ? `Уже закреплено до ${formatDay(status.start)}${hasPeriod ? ' — отметьте, чтобы продлить' : ' — продление недоступно'}` : !status.selectable ? status.next ? `Мест нет · ближайшее освободится ${formatDay(status.next)}` : 'Закрепление сейчас недоступно.' : status.free != null ? `${status.free === 1 ? 'Осталось 1 место' : `Свободно ${status.free} места`} из ${status.limit}` : 'Доступно для закрепления'}</small>
             </div>
           </Topic>;
         })}
         {!data.topics.length && <p>У события нет тематик. <Link href={`/cabinet/events/edit/?id=${event.id}`}>Добавьте тематики в карточку события</Link>, чтобы подключить закрепление.</p>}
-        <footer><small>Выбрано тематик: {selected.length}{weeklyPinPrice ? ` · ${money(selected.length * weeklyPinPrice)} ₽ в неделю` : ''}. Срок по каждой тематике выберете на следующем шаге.</small></footer>
+        <footer><small>Выбрано тематик: {selected.length}{weeklyPinPrice ? ` · ${money(selected.length * weeklyPinPrice)} ₽ за ${pinPriceTerm}` : ''}. Срок по каждой тематике выберете на следующем шаге.</small></footer>
       </Topics>}
       {error && <ErrorMessage role="alert">{error}</ErrorMessage>}
       <Actions><Back $button type="button" onClick={onBack}>Назад</Back><Action $button type="button" onClick={next} disabled={!valid || !quotesReady}>Перейти к оплате</Action></Actions>

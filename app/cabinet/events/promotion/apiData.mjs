@@ -6,7 +6,7 @@ export function availablePeriods(option, start, eventDay) {
   return [...new Set(option.allowed_days.filter(days => Number.isInteger(days) && days > 0 && days <= maximum))].sort((a, b) => a - b);
 }
 
-export function normalizePromotionOptions(raw, today) {
+export function normalizePromotionOptions(raw, today, tariffs = {}) {
   if (!raw?.event || !raw.slider || !raw.pin || !Array.isArray(raw.pin.subjects)) {
     throw new Error('Сервер вернул неполные данные продвижения.');
   }
@@ -21,7 +21,7 @@ export function normalizePromotionOptions(raw, today) {
     sliderUntil: raw.slider.active ? sliderUntil : null,
     sliderChoices: availablePeriods(raw.slider, sliderStart, eventDay),
     sliderDefault: raw.slider.default_days,
-    sliderRates: normalizeRates(raw.slider.steps),
+    sliderRates: normalizeRates(tariffs.slider || raw.slider.steps),
     pinningRates: normalizeRates(raw.pin.steps, undefined, 'pin_cost'),
     topics: raw.pin.subjects.map(topic => {
       const until = parseDay(topic.pinned_until);
