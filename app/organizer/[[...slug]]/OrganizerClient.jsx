@@ -66,6 +66,15 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
     return null;
   }
 
+  const websiteValue = typeof pageInfo.fields?.link === 'string' ? pageInfo.fields.link.trim() : '';
+  let websiteUrl = '';
+  if (websiteValue) {
+    try {
+      const url = new URL(/^[a-z][a-z\d+.-]*:/i.test(websiteValue) ? websiteValue : `https://${websiteValue}`);
+      if (['http:', 'https:'].includes(url.protocol)) websiteUrl = url.href;
+    } catch {}
+  }
+
   const text = css`
     display: flex;
     flex-direction: column;
@@ -226,6 +235,12 @@ export default function OrganizerClient({ initialData, initialArchiveEvents }) {
                     color: ${theme.colors.purple};
                   `}>{pageInfo.fields.emails[0]}</a>
                 }
+                {websiteUrl && <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className={css`
+                  font-size: 14px;
+                  line-height: 1.16;
+                  color: ${theme.colors.purple};
+                  overflow-wrap: anywhere;
+                `}>{websiteValue}</a>}
                 {pageInfo?.fields?.socials && (
                   <div className={css`
                     display: flex;

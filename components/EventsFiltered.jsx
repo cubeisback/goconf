@@ -1,15 +1,14 @@
 "use client"
 
 import { css } from "@emotion/css";
-import { ButtonMore, Container, DoubleLinkArrow, ShowMoreBtn } from "@/styles/ui";
+import { Container, ShowMoreBtn } from "@/styles/ui";
 import { useTheme } from "@emotion/react";
-import LinkArrow from "@/public/images/svg/arrow_link.svg";
 import { motion } from 'framer-motion';
 import { formatDate } from "../functions/functions";
 import Link from "next/link";
 import EventCover from '@/components/EventCover';
 
-export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadMore, currentPage, title, hideLoadMore, withTopPadding, hasMore }) => {
+export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadMore, currentPage, title, hideLoadMore, withTopPadding, hasMore, showPinned = false }) => {
     const theme = useTheme();
 
 
@@ -55,37 +54,67 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
                 <div className={css`
                     margin-bottom: 32px;
                 `}>
-                    {events && events.map((item) => (
+                    {events && events.map((item) => {
+                        const isPinned = showPinned && item.pinned === true;
+                        return (
                         <motion.div
                             initial={{ y: 50, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ duration: 0.3 }}
                             key={item.id}
+                            data-pinned={isPinned ? 'true' : undefined}
                             className={css`
-                                padding-bottom: 32px;
-                                margin-bottom: 32px;
-                                border-bottom: 1px solid #C5D7FF;
+                                position: relative;
+                                isolation: isolate;
+                                background: ${isPinned ? 'rgba(133, 83, 249, .06)' : 'transparent'};
+                                border-radius: ${isPinned ? '18px' : '0'};
+                                box-shadow: ${isPinned ? 'inset 0 0 0 1px rgba(133, 83, 249, .64)' : 'none'};
+                                overflow: ${isPinned ? 'hidden' : 'visible'};
+                                padding: ${isPinned ? '24px' : '0 24px 24px'};
+                                margin-bottom: 24px;
+                                border-bottom: ${isPinned ? 'none' : '1px solid #C5D7FF'};
                                 display: flex;
                                 gap: 32px;
+
+                                & > :not([data-pinned-glow]) { position: relative; z-index: 1; }
 
                                 @media(max-width: 1199px) {
                                     flex-wrap: wrap;
                                     justify-content: space-between;
                                 }
+                                @media(max-width: 767px) {
+                                    display: grid;
+                                    grid-template-columns: minmax(0, 1fr) 48px;
+                                    gap: 20px 8px;
+                                }
                                 @media(max-width: 575px) {
+                                    padding: ${isPinned ? '16px' : '0 16px 24px'};
                                     gap: 20px 8px;
                                 }
 
                                 &:last-of-type {
-                                    padding-bottom: 0;
+                                    padding-bottom: ${isPinned ? '24px' : '0'};
                                     margin-bottom: 0;
                                     border-bottom: none;
                                 }
+                                @media(max-width: 575px) {
+                                    &:last-of-type { padding-bottom: ${isPinned ? '16px' : '0'}; }
+                                }
                             `}
                         >
+                            {isPinned && <img src="/images/svg/event-pinned-glow.svg" alt="" aria-hidden="true" data-pinned-glow className={css`
+                                position: absolute;
+                                top: 50%;
+                                left: calc(50% - 239px);
+                                transform: translate(-50%, -50%);
+                                pointer-events: none;
+                                z-index: 0;
+                                max-width: none;
+                                @media(max-width: 767px) { left: 50%; }
+                            `} />}
                             <div className={css`
-                                flex: 0 1 220px;
-                                max-width: 220px;
+                                flex: 0 0 219px;
+                                max-width: 219px;
                                 display: flex;
                                 flex-direction: column;
                                 gap: 4px;
@@ -95,11 +124,20 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
                                     max-width: 100%;
                                 }
                                 @media(max-width: 767px) {
-                                    order: 1;
-                                    flex: 0 1 calc(100% - 80px);
-                                    max-width: calc(100% - 80px);
+                                    grid-column: 1 / -1;
+                                    grid-row: 3;
+                                    max-width: 100%;
                                 }
                             `}>
+                                {isPinned && <span aria-label="Закреплённое событие" className={css`
+                                    width: 32px;
+                                    height: 32px;
+                                    border-radius: 4px;
+                                    background: ${theme.colors.green};
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                `}><img src="/images/svg/event-pin-glyph.svg" alt="" /></span>}
                                 <div className={css`
                                     font-size: 28px;
                                     font-family: Impact;
@@ -142,12 +180,15 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
                                 `}>{item.online ? 'Онлайн-событие' : item.city}</div>
                             </div>
                             <Link href={`/event/${item.slug}`} className={css`
-                                flex: 0 1 300px;
+                                flex: 0 0 300px;
                                 max-width: 300px;
+                                height: 200px;
                                 border-radius: 16px;
                                 overflow: hidden;
 
                                 @media(max-width: 767px) {
+                                    grid-column: 1 / -1;
+                                    grid-row: 1;
                                     flex: 0 1 100%;
                                     max-width: 100%;
                                     height: 250px;
@@ -164,13 +205,16 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
                             </Link>
                             <div className={css`
                                 flex: 1;
+                                min-width: 0;
                                 display: flex;
                                 flex-direction: column;
                                 gap: 16px;
 
-								@media(max-width: 575px) {
-									max-width: calc(100% - 58px);
-								}
+                                @media(max-width: 767px) {
+                                    grid-column: 1;
+                                    grid-row: 2;
+                                    max-width: 100%;
+                                }
                             `}>
                                 <div className={css`
                                     font-size: 14px;
@@ -195,6 +239,8 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
                                         overflow-x: auto;
                                         overflow-y: hidden;
                                         max-width: calc(100vw - 30px);
+                                        scrollbar-width: none;
+                                        &::-webkit-scrollbar { display: none; }
                                     }
                                     
                                     a {
@@ -249,14 +295,27 @@ export const EventsFiltered = ({onPage, similar, events, total, loading, onLoadM
                                     {item.short_text}
                                 </div>
                             </div>
-							<DoubleLinkArrow href={`/event/${item.slug}`}>
-								<div>
-									<LinkArrow />
-									<LinkArrow />
-								</div>
-                            </DoubleLinkArrow>
+                            <Link href={`/event/${item.slug}`} aria-label={`Подробнее о событии ${item.title}`} className={css`
+                                display: block;
+                                flex: 0 0 56px;
+                                width: 56px;
+                                height: 56px;
+                                border-radius: 50%;
+                                transition: ${theme.transition};
+                                &:hover { opacity: .7; }
+                                &:focus-visible { outline: 2px solid ${theme.colors.purple}; outline-offset: 3px; }
+                                & > img { position: absolute; top: -4px; left: -4px; max-width: none; transform: rotate(90deg); }
+                                @media(max-width: 767px) { grid-column: 2; grid-row: 2; justify-self: end; }
+                                @media(max-width: 575px) {
+                                    flex-basis: 48px;
+                                    width: 48px;
+                                    height: 48px;
+                                    & > img { top: -8px; left: -8px; transform: scale(.857142857) rotate(90deg); }
+                                }
+                            `}><img src="/images/svg/event-card-arrow.svg" alt="" /></Link>
                         </motion.div>
-                    ))}
+                    );
+                    })}
                 </div>
 
                 {!hideLoadMore && !similar &&

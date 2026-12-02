@@ -10,6 +10,7 @@ export const Flow = styled.div`
   a { color: #8553f9; text-decoration: underline; }
   small { display: block; font-size: 14px; line-height: 1.16; color: #6c6c71; }
   button:disabled { cursor: default; opacity: .4; }
+  & > fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   input[type=checkbox], input[type=radio] { width: 24px; height: 24px; flex: 0 0 24px; accent-color: #8553f9; cursor: pointer; }
   input[type=checkbox] { appearance: none; border: 2px solid #10101033; border-radius: 6px; background: transparent; }
   input[type=checkbox]:checked { border-color: #8553f9; background: #8553f9 url('/images/svg/promotion-tick.svg') center / 24px 24px no-repeat; }
@@ -18,9 +19,6 @@ export const Flow = styled.div`
   input:focus-visible, button:focus-visible { outline: 2px solid #8553f9; outline-offset: 3px; }
   input:disabled { cursor: default; }
   @media(max-width: 575px) { h1 { font-size: 28px; } h2 { font-size: 18px; } }
-`;
-export const PreviewNotice = styled.div`
-  font-size: 13px; line-height: 1.4; color: #6c6c71; margin-bottom: 24px;
 `;
 export const Steps = styled.div`
   display: flex; align-items: center; gap: 8px; margin-bottom: 24px;
@@ -96,4 +94,13 @@ export const Payment = styled.label`
 `;
 export const ErrorMessage = styled.p`
   color: #d8442a; font-size: 14px; line-height: 1.4; margin: 16px 0;
+`;
+export const LegalFields = styled.div`
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; margin: 20px 0 24px;
+  > div { display: flex; flex-direction: column; min-width: 0; gap: 8px; }
+  label { font-size: 14px; line-height: 1.16; }
+  input { width: 100%; }
+  input[aria-invalid=true] { border-color: #d8442a; }
+  small[data-error] { color: #d8442a; }
+  @media(max-width: 575px) { grid-template-columns: minmax(0, 1fr); }
 `;
