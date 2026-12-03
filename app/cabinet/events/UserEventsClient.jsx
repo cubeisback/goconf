@@ -25,7 +25,7 @@ import ActivePromotionOptions, { PromotionBadge, PromotionCardAction } from './A
 
 const PromotionFlow = dynamic(() => import('./promotion/PromotionFlow'));
 
-const UserEvents = ({ developmentFeatures = false }) => {
+const UserEvents = () => {
 	const [promotionEvent, setPromotionEvent] = useState(null);
 	const router = useRouter();
     const theme = useTheme();
@@ -375,7 +375,7 @@ const UserEvents = ({ developmentFeatures = false }) => {
             <Container>
                 <div style={{display: 'flex', gap: 64}}>
                     <LkMenu />
-        {developmentFeatures && promotionEvent && <PromotionFlow event={promotionEvent} onBack={() => {
+        {promotionEvent && <PromotionFlow event={promotionEvent} onBack={() => {
             setPromotionEvent(null);
             setView(1);
             handleGetEvents();
@@ -536,19 +536,8 @@ const UserEvents = ({ developmentFeatures = false }) => {
 						`}>
 						{event.status === 'publish' &&
 						<PromotionCardAction $button type="button" onClick={()=>{
-							if (developmentFeatures) {
-								setPromotionEvent(event);
-								setView(0);
-								return;
-							}
-							setDataForPayment((prev) => ({
-								...prev,
-								id: event.id,
-								title: event.title
-							}));
-							setIsTariffActive(event.tariff.value === 'advanced');
-							getUrData();
-							setView(2)}}>
+							setPromotionEvent(event);
+							setView(0)}}>
 								<p>
 									<span>Опции для продвижения</span>
 									<span>Опции для продвижения</span>
