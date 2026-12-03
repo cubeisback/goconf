@@ -14,7 +14,7 @@ import SearchIcon from "@/public/images/svg/search.svg";
 import { getApiUrl } from '@/functions/functions';
 import { getEventsPageParams } from '@/lib/eventsPagination';
 
-export default function EventsClient({ params, initialData, developmentFeatures = false }) {
+export default function EventsClient({ params, initialData }) {
   const theme = useTheme();
 
   const [events, setEvents] = useState(initialData.initialEvents || []);
@@ -321,7 +321,7 @@ export default function EventsClient({ params, initialData, developmentFeatures 
 
         {events?.length > 0 && (
           <EventsFiltered
-            showPinned={developmentFeatures}
+            showPinned
             onPage
             events={events}
             total={total}
@@ -333,7 +333,7 @@ export default function EventsClient({ params, initialData, developmentFeatures 
 
         {hasActiveFilters && pastEvents?.length > 0 && (
           <EventsFiltered
-            showPinned={developmentFeatures}
+            showPinned
             onPage
             events={pastEvents}
             total={pastEvents.length}
