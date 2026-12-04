@@ -539,8 +539,8 @@ const UserEvents = () => {
 							setPromotionEvent(event);
 							setView(0)}}>
 								<p>
-									<span>Опции для продвижения</span>
-									<span>Опции для продвижения</span>
+									<span>Продвигать событие</span>
+									<span>Продвигать событие</span>
 								</p>
 						</PromotionCardAction>
 						}

@@ -48,9 +48,9 @@ const Badge = styled.div`
   img { display: block; max-width: none; }
 `;
 export const PromotionCardAction = styled(Button)`
-  background: #fff;
-  p span { color: #8553f9; }
-  &:hover { background: #8553f9; p span { color: #fff; } }
+  background: #8553f9;
+  p span { color: #fff; }
+  &:hover { background: transparent; p span { color: #8553f9; } }
 `;
 
 const untilLabel = option => option.until_label || formatDay(parseDay(option.until));
